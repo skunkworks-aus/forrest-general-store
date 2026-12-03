@@ -1,0 +1,36 @@
+<!--{"title": "Gift vouchers", "description": "Forrest General Store gift vouchers, emailed as a PDF. Valid for at least three years.", "nav": ""}-->
+<section class="band" style="padding-bottom:24px">
+<div class="wrap stack">
+<a class="back" href="order.html">← All ways to order</a>
+<p class="eyebrow">Gift vouchers</p>
+<h1>Give someone a trip to Forrest</h1>
+<p class="lede">A voucher for pies, coffee, hampers and anything on our shelves. Emailed as a PDF to print or forward.</p>
+</div>
+</section>
+<section class="band" style="padding-top:24px">
+<div class="wrap">
+<form class="split" data-voucher-form novalidate>
+<div class="stack-lg">
+<fieldset class="stack" style="border:0;padding:0;margin:0">
+<legend class="eyebrow" style="margin-bottom:12px">Amount</legend>
+<div class="choice-row" data-amounts><p class="muted">Loading…</p></div>
+</fieldset>
+<ul class="muted" style="margin:0;padding-left:20px">
+<li>Valid for at least 3 years from purchase.</li>
+<li>Use it in store. Staff look up the code at the counter.</li>
+<li>Any balance stays on the voucher for next time.</li>
+</ul>
+</div>
+<div class="panel" data-needs-order>
+<div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
+<div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error"><span class="hint">We email the voucher here.</span><span class="field-error" id="email-error"></span></div>
+<div class="field"><label for="recipient_name">Who is it for? (optional)</label><input id="recipient_name" name="recipient_name" type="text"></div>
+<div class="field"><label for="recipient_email">Their email (optional)</label><input id="recipient_email" name="recipient_email" type="email" aria-describedby="recipient_email-hint recipient_email-error"><span class="hint" id="recipient_email-hint">We send them a copy too.</span><span class="field-error" id="recipient_email-error"></span></div>
+<div class="field"><label for="message">Message (optional)</label><textarea id="message" name="message" maxlength="200"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="form-status" role="status" aria-live="polite"></p>
+<button class="btn" type="submit" data-pay>Choose an amount</button>
+</div>
+</form>
+</div>
+</section>

@@ -1,0 +1,40 @@
+<!--{"title": "Picnic packs", "description": "Picnic packs from Forrest General Store for Lake Elizabeth, Stevensons Falls and the mountain bike trails. Ready the same day.", "nav": ""}-->
+<section class="band" style="padding-bottom:24px">
+<div class="wrap stack">
+<a class="back" href="order.html">← All ways to order</a>
+<p class="eyebrow">Picnic packs</p>
+<h1>A pack for every walk and ride</h1>
+<p class="lede">Shelf goods from the store, packed for the trail you are heading to. Order today and collect in about an hour.</p>
+</div>
+</section>
+<section class="band" style="padding-top:24px"><div class="wrap stack-lg"><form class="split" data-order-form data-kind="picnics" novalidate>
+<div class="stack">
+<p class="eyebrow">Choose your pack</p>
+<div class="items" data-items><p class="muted">Loading the menu…</p></div>
+</div>
+<div class="panel" data-needs-order>
+<p class="eyebrow">Pick-up</p>
+<div class="field">
+<label for="pickup_date">Pick-up date</label>
+<input id="pickup_date" name="pickup_date" type="date" required aria-describedby="pickup_date-hint pickup_date-error">
+<span class="hint" id="pickup_date-hint"></span>
+<span class="field-error" id="pickup_date-error"></span>
+</div>
+<div class="field">
+<label for="pickup_time">Pick-up time</label>
+<select id="pickup_time" name="pickup_time" required aria-describedby="pickup_time-error"><option value="">Choose a date first</option></select>
+<span class="field-error" id="pickup_time-error"></span>
+</div>
+<div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
+<div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="hint">We send your receipt and confirmation here.</span><span class="field-error" id="email-error"></span></div>
+<div class="field"><label for="notes">Allergies or notes</label><textarea id="notes" name="notes" maxlength="500"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="eyebrow">Your order</p>
+<div class="summary" data-summary></div>
+<p class="small muted">You pay now with Square. Picnic packs are confirmed straight away. By paying you agree to the <a href="terms.html">order terms</a>.</p>
+<p class="form-status" role="status" aria-live="polite"></p>
+<button class="btn" type="submit" data-pay disabled>Choose something to order</button>
+</div>
+</form>
+<p><a class="link-arrow" href="trails.html">Collect the trail cards while you're out</a></p></div></section>

@@ -29,3 +29,29 @@ The drawn journey moves only when the visitor scrolls. Steam and drifting cloud 
 
 - **Dark ground with an ochre accent:** the forest road is dark green and the store's interior is timber with brass lights; ochre is the brass.
 - **Four equal boards inside:** they stand for four real areas of the shop (front counter, pie cabinet, shelves, post office counter).
+
+## Version 2 (`v2/`)
+
+v2 drops the drawn scroll journey (it lagged on some laptops) for plain, fast pages built around ordering. The design was agreed through clickable mockups in November and December 2026.
+
+The page leads with the chalkboard: the store's own handwritten pie board, with real prices.
+
+| Name | Value | Role |
+| --- | --- | --- |
+| Olive | `#4A4E38` | Main buttons, links, club band |
+| Charcoal | `#232323` | Text, footer, chalkboard |
+| White | `#FAF9F6` | Page ground |
+| Cream | `#EFE9DD` | Menu band |
+| Sage | `#DDE6DE` | Shelves band |
+| Timber | `#855A39` | Chalkboard frame, "to update" notes |
+
+Type: Jost 300 to 600 for everything, Caveat only on the chalkboard because the real board is handwritten. Body 17px; headings 32 to 64px.
+
+Shape: 2px corners, 1px borders, no shadows, no gradients. Photo spaces are dashed boxes until the photo shoot.
+
+Motion: none apart from focus rings and button state. Nothing animates on scroll.
+
+Reasons for choices that could look like defaults:
+
+- **Cream and sage bands:** the store's walls and its painted side-wall badge; the olive is the verandah sign.
+- **Small spaced capitals over sections:** they copy the lettering on the store's circular badge, and are used only above the main sections, not every heading.
