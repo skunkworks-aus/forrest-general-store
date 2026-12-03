@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff | Forrest General Store</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/staff.css">
+<script src="assets/config.js"></script>
+<script src="assets/staff.js" defer></script>
+</head>
+<body class="staff">
+<p class="test-banner" data-test-banner hidden>Test version. Square is in test mode.</p>
+
+<main class="login" data-login>
+<form class="panel" data-login-form novalidate>
+<p class="eyebrow">Forrest General · staff</p>
+<h1 style="font-size:34px">Sign in</h1>
+<div class="field"><label for="pin">Staff PIN</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-describedby="pin-error"><span class="field-error" id="pin-error"></span></div>
+<p class="form-status" role="status" aria-live="polite"></p>
+<button class="btn" type="submit">Sign in</button>
+</form>
+</main>
+
+<div class="staff-app" data-app hidden>
+<nav class="staff-nav" aria-label="Staff">
+<span class="eyebrow" style="padding:0 10px 16px">Forrest General · staff</span>
+<button type="button" data-tab="today" aria-current="page">Today</button>
+<button type="button" data-tab="requests">Requests <span class="badge" data-count-requests></span></button>
+<button type="button" data-tab="calendar">Calendar</button>
+<button type="button" data-tab="vouchers">Vouchers</button>
+<button type="button" data-tab="settings">Specials and hours</button>
+<span class="staff-foot"><span data-emails></span><button type="button" class="linkish" data-refresh>Refresh</button><button type="button" class="linkish" data-signout>Sign out</button></span>
+</nav>
+<main class="staff-main" id="main">
+<p class="form-status" role="status" aria-live="polite" data-app-status></p>
+
+<section data-panel="today">
+<div class="staff-head"><h1 data-today-title>Today</h1><span class="muted" data-today-sub></span></div>
+<h2 class="eyebrow">Collections</h2>
+<div data-today-list></div>
+</section>
+
+<section data-panel="requests" hidden>
+<div class="staff-head"><h1>Requests</h1><span class="muted">Paid orders waiting. Approve within one business day or decline and Square refunds in full.</span></div>
+<div class="staff-grid" data-requests-list></div>
+</section>
+
+<section data-panel="calendar" hidden>
+<div class="staff-head"><h1 data-week-title>This week</h1><span class="muted">Confirmed pick-ups.</span></div>
+<div class="btn-row"><button type="button" class="btn secondary small" data-week="-1">Previous week</button><button type="button" class="btn secondary small" data-week="1">Next week</button></div>
+<div class="week" data-week-grid></div>
+</section>
+
+<section data-panel="vouchers" hidden>
+<div class="staff-head"><h1>Vouchers</h1><span class="muted">Look up a code at the counter and take off what was spent.</span></div>
+<form class="btn-row" data-voucher-lookup novalidate style="align-items:end">
+<div class="field"><label for="v-code">Voucher code</label><input id="v-code" name="code" type="text" autocapitalize="characters" style="width:260px"></div>
+<button class="btn" type="submit">Look up</button>
+</form>
+<div data-voucher-result></div>
+<h2 class="eyebrow" style="margin-top:12px">Recent vouchers</h2>
+<div data-voucher-list></div>
+</section>
+
+<section data-panel="settings" hidden>
+<div class="staff-head"><h1>Specials and hours</h1><span class="muted">Changes show on the website within a minute.</span></div>
+<form class="staff-grid" data-settings-form novalidate>
+<div class="stack">
+<div class="field"><label for="s-specials">Today's specials, one per line</label><textarea id="s-specials" name="specials"></textarea></div>
+<div class="field"><label for="s-sold">Sold out today, one per line</label><textarea id="s-sold" name="sold_out"></textarea><span class="hint">Matching items are crossed out on the menu.</span></div>
+<div class="field"><label for="s-notice">Notice at the top of the site</label><input id="s-notice" name="notice" type="text" placeholder="e.g. Closing at 1pm today"></div>
+</div>
+<div class="stack">
+<div class="field"><label for="s-wd">Monday to Friday hours</label><input id="s-wd" name="hours_weekday" type="text" placeholder="08:00-16:00"></div>
+<div class="field"><label for="s-we">Saturday and Sunday hours</label><input id="s-we" name="hours_weekend" type="text" placeholder="08:00-14:00"></div>
+<div class="field"><label for="s-blocked">Days we won't take pick-ups</label><input id="s-blocked" name="blocked_dates" type="text" placeholder="2026-12-24, 2026-12-31"><span class="hint">Write dates like 2026-12-24, separated by commas. Christmas Day is always closed.</span></div>
+<label class="check"><input type="checkbox" name="ordering_open"> Online ordering is open</label>
+<button class="btn" type="submit">Save</button>
+</div>
+</form>
+</section>
+</main>
+</div>
+</body>
+</html>

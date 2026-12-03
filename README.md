@@ -46,3 +46,18 @@ Common changes:
 ## Rules for this public repository
 
 No passwords, keys, client notes, reports or proposals. Strip location data from photos before adding them.
+
+## Version 2: ordering site (testing)
+
+`v2/` is the new ordering site: menu, catering, cakes, picnic packs, hampers, gift vouchers, the Forrest Trails game, the club, and a staff page. It lives beside v1, at `/v2/`, until the owner approves it. v1 at the main address is unchanged.
+
+| Path | What it is |
+| --- | --- |
+| `v2/src/layout.html`, `v2/src/pages/` | Page sources. Run `python3 v2/build.py` after editing |
+| `v2/*.html` | Built pages. Don't edit by hand |
+| `v2/staff.html` | Staff page (PIN protected). Not linked from the site |
+| `v2/assets/` | Styles, scripts, `config.js` (the ordering server address) |
+| `apps-script/` | The ordering server and its setup guide |
+| `tests/` | Backend tests, a local test server and browser tests |
+
+Setup: `apps-script/README.md`.

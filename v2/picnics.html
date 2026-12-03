@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picnic packs | Forrest General Store</title>
+<meta name="description" content="Picnic packs from Forrest General Store for Lake Elizabeth, Stevensons Falls and the mountain bike trails. Ready the same day.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Picnic packs | Forrest General Store">
+<meta property="og:description" content="Picnic packs from Forrest General Store for Lake Elizabeth, Stevensons Falls and the mountain bike trails. Ready the same day.">
+<meta property="og:image" content="https://skunkworks-aus.github.io/forrest-general-store/og.jpg">
+<meta name="theme-color" content="#4A4E38">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/config.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="test-banner" data-test-banner hidden>Test version. Orders here use Square's test mode and nothing is charged.</p>
+<p class="notice" data-notice hidden></p>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html" aria-label="Forrest General Store, home">
+<svg aria-hidden="true" viewBox="0 0 120 120"><defs><path id="badge-top" d="M 18 60 A 42 42 0 0 1 102 60"></path><path id="badge-bottom" d="M 12 60 A 48 48 0 0 0 108 60"></path></defs><g font-family="Jost, Arial, sans-serif" fill="#232323" text-anchor="middle"><text font-size="17" font-weight="500" letter-spacing="3"><textPath href="#badge-top" startOffset="50%">FORREST</textPath></text><text font-size="17" font-weight="500" letter-spacing="3"><textPath href="#badge-bottom" startOffset="50%">GENERAL</textPath></text><text x="60" y="52" font-size="9" font-weight="500" letter-spacing="1">3236</text><text x="60" y="63" font-size="9" font-weight="500" letter-spacing="1">OTWAYS</text><text x="60" y="74" font-size="9" font-weight="500" letter-spacing="1">VIC</text></g></svg>
+<span>FORREST GENERAL</span>
+</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+<a href="menu.html">Menu</a>
+<a href="catering.html">Catering</a>
+<a href="hampers.html">Hampers and gifts</a>
+<a href="visit.html">Visit</a>
+<span class="open-now" data-open-now>Mon–Fri 8am–4pm · Sat–Sun 8am–2pm</span>
+<a class="btn small" href="order.html">Order ahead</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="band" style="padding-bottom:24px">
+<div class="wrap stack">
+<a class="back" href="order.html">← All ways to order</a>
+<p class="eyebrow">Picnic packs</p>
+<h1>A pack for every walk and ride</h1>
+<p class="lede">Shelf goods from the store, packed for the trail you are heading to. Order today and collect in about an hour.</p>
+</div>
+</section>
+<section class="band" style="padding-top:24px"><div class="wrap stack-lg"><form class="split" data-order-form data-kind="picnics" novalidate>
+<div class="stack">
+<p class="eyebrow">Choose your pack</p>
+<div class="items" data-items><p class="muted">Loading the menu…</p></div>
+</div>
+<div class="panel" data-needs-order>
+<p class="eyebrow">Pick-up</p>
+<div class="field">
+<label for="pickup_date">Pick-up date</label>
+<input id="pickup_date" name="pickup_date" type="date" required aria-describedby="pickup_date-hint pickup_date-error">
+<span class="hint" id="pickup_date-hint"></span>
+<span class="field-error" id="pickup_date-error"></span>
+</div>
+<div class="field">
+<label for="pickup_time">Pick-up time</label>
+<select id="pickup_time" name="pickup_time" required aria-describedby="pickup_time-error"><option value="">Choose a date first</option></select>
+<span class="field-error" id="pickup_time-error"></span>
+</div>
+<div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
+<div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="hint">We send your receipt and confirmation here.</span><span class="field-error" id="email-error"></span></div>
+<div class="field"><label for="notes">Allergies or notes</label><textarea id="notes" name="notes" maxlength="500"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="eyebrow">Your order</p>
+<div class="summary" data-summary></div>
+<p class="small muted">You pay now with Square. Picnic packs are confirmed straight away. By paying you agree to the <a href="terms.html">order terms</a>.</p>
+<p class="form-status" role="status" aria-live="polite"></p>
+<button class="btn" type="submit" data-pay disabled>Choose something to order</button>
+</div>
+</form>
+<p><a class="link-arrow" href="trails.html">Collect the trail cards while you're out</a></p></div></section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="stack" style="gap:4px">
+<span class="name">FORREST GENERAL</span>
+<span>33 Grant St, Forrest VIC 3236</span>
+<span><a href="tel:0352366496">(03) 5236 6496</a> · <a href="mailto:forrestgeneralstore@gmail.com">forrestgeneralstore@gmail.com</a></span>
+<span class="small">ABN <span class="todo">TO UPDATE</span></span>
+</div>
+<div class="footer-links">
+<a href="vouchers.html">Gift vouchers</a>
+<a href="club.html">Forrest club</a>
+<a href="terms.html">Order terms</a>
+<a href="privacy.html">Privacy</a>
+<span class="small">Website by <a href="https://skunkworksau.com">Skunkworks Australia</a></span>
+</div>
+</div>
+</footer>
+</body>
+</html>
