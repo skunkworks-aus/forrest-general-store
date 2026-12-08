@@ -60,7 +60,7 @@ After any change to `Code.gs`: Deploy → Manage deployments → edit → Versio
 `tests/` runs this same `Code.gs` on your computer with stand-ins for Google and Square:
 
 ```
-node --test tests/backend.test.js
+TZ=Australia/Melbourne node --test tests/backend.test.js
 node tests/server.js        # then open http://localhost:8080/v2/ (staff PIN 246810)
 python3 tests/e2e.py        # with the server running; needs Playwright
 ```

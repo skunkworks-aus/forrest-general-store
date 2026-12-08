@@ -662,7 +662,12 @@ function sendEmail_(to, subject, html, s, attachments) {
   }
   var opts = { to: to, subject: subject, htmlBody: html, name: s.store_name || 'Forrest General Store', replyTo: s.store_email || undefined };
   if (attachments) opts.attachments = attachments;
-  MailApp.sendEmail(opts);
+  // A failed email must not undo or hide a payment that already went through, so log it and carry on.
+  try {
+    MailApp.sendEmail(opts);
+  } catch (err) {
+    log_('email failed', to + ' ' + subject + ': ' + (err && err.message || err));
+  }
 }
 
 // ---------------------------------------------------------------- Sheet helpers
@@ -686,10 +691,16 @@ function readTable_(name) {
   return { sheet: sh, headers: headers, rows: rows };
 }
 
+// Columns the Sheet must keep as typed text. Without this, 0412345678 becomes the number 412345678.
+var TEXT_COLUMNS = { phone: true };
+
 function appendRecord_(name, rec) {
   var sh = sheet_().getSheetByName(name);
   var headers = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
-  sh.appendRow(headers.map(function (h) { return rec[h] === undefined ? '' : rec[h]; }));
+  sh.appendRow(headers.map(function (h) {
+    var v = rec[h] === undefined ? '' : rec[h];
+    return TEXT_COLUMNS[h] && v !== '' ? "'" + v : v;
+  }));
 }
 
 function updateRecord_(name, row, patch) {
