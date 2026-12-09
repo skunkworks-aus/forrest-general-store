@@ -263,3 +263,22 @@ test('customer input is escaped in emails', () => {
   }
   assert.ok(r.ok);
 });
+
+test('a mobile number typed without spaces keeps its leading zero in the Sheet', () => {
+  const b = fresh();
+  const r = b.api(catering({ phone: '0412345678' }));
+  assert.equal(r.ok, true);
+  assert.equal(String(b.table('Orders')[0].phone), '0412345678');
+});
+
+test('a failed email is logged and does not hide a payment that went through', () => {
+  const b = fresh();
+  const r = b.api(catering());
+  const row = b.table('Orders')[0];
+  b.ctx.__mailDown = true;
+  b.pay(row.square_link_id);
+  const s = b.api({ action: 'checkOrder', order: r.order, token: row.token });
+  assert.equal(s.ok, true);
+  assert.equal(s.order.status, 'Paid');
+  assert.ok(b.table('Log').some((l) => l.action === 'email failed'));
+});

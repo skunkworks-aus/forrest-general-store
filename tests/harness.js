@@ -13,7 +13,8 @@ function makeSpreadsheet() {
     const sh = {
       name,
       rows,
-      appendRow(r) { rows.push(r.slice()); },
+      // Like Google Sheets: a leading apostrophe keeps text as typed, otherwise plain digits become a number.
+      appendRow(r) { rows.push(r.map((v) => (typeof v === 'string' && v[0] === "'" ? v.slice(1) : typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : v))); },
       getLastRow() { return rows.length; },
       getLastColumn() { return rows.reduce((m, r) => Math.max(m, r.length), 0); },
       getDataRange() { return { getValues: () => rows.map((r) => { const w = sh.getLastColumn(); const c = r.slice(); while (c.length < w) c.push(''); return c; }) }; },
@@ -111,7 +112,7 @@ function createBackend(opts = {}) {
     CacheService: { getScriptCache: () => cache },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     SpreadsheetApp: { getActiveSpreadsheet: () => ss },
-    MailApp: { getRemainingDailyQuota: () => 100 - mail.length, sendEmail: (o) => mail.push(o) },
+    MailApp: { getRemainingDailyQuota: () => 100 - mail.length, sendEmail: (o) => { if (ctx.__mailDown) throw new Error('Mail service down'); mail.push(o); } },
     UrlFetchApp: { fetch: makeSquare(square) },
     Utilities: {
       formatDate: tzFormat,
