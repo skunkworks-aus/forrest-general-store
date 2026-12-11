@@ -195,8 +195,12 @@ textarea { padding: 12px 14px; min-height: 96px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 @media print { .site-header, .site-footer, .notice, .test-banner { display: none; } }
 
-/* store photos (December 2026); 2px corners, no shadows */
-.pic { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; background: #ECE8DF; }
-.pic.square { aspect-ratio: 1 / 1; }
-.pic.wide { aspect-ratio: 21 / 9; }
-.pic.fill { height: 100%; aspect-ratio: auto; min-height: 360px; border-radius: 0; }
+/* store photos (December 2026). Whole frame shown where it fits, edges fade softly into the page, tones softened slightly to sit with the palette. No shadows. */
+.pic { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: saturate(0.88) sepia(0.06) brightness(1.02);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+.pic.tall { aspect-ratio: 3 / 4; }
+.pic.wide { aspect-ratio: 16 / 9; object-position: center 60%; }
+.pic.fill { height: 100%; aspect-ratio: auto; min-height: 360px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%), linear-gradient(to top, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 18%), linear-gradient(to top, transparent, #000 14%); }
+@media (max-width: 899px) { .pic.fill { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent); } }
