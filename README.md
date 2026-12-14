@@ -56,6 +56,7 @@ No passwords, keys, client notes, reports or proposals. Strip location data from
 | `v2/src/layout.html`, `v2/src/pages/` | Page sources. Run `python3 v2/build.py` after editing |
 | `v2/*.html` | Built pages. Don't edit by hand |
 | `v2/staff.html` | Staff page (PIN protected). Not linked from the site |
+| `v2/assets/gate.js` | Preview password screen on every v2 page until launch. Not real security, since this repository is public. The file says how to change the password or remove it |
 | `v2/assets/` | Styles, scripts, `config.js` (the ordering server address) |
 | `apps-script/` | The ordering server and its setup guide |
 | `tests/` | Backend tests, a local test server and browser tests |
