@@ -3,7 +3,7 @@
 The website for Forrest General Store, a cafe, provedore and post office at 33 Grant St, Forrest VIC 3236.
 It shows the menu, hours and directions, and takes orders for catering, cakes, picnic packs, hampers and gift vouchers, paid with Square and collected in store. It also has the Forrest Trails game, the club, and a staff page.
 
-Live at https://skunkworks-aus.github.io/forrest-general-store/ (to move to https://forrestgeneralstore.au/). Until launch every page asks for a preview password first.
+Live at https://forrestgeneralstore.au/ (the old address https://skunkworks-aus.github.io/forrest-general-store/ forwards there). Until launch every page asks for a preview password first.
 
 ## Who owns it
 
@@ -22,6 +22,7 @@ Static pages with no libraries. Orders go to a free Google Apps Script with a Go
 | `assets/` | Styles, scripts, photos, `config.js` (the ordering server address) |
 | `assets/gate.js` | Preview password screen on every page until launch. Not real security, since this repository is public. The file says how to change the password or remove it |
 | `v2/` | Built by `build.py`: sends old `/v2/` links to the same page at the main address |
+| `CNAME` | The domain GitHub Pages serves the site on |
 | `404.html` | Page shown for a wrong address |
 | `og.jpg` | Picture used when the link is shared |
 | `apps-script/` | The ordering server and its setup guide (`apps-script/README.md`) |
@@ -38,7 +39,6 @@ Static pages with no libraries. Orders go to a free Google Apps Script with a Go
 ## Not built yet
 
 - Some photos ("Photo to come" on the page)
-- The store's own domain name
 
 ## Rules for this public repository
 
