@@ -1,5 +1,5 @@
-// Local test server: the v2 site, the real Code.gs behind /api, and a stand-in Square checkout.
-// Run: node tests/server.js   then open http://localhost:8080/v2/
+// Local test server: the site, the real Code.gs behind /api, and a stand-in Square checkout.
+// Run: node tests/server.js   then open http://localhost:8080/
 'use strict';
 const http = require('http');
 const fs = require('fs');
@@ -8,7 +8,7 @@ const { createBackend } = require('./harness');
 
 const PORT = Number(process.env.PORT || 8080);
 const ROOT = path.join(__dirname, '..');
-const b = createBackend({ props: { SITE_URL: `http://localhost:${PORT}/v2/` }, payBase: `http://localhost:${PORT}/fake-square/pay` });
+const b = createBackend({ props: { SITE_URL: `http://localhost:${PORT}/` }, payBase: `http://localhost:${PORT}/fake-square/pay` });
 if (process.env.FAKE_NOW) b.setNow(process.env.FAKE_NOW);
 // Test prices only, so the forms have something to show. The real prices come from the owner.
 b.setProduct('sandwich-platter', 45);
@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
     return send(res, 200, 'text/html; charset=utf-8', `<!doctype html><title>Test checkout</title><main style="font-family:sans-serif;padding:40px"><h1>Test checkout (stand-in for Square)</h1><p>Total $${(o.total / 100).toFixed(2)}</p><form method="post"><button type="submit">Pay (test)</button></form><p><a href="${l.redirect}">Back without paying</a></p></main>`);
   }
   if (url.pathname === '/test/state') return send(res, 200, 'application/json', JSON.stringify({ orders: b.table('Orders'), vouchers: b.table('Vouchers'), club: b.table('Club'), mail: b.mail, refunds: b.square.refunds }));
-  if (url.pathname === '/v2/assets/config.js') {
+  if (url.pathname === '/assets/config.js') {
     return send(res, 200, 'text/javascript', `window.FGS_API_URL = 'http://localhost:${PORT}/api'; window.FGS_TEST_MODE = true;`);
   }
   let file = path.join(ROOT, decodeURIComponent(url.pathname));
@@ -50,4 +50,4 @@ const server = http.createServer((req, res) => {
   if (!fs.existsSync(file)) return send(res, 404, 'text/html; charset=utf-8', fs.readFileSync(path.join(ROOT, '404.html')));
   send(res, 200, TYPES[path.extname(file)] || 'application/octet-stream', fs.readFileSync(file));
 });
-server.listen(PORT, () => console.log(`Test site on http://localhost:${PORT}/v2/  (staff PIN 246810)`));
+server.listen(PORT, () => console.log(`Test site on http://localhost:${PORT}/  (staff PIN 246810)`));

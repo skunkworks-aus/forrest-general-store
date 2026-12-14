@@ -1,8 +1,8 @@
-// Preview password screen for v2 until launch.
+// Preview password screen for the site until launch.
 // This only hides the pages from casual visitors. The repository is public, so it is not real security.
 // To change the password: python3 -c "import hashlib;print(hashlib.sha256(b'NEW PASSWORD').hexdigest())"
 // and paste the result below. To remove the screen at launch, delete this file's <script> tag
-// from v2/src/layout.html and v2/staff.html, then run python3 v2/build.py.
+// from src/layout.html and staff.html, then run python3 build.py.
 (function () {
   var HASH = '47a4330ccde462910914990d88bb087575532cbf51c87680af9baf1a67bbbdd3';
   var KEY = 'fgs-preview';

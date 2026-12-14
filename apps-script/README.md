@@ -31,13 +31,13 @@ Apps Script → Project Settings → Script properties → add:
 | `SQUARE_ENV` | `sandbox` (change to `production` at launch) |
 | `SQUARE_TOKEN` | the Square access token |
 | `SQUARE_LOCATION_ID` | the Square location ID |
-| `SITE_URL` | `https://skunkworks-aus.github.io/forrest-general-store/v2/` (the real domain later) |
+| `SITE_URL` | `https://skunkworks-aus.github.io/forrest-general-store/` (`https://forrestgeneralstore.au/` once the domain is pointed at the site) |
 
 ## 4. Publish the script
 
 1. Deploy → New deployment → type **Web app**. Execute as **Me**, access **Anyone**.
 2. Copy the web app URL (ends in `/exec`).
-3. Put it in `v2/assets/config.js` as `window.FGS_API_URL`.
+3. Put it in `assets/config.js` as `window.FGS_API_URL`.
 4. Run `installTriggers` once. It checks Square every 10 minutes for payments that came in after the customer closed the page, and clears unpaid orders after a day.
 
 After any change to `Code.gs`: Deploy → Manage deployments → edit → Version: New version. The URL stays the same.
@@ -61,6 +61,6 @@ After any change to `Code.gs`: Deploy → Manage deployments → edit → Versio
 
 ```
 TZ=Australia/Melbourne node --test tests/backend.test.js
-node tests/server.js        # then open http://localhost:8080/v2/ (staff PIN 246810)
+node tests/server.js        # then open http://localhost:8080/ (staff PIN 246810)
 python3 tests/e2e.py        # with the server running; needs Playwright
 ```

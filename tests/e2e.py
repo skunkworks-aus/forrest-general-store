@@ -1,15 +1,15 @@
-"""End-to-end test of the v2 site against tests/server.js (real Code.gs, stand-in Square).
+"""End-to-end test of the site against tests/server.js (real Code.gs, stand-in Square).
 Run: node tests/server.js &  then  python3 tests/e2e.py
 """
 import json, re, sys, urllib.request, pathlib
 from playwright.sync_api import sync_playwright, expect
 
-BASE = 'http://localhost:8080/v2/'
+BASE = 'http://localhost:8080/'
 SHOTS = pathlib.Path('/tmp/fgs-shots'); SHOTS.mkdir(exist_ok=True)
 PAGES = ['index.html', 'menu.html', 'order.html', 'catering.html', 'cakes.html', 'picnics.html', 'hampers.html',
          'vouchers.html', 'visit.html', 'trails.html', 'club.html', 'terms.html', 'privacy.html', 'hello.html', 'staff.html']
 results = []
-# Skip the preview password screen (v2/assets/gate.js); one test below checks the screen itself.
+# Skip the preview password screen (assets/gate.js); one test below checks the screen itself.
 UNLOCK = "localStorage.setItem('fgs-preview', '47a4330ccde462910914990d88bb087575532cbf51c87680af9baf1a67bbbdd3')"
 
 def check(name, fn):
@@ -57,7 +57,7 @@ with sync_playwright() as p:
         for name in PAGES:
             page.goto(BASE + name)
             for href in page.eval_on_selector_all('a[href]', 'els => els.map(e => e.href)'):
-                if href.startswith('http://localhost:8080/v2/') and href.split('#')[0] not in seen:
+                if href.startswith('http://localhost:8080/') and href.split('#')[0] not in seen:
                     seen.add(href.split('#')[0])
                     code = urllib.request.urlopen(href.split('#')[0]).status if True else 0
                     if code != 200: bad.append(href)
