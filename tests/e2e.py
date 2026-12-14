@@ -9,6 +9,8 @@ SHOTS = pathlib.Path('/tmp/fgs-shots'); SHOTS.mkdir(exist_ok=True)
 PAGES = ['index.html', 'menu.html', 'order.html', 'catering.html', 'cakes.html', 'picnics.html', 'hampers.html',
          'vouchers.html', 'visit.html', 'trails.html', 'club.html', 'terms.html', 'privacy.html', 'hello.html', 'staff.html']
 results = []
+# Skip the preview password screen (v2/assets/gate.js); one test below checks the screen itself.
+UNLOCK = "localStorage.setItem('fgs-preview', '47a4330ccde462910914990d88bb087575532cbf51c87680af9baf1a67bbbdd3')"
 
 def check(name, fn):
     try:
@@ -22,6 +24,7 @@ def state():
 with sync_playwright() as p:
     browser = p.chromium.launch()
     ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
+    ctx.add_init_script(UNLOCK)
     page = ctx.new_page()
     errors = []
     page.on('console', lambda m: errors.append(f'{page.url}: {m.text}') if m.type == 'error' and 'fonts.g' not in m.text else None)
@@ -34,6 +37,20 @@ with sync_playwright() as p:
             assert page.locator('h1').count() >= 1, name + ' has no h1'
             assert page.title().endswith('Forrest General Store'), name
     check('every page loads with a title and one h1', every_page_loads)
+
+    def password_screen():
+        c = browser.new_context(); pg = c.new_page()
+        pg.goto(BASE + 'menu.html')
+        expect(pg.locator('.gate')).to_be_visible()
+        expect(pg.locator('main#main')).to_be_hidden()
+        pg.fill('#gate-pw', 'wrong'); pg.click('.gate button')
+        expect(pg.locator('.gate-error')).to_be_visible()
+        pg.evaluate(UNLOCK)
+        pg.goto(BASE + 'visit.html')
+        expect(pg.locator('main#main')).to_be_visible()
+        expect(pg.locator('.gate')).to_have_count(0)
+        c.close()
+    check('preview password screen hides pages until the password is entered', password_screen)
 
     def links_resolve():
         seen = set(); bad = []
@@ -173,6 +190,7 @@ with sync_playwright() as p:
 
     def offline_mode():
         c2 = browser.new_context()
+        c2.add_init_script(UNLOCK)
         pg = c2.new_page()
         pg.route('**/assets/config.js', lambda r: r.fulfill(body="window.FGS_API_URL='';", content_type='text/javascript'))
         pg.goto(BASE + 'catering.html')
@@ -185,6 +203,7 @@ with sync_playwright() as p:
 
     def phone_width():
         c3 = browser.new_context(viewport={'width': 320, 'height': 700}, is_mobile=True, has_touch=True)
+        c3.add_init_script(UNLOCK)
         pg = c3.new_page()
         wide = []
         for name in PAGES:
