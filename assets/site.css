@@ -200,3 +200,5 @@ textarea { padding: 12px 14px; min-height: 96px; resize: vertical; }
 .pic.tall { aspect-ratio: 3 / 4; }
 .pic.wide { aspect-ratio: 16 / 9; object-position: center 60%; }
 .pic.fill { height: 100%; aspect-ratio: auto; min-height: 360px; border-radius: 0; }
+.supplier-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); font-size: 19px; font-weight: 300; }
+.supplier-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
