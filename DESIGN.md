@@ -30,7 +30,7 @@ The drawn journey moves only when the visitor scrolls. Steam and drifting cloud 
 - **Dark ground with an ochre accent:** the forest road is dark green and the store's interior is timber with brass lights; ochre is the brass.
 - **Four equal boards inside:** they stand for four real areas of the shop (front counter, pie cabinet, shelves, post office counter).
 
-## Version 2 (`v2/`)
+## Version 2 (the main site since December 2026)
 
 v2 drops the drawn scroll journey (it lagged on some laptops) for plain, fast pages built around ordering. The design was agreed through clickable mockups in November and December 2026.
 

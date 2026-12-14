@@ -89,7 +89,7 @@ function createBackend(opts = {}) {
   let offset = 0;
   const clock = () => Date.now() + offset;
   const props = new Map(Object.entries(Object.assign({
-    SQUARE_ENV: 'sandbox', SQUARE_TOKEN: 'test-token', SQUARE_LOCATION_ID: 'LOC1', SITE_URL: 'http://localhost:8080/v2/'
+    SQUARE_ENV: 'sandbox', SQUARE_TOKEN: 'test-token', SQUARE_LOCATION_ID: 'LOC1', SITE_URL: 'http://localhost:8080/'
   }, opts.props || {})));
   const ss = makeSpreadsheet();
   const cache = makeCache(clock);

@@ -7,7 +7,7 @@
 - **Hours:** weekdays 8am to 4pm, weekends 8am to 2pm, closed Christmas Day. Supplied by the store through Skunkworks on 16 November 2026.
 - **Still to come from the owner:** her own words for an "our story" section, the pie and coffee lists, the post office services, the names of local producers, and real photos. The owner has not yet edited the copy.
 
-## Version 2: ordering site (in `v2/`, for testing)
+## Version 2: ordering site (now the main site; v1 moved to `v1/`)
 
 - **Customer:** the same visitors, plus locals and groups ordering ahead. They should be able to order catering, cakes, picnic packs, hampers and gift vouchers, pay with Square, and collect in store.
 - **Rules from the store (3 December 2026):** catering and cakes need one week's notice; pick-up in store only, within opening hours, at a time the customer chooses; pay when ordering; staff approve within one business day or the payment is refunded in full; picnic packs are shelf goods; hampers are seasonal; vouchers last at least 3 years.
