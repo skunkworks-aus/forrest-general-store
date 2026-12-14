@@ -31,7 +31,7 @@ var DEFAULT_SETTINGS = [
   ['store_phone', '(03) 5236 6496', 'Phone shown in emails'],
   ['hours_weekday', '08:00-16:00', 'Monday to Friday opening hours, 24-hour clock'],
   ['hours_weekend', '08:00-14:00', 'Saturday and Sunday opening hours'],
-  ['closed_dates', '2026-12-25,2027-12-25', 'Dates the store is closed, comma separated (YYYY-MM-DD)'],
+  ['closed_dates', '2026-12-25,2026-12-26,2027-12-25,2027-12-26', 'Dates the store is closed, comma separated (YYYY-MM-DD)'],
   ['blocked_dates', '', 'Dates you will not take pick-ups, comma separated'],
   ['notice_days_catering', '7', 'Days of notice for catering'],
   ['notice_days_cakes', '7', 'Days of notice for whole cakes'],

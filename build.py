@@ -11,8 +11,9 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 LAYOUT = (HERE / 'src' / 'layout.html').read_text()
-NAV = [('menu', 'menu.html', 'Menu'), ('catering', 'catering.html', 'Catering'),
-       ('hampers', 'hampers.html', 'Hampers and gifts'), ('visit', 'visit.html', 'Visit')]
+NAV = [('menu', 'menu.html', 'Menu'), ('store', 'store.html', 'In store'), ('catering', 'catering.html', 'Catering'),
+       ('hampers', 'hampers.html', 'Hampers and gifts'), ('visit', 'visit.html', 'Visit'),
+       ('explore', 'explore.html', 'Explore Forrest')]
 
 
 def nav_html(current):

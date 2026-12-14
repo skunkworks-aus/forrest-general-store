@@ -73,7 +73,7 @@
     }
     var banner = $('[data-test-banner]');
     if (banner && window.FGS_TEST_MODE) banner.hidden = false;
-    paintOpenNow(DEFAULT_HOURS, ['2026-12-25', '2027-12-25']);
+    paintOpenNow(DEFAULT_HOURS, ['2026-12-25', '2026-12-26', '2027-12-25', '2027-12-26']);
     catalog().then(function (c) {
       paintOpenNow(c.hours, c.closed_dates);
       var n = $('[data-notice]');
@@ -264,7 +264,7 @@
       if (dateHint) {
         dateHint.textContent = kind === 'picnics'
           ? 'Same day is fine. Allow about an hour.'
-          : 'Earliest pick-up: ' + longDate(min) + '. Weekends close at 2pm. Closed Christmas Day.';
+          : 'Earliest pick-up: ' + longDate(min) + '. Weekends close at 2pm. Closed Christmas Day and Boxing Day.';
       }
       checkDate();
       dateInput.addEventListener('change', checkDate);

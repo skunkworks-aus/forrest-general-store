@@ -163,7 +163,7 @@
       var d = addDays(monday, i);
       var cell = el('div', { class: 'day' + (d === data.today ? ' today' : '') });
       cell.appendChild(el('strong', {}, shortDate(d)));
-      if (blocked.indexOf(d) >= 0 || d.slice(5) === '12-25') cell.appendChild(el('span', { class: 'closed' }, 'No pick-ups'));
+      if (blocked.indexOf(d) >= 0 || (d.slice(5) === '12-25' || d.slice(5) === '12-26')) cell.appendChild(el('span', { class: 'closed' }, 'No pick-ups'));
       data.orders.filter(function (o) { return o.pickup_date === d && ['Confirmed', 'Ready', 'Collected', 'Paid'].indexOf(o.status) >= 0; })
         .sort(function (a, b) { return a.pickup_time < b.pickup_time ? -1 : 1; })
         .forEach(function (o) { cell.appendChild(el('span', { class: 'pill' }, time12(o.pickup_time) + ' ' + o.kind + (o.status === 'Paid' ? ' (to approve)' : '') + ' · ' + o.id)); });
