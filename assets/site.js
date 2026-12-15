@@ -455,6 +455,19 @@
     poll();
   }
 
+  function initCabinet() {
+    var cab = $('[data-cabinet]');
+    if (!cab) return;
+    var chips = $$('[data-filter]', cab), items = $$('[data-kind]', cab);
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        items.forEach(function (it) { it.hidden = f !== 'all' && it.getAttribute('data-kind') !== f; });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeader();
     initSpecials();
@@ -462,5 +475,6 @@
     initVoucherForm();
     initClub();
     initOrderStatus();
+    initCabinet();
   });
 })();
