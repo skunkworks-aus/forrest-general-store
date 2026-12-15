@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright, expect
 BASE = 'http://localhost:8080/'
 SHOTS = pathlib.Path('/tmp/fgs-shots'); SHOTS.mkdir(exist_ok=True)
 PAGES = ['index.html', 'menu.html', 'order.html', 'catering.html', 'cakes.html', 'picnics.html', 'hampers.html',
-         'vouchers.html', 'visit.html', 'store.html', 'explore.html', 'trails.html', 'club.html', 'terms.html', 'privacy.html', 'hello.html', 'staff.html']
+         'vouchers.html', 'visit.html', 'store.html', 'suppliers.html', 'events.html', 'cellar.html', 'explore.html', 'trails.html', 'club.html', 'terms.html', 'privacy.html', 'hello.html', 'staff.html']
 results = []
 # Skip the preview password screen (assets/gate.js); one test below checks the screen itself.
 UNLOCK = "localStorage.setItem('fgs-preview', '47a4330ccde462910914990d88bb087575532cbf51c87680af9baf1a67bbbdd3')"

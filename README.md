@@ -38,7 +38,7 @@ Static pages with no libraries. Orders go to a free Google Apps Script with a Go
 
 ## Not built yet
 
-- Some photos ("Photo to come" on the page)
+- Some photos ("Photo to come" on the page). The list is in `PHOTOS.md`
 
 ## Rules for this public repository
 
