@@ -66,10 +66,19 @@
     var toggle = $('.nav-toggle');
     var nav = $('.site-nav');
     if (toggle && nav) {
-      toggle.addEventListener('click', function () {
-        var open = nav.classList.toggle('is-open');
+      var setOpen = function (open) {
+        nav.hidden = !open;
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      toggle.addEventListener('click', function () { setOpen(nav.hidden); });
+      // close the drop-down with Escape, a tap outside it, or after picking a link
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !nav.hidden) { setOpen(false); toggle.focus(); }
       });
+      document.addEventListener('click', function (e) {
+        if (!nav.hidden && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+      });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
     }
     var banner = $('[data-test-banner]');
     if (banner && window.FGS_TEST_MODE) banner.hidden = false;
