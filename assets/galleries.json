@@ -125,61 +125,6 @@
       }
     ]
   },
-  "counter": {
-    "label": "From the pie warmer, the cabinet and the coffee machine",
-    "photos": [
-      {
-        "photo": "pies",
-        "alt": "A tray of pies fresh from the oven",
-        "caption": "Pies from the pie warmer"
-      },
-      {
-        "photo": "pie-thyme",
-        "alt": "A golden pie topped with thyme, seen from above on a timber table",
-        "caption": "Pies with flaky pastry"
-      },
-      {
-        "photo": "pie-poppy",
-        "alt": "A golden pie topped with poppy seeds, seen from above on a timber table",
-        "caption": "Pies change with the season"
-      },
-      {
-        "photo": "sausage-roll",
-        "alt": "A seeded sausage roll in a paper tray",
-        "caption": "Sausage rolls"
-      },
-      {
-        "photo": "spanakopita-tart",
-        "alt": "Spanakopita and a bacon and rainbow chard tart with handwritten price tags",
-        "caption": "Spanakopita and tarts"
-      },
-      {
-        "photo": "counter",
-        "alt": "The front counter: sandwiches and frittata in the glass cabinet, and shelves of sourdough loaves",
-        "caption": "Sandwiches, cakes and bread at the counter"
-      },
-      {
-        "photo": "doughnuts",
-        "alt": "Filled doughnuts and a basket of cheese pretzels on the counter",
-        "caption": "Doughnuts and cheese pretzels"
-      },
-      {
-        "photo": "danishes",
-        "alt": "Fruit danishes in the cabinet",
-        "caption": "Pastries from the cabinet"
-      },
-      {
-        "photo": "coffee",
-        "alt": "Espresso pouring into a Forrest General cup",
-        "caption": "Hello Coffee"
-      },
-      {
-        "photo": "pie-family-chicken",
-        "alt": "A family-size chicken and spring vegetable pie, sealed for the fridge, with a Forrest General label",
-        "caption": "Family pies to take home"
-      }
-    ]
-  },
   "visit": {
     "label": "Around the store",
     "photos": [
@@ -207,6 +152,91 @@
         "photo": "drinks-wall",
         "alt": "The drinks wall: local wines, Forrest Brewing beers and Flores cider on timber shelves, and a fridge of cold cans",
         "caption": "Local wine, beer and cider to take away"
+      }
+    ]
+  },
+  "pie-warmer": {
+    "label": "The pie warmer",
+    "photos": [
+      {
+        "photo": "pies",
+        "alt": "A tray of pies fresh from the oven",
+        "caption": "Pies from the warmer"
+      },
+      {
+        "photo": "pie-thyme",
+        "alt": "A golden pie topped with thyme, seen from above on a timber table",
+        "caption": "A pie with thyme"
+      },
+      {
+        "photo": "pie-poppy",
+        "alt": "A golden pie topped with poppy seeds, seen from above on a timber table",
+        "caption": "A pie with poppy seeds"
+      },
+      {
+        "photo": "sausage-roll",
+        "alt": "A seeded sausage roll in a paper tray",
+        "caption": "Sausage rolls"
+      },
+      {
+        "photo": "spanakopita-tart",
+        "alt": "Spanakopita and a bacon and rainbow chard tart with handwritten price tags",
+        "caption": "Spanakopita and tarts"
+      },
+      {
+        "photo": "pie-family-beef",
+        "alt": "A family-size beef pie, sealed for the fridge, with a Forrest General label",
+        "caption": "Family pies to take home"
+      }
+    ]
+  },
+  "coffee": {
+    "label": "Coffee",
+    "photos": [
+      {
+        "photo": "coffee",
+        "alt": "Espresso pouring into a Forrest General cup",
+        "caption": "Hello Coffee"
+      },
+      {
+        "photo": "interior",
+        "alt": "Inside the store: the coffee counter, cake cabinets and Forrest General tote bags",
+        "caption": "The coffee counter"
+      },
+      {
+        "photo": "coffee-beans",
+        "alt": "Bags of Hello Coffee, The Daily Blend and The Dark Seas, on a timber table",
+        "caption": "Hello Coffee beans to take home"
+      },
+      {
+        "photo": "milk-shelf",
+        "alt": "Cartons of barista oat, soy, almond and lactose free milk on a timber shelf",
+        "caption": "Oat, soy, almond and lactose free milk"
+      }
+    ]
+  },
+  "cabinet": {
+    "label": "The cabinet and the bread shelves",
+    "photos": [
+      {
+        "photo": "counter",
+        "alt": "The front counter: sandwiches and frittata in the glass cabinet, and shelves of sourdough loaves",
+        "caption": "Sandwiches and frittata in the cabinet"
+      },
+      {
+        "photo": "danishes",
+        "alt": "Fruit danishes in the cabinet",
+        "caption": "Pastries from the cabinet"
+      },
+      {
+        "photo": "doughnuts",
+        "alt": "Filled doughnuts and a basket of cheese pretzels on the counter",
+        "caption": "Doughnuts and cheese pretzels"
+      },
+      {
+        "photo": "sourdough",
+        "alt": "Sourdough loaves, some topped with seeds",
+        "caption": "Loaves on the bread shelves"
       }
     ]
   }
