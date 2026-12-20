@@ -17,7 +17,7 @@ b.setProduct('carrot-cake', 40);
 b.setProduct('lake-elizabeth-pack', 28);
 b.setProduct('christmas-hamper', 120);
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 
 function send(res, code, type, body, headers) { res.writeHead(code, Object.assign({ 'Content-Type': type }, headers || {})); res.end(body); }
 

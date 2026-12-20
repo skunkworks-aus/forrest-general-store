@@ -55,3 +55,9 @@ Reasons for choices that could look like defaults:
 
 - **Cream and sage bands:** the store's walls and its painted side-wall badge; the olive is the verandah sign.
 - **Small spaced capitals over sections:** they copy the lettering on the store's circular badge, and are used only above the main sections, not every heading.
+
+## Photos and galleries (round 1, 20 December 2026)
+
+- **Photos:** every store photo goes through `tools/prepare_photos.py`, which applies one shared warm grade (slightly warmer white balance, lifted shadows, a touch more colour) so photos shot on different days sit together. The old CSS filter that greyed photos down is gone. Asked for by the store: "make the photos warmer, they look dull".
+- **Rolling galleries:** a row of photos you can swipe on a phone or step through with the arrows. This is the one motion on the site: while a gallery is on screen it moves on one photo every 4.5 seconds. It stops for good once the visitor touches, scrolls, clicks or tabs into it, pauses while the mouse is over it, and never moves with reduced motion set. Asked for by the store ("make them rolling photos, we will add more"). Galleries come from `assets/galleries.json`, so adding a photo means adding one line.
+- **Card thumbnails:** cards that stand for something you can see in the store carry a photo of it. Cards that link out (walks, maps, places to stay) stay text until we have photos we are allowed to use.

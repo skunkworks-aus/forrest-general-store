@@ -5,9 +5,11 @@ Run: python3 build.py
 Each page starts with a line like:
 <!--{"title": "Catering", "description": "...", "nav": "catering"}-->
 """
+import html
 import json
 import pathlib
 import re
+import struct
 
 HERE = pathlib.Path(__file__).resolve().parent
 LAYOUT = (HERE / 'src' / 'layout.html').read_text()
@@ -48,6 +50,46 @@ def menu_html(page):
     return '\n'.join(out)
 
 
+GALLERIES = json.loads((HERE / 'assets' / 'galleries.json').read_text())
+
+
+def webp_size(path):
+    """Width and height of a .webp file, read from its header."""
+    data = path.read_bytes()[:40]
+    chunk = data[12:16]
+    if chunk == b'VP8X':
+        return 1 + int.from_bytes(data[24:27], 'little'), 1 + int.from_bytes(data[27:30], 'little')
+    if chunk == b'VP8L':
+        b = int.from_bytes(data[21:25], 'little')
+        return 1 + (b & 0x3FFF), 1 + ((b >> 14) & 0x3FFF)
+    w, h = struct.unpack('<HH', data[26:30])
+    return w & 0x3FFF, h & 0x3FFF
+
+
+def gallery_html(name):
+    """A rolling photo gallery, from assets/galleries.json. Works without JavaScript as a row you can swipe."""
+    if name not in GALLERIES:
+        raise SystemExit(f'gallery "{name}" is not in assets/galleries.json')
+    g = GALLERIES[name]
+    items = []
+    for item in g['photos']:
+        photo = item['photo']
+        small = HERE / 'assets' / 'photos' / f'{photo}-600.webp'
+        if not small.exists():
+            raise SystemExit(f'gallery "{name}": assets/photos/{photo}-600.webp is missing (run tools/prepare_photos.py)')
+        w, h = webp_size(small)
+        alt, cap = html.escape(item['alt']), html.escape(item['caption'])
+        items.append(f'<figure class="g-item"><img src="assets/photos/{photo}-600.webp" '
+                     f'srcset="assets/photos/{photo}-600.webp 600w, assets/photos/{photo}.webp 1200w" '
+                     f'sizes="(max-width: 600px) 75vw, 400px" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">'
+                     f'<figcaption>{cap}</figcaption></figure>')
+    label = html.escape(g['label'])
+    return (f'<div class="gallery" data-gallery="{name}" role="region" aria-roledescription="carousel" aria-label="{label}">'
+            f'<div class="g-track" tabindex="0">{"".join(items)}</div>'
+            '<div class="g-controls" hidden><button class="g-btn" type="button" data-dir="-1" aria-label="Previous photos">&#8592;</button>'
+            '<button class="g-btn" type="button" data-dir="1" aria-label="Next photos">&#8594;</button></div></div>')
+
+
 def build():
     count = 0
     for src in sorted((HERE / 'src' / 'pages').glob('*.html')):
@@ -56,7 +98,7 @@ def build():
         if not m:
             raise SystemExit(f'{src.name}: missing the settings line at the top')
         meta = json.loads(m.group(1))
-        body = text[m.end():]
+        body = re.sub(r'<!--gallery:([a-z-]+)-->', lambda g: gallery_html(g.group(1)), text[m.end():])
         page = (LAYOUT
                 .replace('{{title}}', meta['title'])
                 .replace('{{description}}', meta['description'])

@@ -1,0 +1,213 @@
+{
+  "_about": "Photo galleries. Each gallery is a list of photos from assets/photos/ (name without .webp), with alt text and a caption. To add a photo: put it through tools/prepare_photos.py, add a line here, then run python3 build.py.",
+  "shelves": {
+    "label": "Things on our shelves",
+    "photos": [
+      {
+        "photo": "shelves",
+        "alt": "The store shelves: cereal, pasta, sauces, jams and pantry staples, with fruit in baskets and the gift table in front",
+        "caption": "Pantry shelves and the gift table"
+      },
+      {
+        "photo": "tote-bag",
+        "alt": "A Forrest General jute tote bag with the red Forrest General badge, carried over a shoulder",
+        "caption": "Forrest General tote bags"
+      },
+      {
+        "photo": "coffee-beans",
+        "alt": "Bags of Hello Coffee, The Daily Blend and The Dark Seas, on a timber table",
+        "caption": "Hello Coffee beans, roasted in Apollo Bay"
+      },
+      {
+        "photo": "honey",
+        "alt": "Two jars of The Apiary Victorian honey, a large and a small",
+        "caption": "The Apiary Victorian honey"
+      },
+      {
+        "photo": "cap",
+        "alt": "A brown cap with FORREST embroidered in white",
+        "caption": "Forrest caps"
+      },
+      {
+        "photo": "mitchs-chutney",
+        "alt": "A jar of Mitch's Preserves tomato chutney",
+        "caption": "Mitch's Preserves"
+      },
+      {
+        "photo": "otway-pasta",
+        "alt": "A box of Otway Pasta Company gluten free torchio",
+        "caption": "Otway Pasta Company"
+      },
+      {
+        "photo": "tea",
+        "alt": "Six boxes of Love Tea organic tea, each with a dried flower or leaf on top",
+        "caption": "Love Tea"
+      },
+      {
+        "photo": "lanas-relish",
+        "alt": "A jar of Lana's Garden rhubarb relish",
+        "caption": "Lana's Garden relishes and jams"
+      },
+      {
+        "photo": "cunliffe-jam",
+        "alt": "A jar of Cunliffe and Waters Yarra Valley strawberry jam",
+        "caption": "Cunliffe and Waters"
+      },
+      {
+        "photo": "ottolenghi-harissa",
+        "alt": "A jar of Ottolenghi pomegranate, rose and preserved lemon harissa",
+        "caption": "Ottolenghi pastes"
+      },
+      {
+        "photo": "sourdough",
+        "alt": "Sourdough loaves, some topped with seeds",
+        "caption": "Sourdough loaves"
+      },
+      {
+        "photo": "garlic",
+        "alt": "Bunches of locally grown spring garlic with a handwritten sign",
+        "caption": "Locally grown garlic, in season"
+      },
+      {
+        "photo": "drinks",
+        "alt": "Shelves of local wine, cider and beer, with Forrest cans in the fridge beside them",
+        "caption": "Local wine, cider and beer · in store only"
+      },
+      {
+        "photo": "lollies",
+        "alt": "A shelf stand of chocolates and lollies by the door, next to the drinks fridge",
+        "caption": "Chocolates and lollies for the drive"
+      }
+    ]
+  },
+  "gifts": {
+    "label": "Gifts and Forrest goods",
+    "photos": [
+      {
+        "photo": "gift-table",
+        "alt": "The gift table in the store: Christmas puddings, Ottolenghi homewares, Hello Coffee, Forrest caps and gift tins",
+        "caption": "The gift table at Christmas"
+      },
+      {
+        "photo": "pudding",
+        "alt": "A Barossa Valley brandy and macadamia pudding on a pink plate, with Hello Coffee and an Ottolenghi gift box behind",
+        "caption": "Christmas puddings and homewares"
+      },
+      {
+        "photo": "tote-bag",
+        "alt": "A Forrest General jute tote bag with the red Forrest General badge, carried over a shoulder",
+        "caption": "Forrest General tote bags"
+      },
+      {
+        "photo": "cap",
+        "alt": "A brown cap with FORREST embroidered in white",
+        "caption": "Forrest caps"
+      },
+      {
+        "photo": "coffee-beans",
+        "alt": "Bags of Hello Coffee, The Daily Blend and The Dark Seas, on a timber table",
+        "caption": "Hello Coffee beans"
+      },
+      {
+        "photo": "honey",
+        "alt": "Two jars of The Apiary Victorian honey, a large and a small",
+        "caption": "The Apiary honey"
+      },
+      {
+        "photo": "tea",
+        "alt": "Six boxes of Love Tea organic tea, each with a dried flower or leaf on top",
+        "caption": "Love Tea"
+      },
+      {
+        "photo": "stickers-postcards",
+        "alt": "Forrest stickers and postcards by the till",
+        "caption": "Forrest stickers and postcards"
+      }
+    ]
+  },
+  "counter": {
+    "label": "From the pie warmer, the cabinet and the coffee machine",
+    "photos": [
+      {
+        "photo": "pies",
+        "alt": "A tray of pies fresh from the oven",
+        "caption": "Pies from the pie warmer"
+      },
+      {
+        "photo": "pie-thyme",
+        "alt": "A golden pie topped with thyme, seen from above on a timber table",
+        "caption": "Pies with flaky pastry"
+      },
+      {
+        "photo": "pie-poppy",
+        "alt": "A golden pie topped with poppy seeds, seen from above on a timber table",
+        "caption": "Pies change with the season"
+      },
+      {
+        "photo": "sausage-roll",
+        "alt": "A seeded sausage roll in a paper tray",
+        "caption": "Sausage rolls"
+      },
+      {
+        "photo": "spanakopita-tart",
+        "alt": "Spanakopita and a bacon and rainbow chard tart with handwritten price tags",
+        "caption": "Spanakopita and tarts"
+      },
+      {
+        "photo": "counter",
+        "alt": "The front counter: sandwiches and frittata in the glass cabinet, and shelves of sourdough loaves",
+        "caption": "Sandwiches, cakes and bread at the counter"
+      },
+      {
+        "photo": "doughnuts",
+        "alt": "Filled doughnuts and a basket of cheese pretzels on the counter",
+        "caption": "Doughnuts and cheese pretzels"
+      },
+      {
+        "photo": "danishes",
+        "alt": "Fruit danishes in the cabinet",
+        "caption": "Pastries from the cabinet"
+      },
+      {
+        "photo": "coffee",
+        "alt": "Espresso pouring into a Forrest General cup",
+        "caption": "Hello Coffee"
+      },
+      {
+        "photo": "pie-family-chicken",
+        "alt": "A family-size chicken and spring vegetable pie, sealed for the fridge, with a Forrest General label",
+        "caption": "Family pies to take home"
+      }
+    ]
+  },
+  "visit": {
+    "label": "Around the store",
+    "photos": [
+      {
+        "photo": "shopfront-day",
+        "alt": "The white Forrest General shopfront on Grant St, with picnic tables and planter boxes out front",
+        "caption": "Look for the white verandah on Grant St"
+      },
+      {
+        "photo": "postbox",
+        "alt": "The red Australia Post box on the verandah post, beside a wine barrel and a jasmine planter",
+        "caption": "The post box is on the verandah"
+      },
+      {
+        "photo": "interior",
+        "alt": "Inside the store: the coffee counter, cake cabinets and Forrest General tote bags",
+        "caption": "The coffee counter inside"
+      },
+      {
+        "photo": "counter",
+        "alt": "The front counter: sandwiches and frittata in the glass cabinet, and shelves of sourdough loaves",
+        "caption": "The cabinet and bread shelves"
+      },
+      {
+        "photo": "drinks-wall",
+        "alt": "The drinks wall: local wines, Forrest Brewing beers and Flores cider on timber shelves, and a fridge of cold cans",
+        "caption": "Local wine, beer and cider to take away"
+      }
+    ]
+  }
+}

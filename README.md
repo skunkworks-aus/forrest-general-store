@@ -20,6 +20,8 @@ Static pages with no libraries. Orders go to a free Google Apps Script with a Go
 | `*.html` | Built pages. Don't edit by hand |
 | `staff.html` | Staff page (PIN protected). Not linked from the site |
 | `assets/` | Styles, scripts, photos, `config.js` (the ordering server address) |
+| `assets/galleries.json` | The rolling photo galleries. `build.py` draws them where a page says `<!--gallery:NAME-->` |
+| `tools/prepare_photos.py` | Grades, resizes and strips location data from new photos. See `PHOTOS.md` |
 | `assets/gate.js` | Preview password screen on every page until launch. Not real security, since this repository is public. The file says how to change the password or remove it |
 | `v2/` | Built by `build.py`: sends old `/v2/` links to the same page at the main address |
 | `CNAME` | The domain GitHub Pages serves the site on |
@@ -33,12 +35,12 @@ Static pages with no libraries. Orders go to a free Google Apps Script with a Go
 
 1. Edit the files in `src/`.
 2. Run `python3 build.py`.
-3. Run `node tests/server.js`, open http://localhost:8080/ and check it, including on a phone-width window.
+3. Run `node tests/server.js`, open http://localhost:8080/ and check it, including on a phone-width window. The browser tests (`tests/e2e.py`) expect the test date 3 December 2026, so start the server with `FAKE_NOW=2026-12-03T10:00:00+11:00 node tests/server.js` before running them.
 4. Commit on a branch and open a pull request. Anything merged to `main` goes live.
 
 ## Not built yet
 
-- Some photos ("Photo to come" on the page). The list is in `PHOTOS.md`
+- Some photos ("Photo to come" on the page): catering, picnic packs, and the walks and places on the Explore page. The list is in `PHOTOS.md`
 
 ## Rules for this public repository
 

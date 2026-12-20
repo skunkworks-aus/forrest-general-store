@@ -225,8 +225,22 @@ textarea { padding: 12px 14px; min-height: 96px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 @media print { .site-header, .site-footer, .notice, .test-banner { display: none; } }
 
-/* store photos (December 2026). Whole frame shown where it fits, clean 2px corners, tones softened slightly to sit with the palette. No shadows, no fades. */
-.pic { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; filter: saturate(0.9) sepia(0.05); }
+/* store photos. The warm grade is baked into the files (tools/prepare_photos.py), so no CSS filter. Clean 2px corners, no shadows, no fades. */
+.pic { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+.card .pic { border-radius: 2px 2px 0 0; }
+
+/* rolling photo galleries (assets/galleries.json, drawn by build.py) */
+.gallery { display: flex; flex-direction: column; gap: 12px; }
+.g-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: var(--field) transparent; }
+.g-track:focus-visible { outline-offset: 4px; }
+.g-item { flex: none; width: min-content; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
+.g-item img { height: clamp(260px, 34vw, 380px); width: auto; max-width: none; object-fit: cover; border-radius: 2px; }
+.g-controls { display: flex; gap: 10px; justify-content: flex-end; }
+.g-btn { font: inherit; font-size: 20px; width: 48px; height: 48px; border: 1px solid var(--charcoal); background: transparent; color: var(--charcoal); border-radius: 2px; cursor: pointer; }
+.g-btn:hover { background: var(--charcoal); color: var(--white); }
+.band.sage .g-btn, .band.cream .g-btn { background: var(--white); }
+.band.sage .g-btn:hover, .band.cream .g-btn:hover { background: var(--charcoal); }
+@media (prefers-reduced-motion: no-preference) { .g-track { scroll-behavior: smooth; } }
 .pic.tall { aspect-ratio: 3 / 4; }
 .pic.wide { aspect-ratio: 16 / 9; object-position: center 60%; }
 .pic.fill { height: 100%; aspect-ratio: auto; min-height: 360px; border-radius: 0; }
