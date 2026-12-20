@@ -75,6 +75,7 @@ var ROUTES = {
   checkOrder: checkOrder,
   joinClub: joinClub,
   leaveClub: leaveClub,
+  supplierEnquiry: supplierEnquiry,
   staffLogin: staffLogin,
   staffData: staffGuard_(staffData),
   staffAction: staffGuard_(staffAction),
@@ -234,11 +235,38 @@ function joinClub(req) {
     var s = settings_();
     var unsub = siteUrl_() + 'club.html?leave=' + encodeURIComponent(token);
     sendEmail_(email, 'Welcome to the Forrest club',
-      '<p>Thanks for joining. Once a month we will send seasonal hampers, specials from the kitchen and what is on in Forrest.</p>' +
+      '<p>Thanks for joining. Once a month we will send seasonal hampers, specials and what is on in Forrest.</p>' +
       '<p><a href="' + esc_(unsub) + '">Leave the club</a> at any time.</p>', s);
   } finally {
     lock.releaseLock();
   }
+  return { ok: true };
+}
+
+/** A maker or grower asking to sell through the store. Emails the store; nothing is stored but a log line. */
+function supplierEnquiry(req) {
+  if (req.website) fail_('Please try again.');
+  var business = clean_(req.business, 120);
+  var name = clean_(req.name, 80);
+  var email = clean_(req.email, 120).toLowerCase();
+  var phone = clean_(req.phone, 30);
+  var place = clean_(req.place, 80);
+  var products = clean_(req.products, 1500);
+  if (!business) fail_('Please enter your business name.', 'business');
+  if (!name) fail_('Please enter your name.', 'name');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail_('Please enter a valid email address.', 'email');
+  if (products.length < 10) fail_('Please tell us a little about what you make.', 'products');
+  rateLimit_('supplier:' + email, 3, 3600, 'Please try again later.');
+  rateLimit_('supplier:all', 30, 3600, 'Please try again later.');
+  var s = settings_();
+  var to = s.staff_email || s.store_email;
+  if (!to) fail_('Please email us instead.');
+  sendEmail_(to, 'Supplier enquiry: ' + business,
+    '<p><strong>' + esc_(business) + '</strong>' + (place ? ' · ' + esc_(place) : '') + '</p>' +
+    '<p>' + esc_(name) + ' · ' + esc_(email) + (phone ? ' · ' + esc_(phone) : '') + '</p>' +
+    '<p>' + esc_(products).replace(/\n/g, '<br>') + '</p>' +
+    '<p>Reply to this email to answer them directly.</p>', s, null, email);
+  log_('supplier enquiry', business + ' ' + email);
   return { ok: true };
 }
 
@@ -655,12 +683,12 @@ function emailStaff_(r, s) {
     (NEEDS_APPROVAL[r.kind] ? '<p>Approve or decline it on the staff page within one business day.</p>' : ''), s);
 }
 
-function sendEmail_(to, subject, html, s, attachments) {
+function sendEmail_(to, subject, html, s, attachments, replyTo) {
   if (MailApp.getRemainingDailyQuota() < 1) {
     log_('email skipped, daily limit reached', to + ' ' + subject);
     return;
   }
-  var opts = { to: to, subject: subject, htmlBody: html, name: s.store_name || 'Forrest General Store', replyTo: s.store_email || undefined };
+  var opts = { to: to, subject: subject, htmlBody: html, name: s.store_name || 'Forrest General Store', replyTo: replyTo || s.store_email || undefined };
   if (attachments) opts.attachments = attachments;
   // A failed email must not undo or hide a payment that already went through, so log it and carry on.
   try {

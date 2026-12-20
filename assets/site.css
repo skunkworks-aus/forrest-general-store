@@ -276,3 +276,13 @@ textarea { padding: 12px 14px; min-height: 96px; resize: vertical; }
 /* "often on the warmer" lists on Food and coffee: what's usually there, not a fixed menu. Staff "sold out" lines strike items through. */
 .often { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .often li.sold { text-decoration: line-through; color: var(--muted); }
+
+/* linked gallery slides (the home page banner): the whole slide is one link */
+.g-link { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
+.g-link figcaption { display: flex; flex-direction: column; gap: 4px; max-width: 30ch; }
+.g-link figcaption strong { font-weight: 500; font-size: 19px; }
+.g-link figcaption span { color: var(--muted); }
+.g-link figcaption .go { color: var(--olive); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.g-link:hover .go, .g-link:focus-visible .go { text-decoration-thickness: 2px; }
+.g-link:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 4px; }
+[data-gallery="featured"] .g-item img { height: clamp(300px, 40vw, 440px); }

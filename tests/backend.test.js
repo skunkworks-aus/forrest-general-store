@@ -282,3 +282,33 @@ test('a failed email is logged and does not hide a payment that went through', (
   assert.equal(s.order.status, 'Paid');
   assert.ok(b.table('Log').some((l) => l.action === 'email failed'));
 });
+
+test('supplier enquiry emails the store, replies go to the maker', () => {
+  const b = fresh();
+  const ok = b.api({ action: 'supplierEnquiry', business: 'Otway Honey Co', name: 'Jo Bee', email: 'Jo@Example.com', phone: '0400 000 000', place: 'Barramunga', products: 'Raw honey from hives in the Otways.\nAlso beeswax candles.' });
+  assert.equal(ok.ok, true);
+  const m = b.mail[b.mail.length - 1];
+  assert.equal(m.to, 'forrestgeneralstore@gmail.com');
+  assert.equal(m.replyTo, 'jo@example.com');
+  assert.match(m.subject, /Supplier enquiry: Otway Honey Co/);
+  assert.match(m.htmlBody, /beeswax candles/);
+});
+
+test('supplier enquiry checks its fields, escapes text and ignores bots', () => {
+  const b = fresh();
+  assert.equal(b.api({ action: 'supplierEnquiry', business: '', name: 'Jo', email: 'jo@example.com', products: 'Raw honey from the Otways' }).field, 'business');
+  assert.equal(b.api({ action: 'supplierEnquiry', business: 'X', name: 'Jo', email: 'nope', products: 'Raw honey from the Otways' }).field, 'email');
+  assert.equal(b.api({ action: 'supplierEnquiry', business: 'X', name: 'Jo', email: 'jo@example.com', products: 'honey' }).field, 'products');
+  const sent = b.mail.length;
+  assert.equal(b.api({ action: 'supplierEnquiry', business: 'X', name: 'Jo', email: 'jo@example.com', products: 'Raw honey from the Otways', website: 'spam' }).ok, false);
+  assert.equal(b.mail.length, sent);
+  b.api({ action: 'supplierEnquiry', business: '<b>Bad</b>', name: 'Jo', email: 'jo2@example.com', products: '<script>x</script> honey and wax' });
+  assert.doesNotMatch(b.mail[b.mail.length - 1].htmlBody, /<script>|<b>Bad/);
+});
+
+test('supplier enquiry is rate limited per email', () => {
+  const b = fresh();
+  const req = { action: 'supplierEnquiry', business: 'Otway Honey Co', name: 'Jo', email: 'jo@example.com', products: 'Raw honey from the Otways' };
+  for (let i = 0; i < 3; i++) assert.equal(b.api(req).ok, true);
+  assert.equal(b.api(req).ok, false);
+});

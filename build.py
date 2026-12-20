@@ -79,10 +79,18 @@ def gallery_html(name):
             raise SystemExit(f'gallery "{name}": assets/photos/{photo}-600.webp is missing (run tools/prepare_photos.py)')
         w, h = webp_size(small)
         alt, cap = html.escape(item['alt']), html.escape(item['caption'])
-        items.append(f'<figure class="g-item"><img src="assets/photos/{photo}-600.webp" '
-                     f'srcset="assets/photos/{photo}-600.webp 600w, assets/photos/{photo}.webp 1200w" '
-                     f'sizes="(max-width: 600px) 75vw, 400px" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">'
-                     f'<figcaption>{cap}</figcaption></figure>')
+        img = (f'<img src="assets/photos/{photo}-600.webp" '
+               f'srcset="assets/photos/{photo}-600.webp 600w, assets/photos/{photo}.webp 1200w" '
+               f'sizes="(max-width: 600px) 75vw, 400px" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">')
+        if item.get('title'):
+            cap = f'<strong>{html.escape(item["title"])}</strong><span>{cap}</span>'
+        if item.get('href'):
+            # A linked slide: the whole photo and caption is one link. The link's name comes from the caption, so the photo is decorative here.
+            img = img.replace(f'alt="{alt}"', 'alt=""')
+            items.append(f'<figure class="g-item"><a class="g-link" href="{html.escape(item["href"])}">{img}'
+                         f'<figcaption>{cap}<span class="go">{html.escape(item.get("go", "Have a look"))}</span></figcaption></a></figure>')
+        else:
+            items.append(f'<figure class="g-item">{img}<figcaption>{cap}</figcaption></figure>')
     label = html.escape(g['label'])
     return (f'<div class="gallery" data-gallery="{name}" role="region" aria-roledescription="carousel" aria-label="{label}">'
             f'<div class="g-track" tabindex="0">{"".join(items)}</div>'
