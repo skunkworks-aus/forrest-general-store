@@ -114,7 +114,7 @@ def cabinet_html():
             maker, name = html.escape(it['maker']), html.escape(it.get('name', ''))
             label = (maker + (' ' + name if name else '')).strip()
             data = ' '.join(f'data-{k}="{html.escape(str(it.get(k, "")))}"' for k in ('maker', 'name', 'detail', 'todo'))
-            items.append(f'<li data-kind="{it["kind"]}"><button class="bottle-btn" type="button" aria-haspopup="dialog" {data} data-photo="assets/cabinet/{it["photo"]}.webp">'
+            items.append(f'<li data-kind="{it["kind"]}"><button class="bottle-btn" type="button" aria-haspopup="dialog" {data}>'
                          f'<img class="bottle-img {it["size"]}" src="assets/cabinet/{it["photo"]}.webp" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
                          f'<span class="tag">{html.escape(it.get("tag") or label)}</span>'
                          f'<span class="visually-hidden">: {html.escape(label)}, more about it</span></button></li>')

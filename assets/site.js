@@ -515,7 +515,9 @@
     $$('.bottle-btn', cab).forEach(function (btn) {
       btn.addEventListener('click', function () {
         opener = btn;
-        $('[data-bottle-photo]', dlg).src = btn.getAttribute('data-photo');
+        var pic = $('img', btn).cloneNode(false);
+        pic.className = ''; pic.removeAttribute('loading'); pic.setAttribute('data-bottle-photo', '');
+        $('[data-bottle-photo]', dlg).replaceWith(pic);
         $('[data-bottle-maker]', dlg).textContent = btn.getAttribute('data-maker');
         $('[data-bottle-name]', dlg).textContent = btn.getAttribute('data-name') || btn.getAttribute('data-maker');
         $('[data-bottle-detail]', dlg).textContent = btn.getAttribute('data-detail');
