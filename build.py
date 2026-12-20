@@ -98,6 +98,31 @@ def gallery_html(name):
             '<button class="g-btn" type="button" data-dir="1" aria-label="Next photos">&#8594;</button></div></div>')
 
 
+CABINET = json.loads((HERE / 'assets' / 'cabinet.json').read_text())
+
+
+def cabinet_html():
+    """The wine cabinet: real bottles, cut out (tools/cutout_bottles.py), standing on drawn shelves."""
+    out = ['<div class="cabinet">']
+    for shelf in CABINET['shelves']:
+        items = []
+        for it in shelf['items']:
+            photo = HERE / 'assets' / 'cabinet' / f'{it["photo"]}.webp'
+            if not photo.exists():
+                raise SystemExit(f'cabinet: assets/cabinet/{it["photo"]}.webp is missing (run tools/cutout_bottles.py)')
+            w, h = webp_size(photo)
+            maker, name = html.escape(it['maker']), html.escape(it.get('name', ''))
+            label = (maker + (' ' + name if name else '')).strip()
+            data = ' '.join(f'data-{k}="{html.escape(str(it.get(k, "")))}"' for k in ('maker', 'name', 'detail', 'todo'))
+            items.append(f'<li data-kind="{it["kind"]}"><button class="bottle-btn" type="button" aria-haspopup="dialog" {data} data-photo="assets/cabinet/{it["photo"]}.webp">'
+                         f'<img class="bottle-img {it["size"]}" src="assets/cabinet/{it["photo"]}.webp" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
+                         f'<span class="tag">{html.escape(it.get("tag") or label)}</span>'
+                         f'<span class="visually-hidden">: {html.escape(label)}, more about it</span></button></li>')
+        out.append(f'<div class="shelf"><p class="shelf-label">{html.escape(shelf["label"])}</p><ul class="shelf-items">{"".join(items)}</ul></div>')
+    out.append('</div>')
+    return ''.join(out)
+
+
 def build():
     count = 0
     for src in sorted((HERE / 'src' / 'pages').glob('*.html')):
@@ -107,6 +132,7 @@ def build():
             raise SystemExit(f'{src.name}: missing the settings line at the top')
         meta = json.loads(m.group(1))
         body = re.sub(r'<!--gallery:([a-z-]+)-->', lambda g: gallery_html(g.group(1)), text[m.end():])
+        body = body.replace('<!--cabinet-->', cabinet_html())
         page = (LAYOUT
                 .replace('{{title}}', meta['title'])
                 .replace('{{description}}', meta['description'])

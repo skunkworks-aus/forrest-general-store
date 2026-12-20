@@ -1,0 +1,294 @@
+{
+  "_about": "The wine cabinet on cellar.html, drawn by build.py. Each bottle needs a cut-out in assets/cabinet/ (tools/cutout_bottles.py). Details come only from what is printed on the label; anything else is for the owner to add. tag is the short name on the shelf (the full name shows when you tap it). size: wine, beer, small or can sets how tall it stands on the shelf.",
+  "shelves": [
+    {
+      "label": "Red wine",
+      "items": [
+        {
+          "photo": "pondalowie-shiraz",
+          "kind": "red",
+          "size": "wine",
+          "maker": "Pondalowie",
+          "name": "Shiraz 2024",
+          "detail": "From the Pondalowie family winery at Bambra, in the Otway hinterland.",
+          "tag": "Pondalowie Shiraz"
+        },
+        {
+          "photo": "pondalowie-old-clones-shiraz",
+          "kind": "red",
+          "size": "wine",
+          "maker": "Pondalowie",
+          "name": "Old Clones Shiraz",
+          "detail": "From the Pondalowie family winery at Bambra, in the Otway hinterland.",
+          "tag": "Pondalowie Old Clones"
+        },
+        {
+          "photo": "pondalowie-pinot-noir",
+          "kind": "red",
+          "size": "wine",
+          "maker": "Pondalowie",
+          "name": "Pinot Noir",
+          "detail": "From the Pondalowie family winery at Bambra, in the Otway hinterland.",
+          "tag": "Pondalowie Pinot Noir"
+        },
+        {
+          "photo": "pondalowie-vineyard-blend",
+          "kind": "red",
+          "size": "wine",
+          "maker": "Pondalowie",
+          "name": "Vineyard Blend 2023",
+          "detail": "From the Pondalowie family winery at Bambra, in the Otway hinterland.",
+          "tag": "Pondalowie Blend"
+        },
+        {
+          "photo": "dinny-goonan-shiraz",
+          "kind": "red",
+          "size": "wine",
+          "maker": "Dinny Goonan",
+          "name": "Shiraz 2022",
+          "detail": "A single vineyard wine from the Otway Hinterland.",
+          "tag": "Dinny Goonan Shiraz"
+        },
+        {
+          "photo": "red-wine-2024",
+          "kind": "red",
+          "size": "wine",
+          "maker": "Red wine",
+          "name": "2024",
+          "detail": "",
+          "todo": "owner to add the maker and the wine",
+          "tag": "Red wine 2024"
+        }
+      ]
+    },
+    {
+      "label": "White, rosé, amber and sparkling",
+      "items": [
+        {
+          "photo": "lethbridge-ooh-la-la-chardonnay",
+          "kind": "white",
+          "size": "wine",
+          "maker": "Lethbridge",
+          "name": "Ooh La La Chardonnay 2026",
+          "detail": "Made in the Lethbridge house style in large-format barrels, partly new and partly old.",
+          "tag": "Ooh La La Chardonnay"
+        },
+        {
+          "photo": "lethbridge-fiano",
+          "kind": "white",
+          "size": "wine",
+          "maker": "Lethbridge",
+          "name": "Fiano 2023",
+          "detail": "A Fiano from a low-yielding, cool year.",
+          "tag": "Lethbridge Fiano"
+        },
+        {
+          "photo": "lethbridge-stephanie-rose",
+          "kind": "white",
+          "size": "wine",
+          "maker": "Lethbridge",
+          "name": "Stephanie Rosé 2024",
+          "detail": "Nebbiolo and Pinot Noir, indigenous yeast fermented and barrel aged.",
+          "tag": "Stephanie Rosé"
+        },
+        {
+          "photo": "between-five-bells-amber",
+          "kind": "white",
+          "size": "wine",
+          "maker": "Between Five Bells",
+          "name": "Amber wine 2021",
+          "detail": "The fifth release of their amber wine, made by the team at Lethbridge Wines.",
+          "tag": "Five Bells Amber"
+        },
+        {
+          "photo": "white-wine-grape-label",
+          "kind": "white",
+          "size": "wine",
+          "maker": "White wine",
+          "name": "",
+          "detail": "",
+          "todo": "owner to add the maker and the wine",
+          "tag": "White wine"
+        },
+        {
+          "photo": "white-wine-2023",
+          "kind": "white",
+          "size": "wine",
+          "maker": "White wine",
+          "name": "2023",
+          "detail": "",
+          "todo": "owner to add the maker and the wine",
+          "tag": "White wine 2023"
+        },
+        {
+          "photo": "tipping-point-prosecco",
+          "kind": "white",
+          "size": "wine",
+          "maker": "Tipping Point",
+          "name": "Prosecco",
+          "detail": "Sparkling, 750ml.",
+          "tag": "Tipping Point Prosecco"
+        }
+      ]
+    },
+    {
+      "label": "Forrest Brewing Company",
+      "items": [
+        {
+          "photo": "forrest-brewing-pale-ale",
+          "kind": "beer",
+          "size": "beer",
+          "maker": "Forrest Brewing",
+          "name": "Pale Ale",
+          "detail": "4.8% alc/vol, 500ml. Brewed here in Forrest.",
+          "tag": "Pale Ale"
+        },
+        {
+          "photo": "forrest-brewing-silvertop-lager",
+          "kind": "beer",
+          "size": "beer",
+          "maker": "Forrest Brewing",
+          "name": "Silvertop Lager",
+          "detail": "4.1% alc/vol, 500ml. Brewed here in Forrest.",
+          "tag": "Silvertop Lager"
+        },
+        {
+          "photo": "forrest-brewing-irish-red",
+          "kind": "beer",
+          "size": "beer",
+          "maker": "Forrest Brewing",
+          "name": "Irish Red",
+          "detail": "3.5% alc/vol, 500ml. Brewed here in Forrest.",
+          "tag": "Irish Red"
+        },
+        {
+          "photo": "forrest-brewing-sticky-fingers",
+          "kind": "beer",
+          "size": "beer",
+          "maker": "Forrest Brewing",
+          "name": "Sticky Fingers",
+          "detail": "5.5% alc/vol, 500ml. Brewed here in Forrest.",
+          "tag": "Sticky Fingers"
+        },
+        {
+          "photo": "forrest-brewing-stout",
+          "kind": "beer",
+          "size": "beer",
+          "maker": "Forrest Brewing",
+          "name": "Stout",
+          "detail": "4.5% alc/vol, 500ml. Brewed here in Forrest.",
+          "tag": "Stout"
+        },
+        {
+          "photo": "forrest-brewing-untamed-turkey",
+          "kind": "beer",
+          "size": "beer",
+          "maker": "Forrest Brewing",
+          "name": "Untamed Turkey",
+          "detail": "7.5% alc/vol, 500ml. Brewed here in Forrest.",
+          "tag": "Untamed Turkey"
+        },
+        {
+          "photo": "forrest-brewing-block-splitter",
+          "kind": "beer",
+          "size": "beer",
+          "maker": "Forrest Brewing",
+          "name": "Block Splitter",
+          "detail": "Imperial stout, 9.0% alc/vol, 500ml. Brewed here in Forrest.",
+          "tag": "Block Splitter"
+        }
+      ]
+    },
+    {
+      "label": "Cider",
+      "items": [
+        {
+          "photo": "forrest-general-cider",
+          "kind": "cider",
+          "size": "can",
+          "maker": "Forrest General",
+          "name": "Cider",
+          "detail": "375ml cans, 5.5% alc/vol.",
+          "tag": "Forrest General Cider"
+        },
+        {
+          "photo": "flores-cider-no17",
+          "kind": "cider",
+          "size": "small",
+          "maker": "Flores Cider",
+          "name": "No. 17",
+          "detail": "A local cider from three apple varieties, including Golden Hornet and Breakwell's Seedling.",
+          "tag": "Flores No. 17"
+        },
+        {
+          "photo": "flores-cider-mid-season",
+          "kind": "cider",
+          "size": "beer",
+          "maker": "Flores Cider",
+          "name": "No. 13, Mid Season Blend",
+          "detail": "A local apple cider.",
+          "tag": "Flores No. 13"
+        }
+      ]
+    },
+    {
+      "label": "Cans and spirits",
+      "items": [
+        {
+          "photo": "bells-beach-kanagawa-lager",
+          "kind": "other",
+          "size": "can",
+          "maker": "Bells Beach Brewing",
+          "name": "Kanagawa Japanese Lager",
+          "detail": "From Bells Beach Brewing, Torquay.",
+          "tag": "Kanagawa Lager"
+        },
+        {
+          "photo": "flow-state-gin-tonic",
+          "kind": "other",
+          "size": "can",
+          "maker": "Flow State",
+          "name": "Gin and Tonic",
+          "detail": "Low sugar.",
+          "tag": "Gin and Tonic"
+        },
+        {
+          "photo": "flow-state-ginger-beer",
+          "kind": "other",
+          "size": "can",
+          "maker": "Flow State",
+          "name": "Spicy Ginger Beer",
+          "detail": "Low sugar.",
+          "tag": "Spicy Ginger Beer"
+        },
+        {
+          "photo": "haiver-tropical-punch",
+          "kind": "other",
+          "size": "can",
+          "maker": "Haiver",
+          "name": "Tropical Punch Hard Tea",
+          "detail": "4 x 330ml cans.",
+          "tag": "Haiver Hard Tea"
+        },
+        {
+          "photo": "goofys",
+          "kind": "other",
+          "size": "can",
+          "maker": "Goofy's",
+          "name": "Hard Lemonade",
+          "detail": "375ml cans, 4% alc/vol.",
+          "tag": "Goofy's Lemonade"
+        },
+        {
+          "photo": "bellarine-whisky",
+          "kind": "other",
+          "size": "beer",
+          "maker": "Bellarine Distillery",
+          "name": "Single Malt Whisky",
+          "detail": "Australian single malt whisky, Oak series. 50% alc/vol, 700ml.",
+          "tag": "Bellarine Whisky"
+        }
+      ]
+    }
+  ]
+}

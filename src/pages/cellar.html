@@ -4,7 +4,7 @@
 <a class="back" href="store.html">← In store</a>
 <p class="eyebrow">The wine cabinet</p>
 <h1>Local wine, beer and cider to take away</h1>
-<p class="lede">Have a look through the cabinet before you visit. Everything here is made in the Otways or along the coast, and you can pick a bottle up at the counter with your pies for dinner.</p>
+<p class="lede">Have a look through the cabinet before you visit. Plenty of it is made close by, from Forrest Brewing up the street to Pondalowie at Bambra, and you can pick a bottle up at the counter with your pies for dinner.</p>
 </div>
 </section>
 <section class="band" style="padding-top:24px" aria-labelledby="cabinet-title">
@@ -13,30 +13,26 @@
 <div class="chips" role="group" aria-label="Show">
 <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
 <button type="button" class="chip" data-filter="red" aria-pressed="false">Red wine</button>
-<button type="button" class="chip" data-filter="white" aria-pressed="false">White wine</button>
+<button type="button" class="chip" data-filter="white" aria-pressed="false">White, rosé and sparkling</button>
 <button type="button" class="chip" data-filter="beer" aria-pressed="false">Beer</button>
 <button type="button" class="chip" data-filter="cider" aria-pressed="false">Cider</button>
+<button type="button" class="chip" data-filter="other" aria-pressed="false">Cans and spirits</button>
 </div>
-<div class="cabinet">
-<div class="shelf">
-<p class="shelf-label">Wine</p>
-<ul class="shelf-items">
-<li data-kind="red"><span class="bottle red" aria-hidden="true"></span><span class="maker">Pondalowie</span><span>Shiraz</span></li>
-<li data-kind="red"><span class="bottle red" aria-hidden="true"></span><span class="maker">Pondalowie</span><span>Vineyard Blend</span></li>
-<li data-kind="white"><span class="bottle white" aria-hidden="true"></span><span class="maker">Reed Wines</span><span>Riesling</span></li>
-<li data-kind="red"><span class="bottle red light" aria-hidden="true"></span><span class="maker">Reed Wines</span><span>Gamay</span></li>
-</ul>
-</div>
-<div class="shelf">
-<p class="shelf-label">Beer and cider</p>
-<ul class="shelf-items">
-<li data-kind="beer"><span class="bottle can" aria-hidden="true"></span><span class="maker">Forrest Brewing Co.</span><span>Brewed in Forrest</span></li>
-<li data-kind="beer"><span class="bottle can gold" aria-hidden="true"></span><span class="maker">Bells Beach Brewing</span><span>Point Addis Pale Ale</span></li>
-<li data-kind="beer"><span class="bottle can brown" aria-hidden="true"></span><span class="maker">Bells Beach Brewing</span><span>Bird Rock Brown</span></li>
-<li data-kind="cider"><span class="bottle cider" aria-hidden="true"></span><span class="maker">Pennyroyal</span><span>Raspberry farm cider</span></li>
-</ul>
+<p class="muted small">Tap a bottle to read about it.</p>
+<!--cabinet-->
+<dialog class="bottle-dialog" aria-labelledby="bottle-title" data-bottle-dialog>
+<div class="bottle-dialog-body">
+<img alt="" data-bottle-photo width="200" height="600">
+<div class="stack">
+<p class="eyebrow" data-bottle-maker></p>
+<h2 id="bottle-title" data-bottle-name></h2>
+<p data-bottle-detail></p>
+<p class="muted">In store only. Ask at the counter, or pick one up with your pies for dinner.</p>
+<p class="small"><span class="todo" data-bottle-todo hidden></span></p>
+<button class="btn secondary" type="button" data-bottle-close>Close</button>
 </div>
 </div>
+</dialog>
 <p class="small muted">What's in the cabinet changes with the seasons, so ask at the counter. <span class="todo">TO UPDATE: owner to confirm the range and prices</span></p>
 <p><a class="link-arrow" href="suppliers.html">Meet the winemakers and brewers</a></p>
 </div>

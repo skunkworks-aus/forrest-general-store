@@ -252,25 +252,36 @@ textarea { padding: 12px 14px; min-height: 96px; resize: vertical; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { font: inherit; font-size: 15px; font-weight: 500; padding: 8px 16px; border: 1px solid var(--charcoal); border-radius: 999px; background: transparent; color: var(--charcoal); cursor: pointer; min-height: 44px; }
 .chip[aria-pressed="true"] { background: var(--charcoal); color: var(--white); }
-.cabinet { background: #2B211B; border: 14px solid var(--frame); padding: 8px 20px 0; box-shadow: inset 0 0 40px rgba(0,0,0,0.5); }
-.shelf { padding-top: 18px; border-bottom: 12px solid var(--frame); }
-.shelf-label { margin: 0 0 12px; color: #E8DCC8; font-family: Caveat, "Comic Sans MS", cursive; font-size: 26px; }
-.shelf-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); align-items: end; }
-@media (max-width: 520px) { .cabinet { border-width: 10px; padding: 4px 12px 0; } .shelf-items { grid-template-columns: 1fr 1fr; gap: 12px; } }
-.shelf-items li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; color: #F4F2EC; font-size: 14px; padding-bottom: 14px; }
+/* The cabinet: real bottle cut-outs (tools/cutout_bottles.py) standing on timber shelves in a dark frame, lit from above.
+   Bottles keep their real proportions: wine stands tallest, then beer bottles, small bottles and cans. */
+.cabinet { background: linear-gradient(#241b16, #2f241d 40%, #241b16); border: 14px solid var(--frame); padding: 4px 18px 0; box-shadow: inset 0 18px 40px rgba(0,0,0,0.55); }
+.shelf { position: relative; padding-top: 14px; }
+.shelf::after { content: ""; display: block; height: 14px; margin: 0 -18px; background: linear-gradient(#8a6a4c, #6d5038 40%, #4f3a28); box-shadow: 0 6px 10px rgba(0,0,0,0.45); }
+.shelf-label { margin: 0 0 6px; color: #E8DCC8; font-family: Caveat, "Comic Sans MS", cursive; font-size: 26px; }
+.shelf-items { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 6px; }
+.shelf-items li { display: flex; }
 .shelf-items li[hidden] { display: none; }
-.shelf-items .maker { font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; color: #E8DCC8; margin-top: 8px; }
-.bottle { position: relative; display: block; width: 34px; height: 104px; margin-top: 34px; border-radius: 8px 8px 4px 4px; background: #3E1A22; box-shadow: inset -6px 0 0 rgba(255,255,255,0.08); }
-.bottle::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 12px; height: 34px; margin-left: -6px; background: inherit; border-radius: 3px 3px 0 0; }
-.bottle::after { content: ""; position: absolute; left: 4px; right: 4px; top: 36px; height: 34px; background: #F4F2EC; border-radius: 1px; }
-.bottle.red.light { background: #6B2A32; }
-.bottle.white { background: #9BA86A; }
-.bottle.cider { background: #B5652F; width: 40px; height: 84px; }
-.bottle.can { width: 40px; height: 74px; margin-top: 64px; border-radius: 6px; background: var(--olive); }
-.bottle.can::before { display: none; }
-.bottle.can::after { top: 20px; height: 26px; }
-.bottle.can.gold { background: #B88A3B; }
-.bottle.can.brown { background: #6E4A2E; }
+.bottle-btn { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0; background: none; border: 0; padding: 6px 4px 0; cursor: pointer; color: #F4F2EC; font: inherit; border-radius: 2px; }
+.bottle-img { display: block; width: auto; filter: drop-shadow(0 4px 3px rgba(0,0,0,0.45)); }
+.bottle-img.wine { height: 210px; }
+.bottle-img.beer { height: 180px; }
+.bottle-img.small { height: 150px; }
+.bottle-img.can { height: 112px; }
+.bottle-btn .tag { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 3.2em; overflow: hidden; max-width: 8.5em; margin-top: 10px; padding: 2px 6px; text-align: center; font-size: 12px; font-weight: 500; line-height: 1.25; color: #2B211B; background: #F4F2EC; border-radius: 1px; }
+.bottle-btn:hover .bottle-img, .bottle-btn:focus-visible .bottle-img { transform: translateY(-4px); }
+.bottle-btn:focus-visible { outline: 2px solid #F4F2EC; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .bottle-img { transition: transform 150ms ease-out; } }
+@media (max-width: 600px) {
+  .cabinet { border-width: 10px; padding: 2px 10px 0; }
+  .shelf::after { margin: 0 -10px; }
+  .bottle-img.wine { height: 150px; } .bottle-img.beer { height: 128px; } .bottle-img.small { height: 108px; } .bottle-img.can { height: 80px; }
+  .bottle-btn .tag { font-size: 11px; max-width: 8em; height: 3.6em; }
+}
+.bottle-dialog { border: 0; padding: 0; border-radius: 2px; max-width: min(640px, calc(100vw - 32px)); width: 100%; }
+.bottle-dialog::backdrop { background: rgba(35,35,35,0.6); }
+.bottle-dialog-body { display: grid; grid-template-columns: auto 1fr; gap: 28px; padding: 28px; align-items: center; }
+.bottle-dialog-body img { height: 320px; width: auto; }
+@media (max-width: 520px) { .bottle-dialog-body { grid-template-columns: 1fr; justify-items: center; text-align: center; } .bottle-dialog-body img { height: 220px; } }
 .warning { border: 2px solid var(--charcoal); padding: 14px 16px; font-size: 15px; background: var(--white); }
 
 /* "often on the warmer" lists on Food and coffee: what's usually there, not a fixed menu. Staff "sold out" lines strike items through. */

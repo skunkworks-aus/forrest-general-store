@@ -20,3 +20,9 @@ The site shows a "Photo to come" box wherever one of these is missing.
 ## Done (20 December 2026)
 
 Forrest merch and caps, Hello Coffee beans, cake cabinet (the counter), firewood, family pies, the wine and beer wall, pantry shelves, milk, meat, ice creams, honey, tea, preserves, the post box.
+
+## Adding a bottle to the wine cabinet
+
+1. Photograph the bottle standing on the plain cloth backdrop, like the others.
+2. Add it to `tools/cabinet-list.json` and run `python3 tools/cutout_bottles.py FOLDER tools/cabinet-list.json`. It cuts the bottle out, applies the warm grade and drops camera data.
+3. Add it to `assets/cabinet.json` (shelf, maker, name, a short shelf tag, and only details printed on the label). Run `python3 build.py`.
