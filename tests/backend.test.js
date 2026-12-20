@@ -303,7 +303,7 @@ test('supplier enquiry checks its fields, escapes text and ignores bots', () => 
   assert.equal(b.api({ action: 'supplierEnquiry', business: 'X', name: 'Jo', email: 'jo@example.com', products: 'Raw honey from the Otways', website: 'spam' }).ok, false);
   assert.equal(b.mail.length, sent);
   b.api({ action: 'supplierEnquiry', business: '<b>Bad</b>', name: 'Jo', email: 'jo2@example.com', products: '<script>x</script> honey and wax' });
-  assert.doesNotMatch(b.mail[b.mail.length - 1].htmlBody, /<script>|<b>Bad/);
+  assert.doesNotMatch(b.mail[b.mail.length - 1].htmlBody, /<\s*script|<\s*b>bad/i);
 });
 
 test('supplier enquiry is rate limited per email', () => {
