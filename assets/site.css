@@ -60,7 +60,8 @@ p { margin: 0; }
 .brand svg { width: 52px; height: 52px; flex: none; }
 .brand span { font-weight: 500; font-size: 14px; letter-spacing: 0.3em; }
 .site-header { position: relative; z-index: 20; }
-.quick-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-size: 15px; }
+.quick-nav { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px 22px; font-size: 15px; margin-right: 16px; }
+.quick-nav a { white-space: nowrap; }
 .quick-nav a { color: var(--charcoal); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .quick-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; font-weight: 500; }
 .header-actions { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
@@ -271,3 +272,7 @@ textarea { padding: 12px 14px; min-height: 96px; resize: vertical; }
 .bottle.can.gold { background: #B88A3B; }
 .bottle.can.brown { background: #6E4A2E; }
 .warning { border: 2px solid var(--charcoal); padding: 14px 16px; font-size: 15px; background: var(--white); }
+
+/* "often on the warmer" lists on Food and coffee: what's usually there, not a fixed menu. Staff "sold out" lines strike items through. */
+.often { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.often li.sold { text-decoration: line-through; color: var(--muted); }

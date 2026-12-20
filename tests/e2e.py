@@ -156,7 +156,7 @@ with sync_playwright() as p:
         page.goto(BASE + 'staff.html')
         page.get_by_role('button', name='Specials and hours').click()
         page.fill('#s-specials', 'Kasundi beef pie')
-        page.fill('#s-sold', 'Homemade sausage roll')
+        page.fill('#s-sold', 'Sausage roll')
         page.fill('#s-notice', 'Closing at 1pm on Christmas Eve')
         page.get_by_role('button', name='Save').click()
         expect(page.locator('[data-app-status]')).to_contain_text('Saved')
@@ -164,7 +164,7 @@ with sync_playwright() as p:
         page.goto(BASE + 'menu.html')
         expect(page.locator('[data-specials]')).to_contain_text('Kasundi beef pie')
         expect(page.locator('[data-notice]')).to_have_text('Closing at 1pm on Christmas Eve')
-        expect(page.locator('.chalk dt.sold')).to_have_count(1)
+        expect(page.locator('[data-board] li.sold')).to_have_count(1)
         page.screenshot(path=str(SHOTS / 'menu.png'), full_page=True)
     check('staff specials, sold out and notice show on the site', settings_flow)
 

@@ -13,14 +13,14 @@ import struct
 
 HERE = pathlib.Path(__file__).resolve().parent
 LAYOUT = (HERE / 'src' / 'layout.html').read_text()
-NAV = [('menu', 'menu.html', "Today's menu"), ('store', 'store.html', 'In store'), ('catering', 'catering.html', 'Catering'),
+NAV = [('menu', 'menu.html', 'Food and coffee'), ('store', 'store.html', 'In store'), ('catering', 'catering.html', 'Catering'),
        ('hampers', 'hampers.html', 'Hampers and gifts'), ('visit', 'visit.html', 'Visit'),
-       ('explore', 'explore.html', 'Explore Forrest')]
+       ('explore', 'explore.html', 'Explore')]
 
 
 # The drop-down menu behind the Menu button. Every page people might look for, in groups.
 MENU = [
-    ('Food and coffee', [('menu.html', "Today's menu"), ('cakes.html', 'Whole cakes'),
+    ('Food and coffee', [('menu.html', 'Food and coffee'), ('cakes.html', 'Whole cakes'),
                          ('picnics.html', 'Picnic packs')]),
     ('Order ahead', [('order.html', 'All ways to order'), ('catering.html', 'Catering'),
                      ('hampers.html', 'Hampers and gifts'), ('vouchers.html', 'Gift vouchers')]),

@@ -107,22 +107,21 @@
   // ------------------------------------------------ menu specials
   function initSpecials() {
     var box = $('[data-specials]');
-    var board = $('.chalk');
-    if (!box && !board) return;
+    var items = $$('[data-board] li');
+    if (!box && !items.length) return;
     catalog().then(function (c) {
       if (box && c.specials.length) {
         var list = $('[data-specials-list]', box);
         c.specials.forEach(function (s) { list.appendChild(el('li', {}, s)); });
         box.hidden = false;
       }
-      if (board && c.sold_out.length) {
+      if (items.length && c.sold_out.length) {
         var gone = c.sold_out.map(function (s) { return s.toLowerCase(); });
-        $$('dt', board).forEach(function (dt) {
-          var name = dt.textContent.toLowerCase();
+        items.forEach(function (li) {
+          var name = li.textContent.toLowerCase();
           if (gone.some(function (g) { return name.indexOf(g) >= 0 || g.indexOf(name) >= 0; })) {
-            dt.classList.add('sold');
-            dt.appendChild(el('span', { class: 'visually-hidden' }, ' (sold out today)'));
-            if (dt.nextElementSibling) dt.nextElementSibling.classList.add('sold');
+            li.classList.add('sold');
+            li.appendChild(el('span', { class: 'visually-hidden' }, ' (sold out today)'));
           }
         });
       }
