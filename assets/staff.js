@@ -233,8 +233,28 @@
   }
 
   // ---------------------------------------------- wire up
+  // A gift voucher's QR code opens staff.html#voucher=CODE. Take the code off the address straight away,
+  // then look it up as soon as staff are signed in.
+  var pendingVoucher = null;
+  function openPendingVoucher() {
+    if (!pendingVoucher) return;
+    var code = pendingVoucher;
+    pendingVoucher = null;
+    $('[data-tab="vouchers"]').click();
+    var f = $('[data-voucher-lookup]');
+    f.elements.code.value = code;
+    f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true }));
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     if (window.FGS_TEST_MODE) $('[data-test-banner]').hidden = false;
+    var m = /^#voucher=([A-Za-z0-9-]{6,20})$/.exec(location.hash);
+    if (m) {
+      pendingVoucher = decodeURIComponent(m[1]).toUpperCase();
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* older browsers keep the hash */ }
+      var note = $('[data-login] .form-status');
+      if (note) { note.className = 'form-status'; note.textContent = 'Sign in to open voucher ' + pendingVoucher + '.'; }
+    }
 
     $('[data-login-form]').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -251,6 +271,7 @@
         f.reset(); s.textContent = '';
         showApp(true);
         load();
+        openPendingVoucher();
       }).catch(function (err) { b.disabled = false; b.textContent = 'Sign in'; s.className = 'form-status error'; s.textContent = err.message && err.message.indexOf('not connected') >= 0 ? err.message : 'Could not reach the ordering server.'; });
     });
 
@@ -296,6 +317,6 @@
     });
 
     token = recall('fgs-staff');
-    if (token) { showApp(true); load(); }
+    if (token) { showApp(true); load(); openPendingVoucher(); }
   });
 })();

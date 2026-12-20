@@ -531,6 +531,44 @@
     dlg.addEventListener('close', function () { if (opener) opener.focus(); });
   }
 
+  // ------------------------------------------------ photos staff add in the Galleries tab of the Sheet
+  // They go first in their gallery. If the Sheet can't be reached, the built-in photos show as they are.
+  var SAFE_LINK = /^(https:\/\/[^\s"'<>]+|[a-z0-9-]+\.html(#[a-z0-9-]+)?)$/;
+  function sheetItem(it) {
+    if (!it || !/^https:\/\/[^\s"'<>]+$/.test(it.src || '') || !it.alt) return null;
+    var fig = el('figure', { class: 'g-item', 'data-from-sheet': '' });
+    var img = el('img', { alt: it.alt, loading: 'lazy', decoding: 'async' });
+    img.src = it.src;
+    img.addEventListener('error', function () { fig.remove(); }); // a Drive file that isn't shared yet
+    var cap = el('figcaption');
+    if (it.title) { cap.appendChild(el('strong', {}, it.title)); if (it.caption) cap.appendChild(el('span', {}, it.caption)); }
+    else cap.textContent = it.caption || '';
+    if (it.link && SAFE_LINK.test(it.link)) {
+      var a = el('a', { class: 'g-link', href: it.link });
+      if (/^https:/.test(it.link)) a.setAttribute('rel', 'noopener');
+      img.setAttribute('alt', '');
+      cap.appendChild(el('span', { class: 'go' }, 'Have a look'));
+      a.appendChild(img); a.appendChild(cap); fig.appendChild(a);
+    } else {
+      fig.appendChild(img); fig.appendChild(cap);
+    }
+    return fig;
+  }
+  function addSheetPhotos() {
+    var galleries = $$('[data-gallery]');
+    if (!galleries.length) return;
+    catalog().then(function (c) {
+      var extra = (c && c.galleries) || {};
+      galleries.forEach(function (g) {
+        var list = extra[g.getAttribute('data-gallery')];
+        if (!list || !list.length) return;
+        var track = $('.g-track', g);
+        list.slice().reverse().forEach(function (it) { var f = sheetItem(it); if (f) track.insertBefore(f, track.firstChild); });
+      });
+      window.dispatchEvent(new Event('resize')); // galleries re-check whether they need arrows
+    }).catch(function () {});
+  }
+
   // ------------------------------------------------ rolling photo galleries
   // A row of photos you can swipe or step through with the arrows. While a gallery is on screen it moves on
   // by one photo every few seconds; it stops for good once the visitor touches it, and never moves with reduced motion set.
@@ -574,6 +612,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initGalleries();
+    addSheetPhotos();
     initHeader();
     initSpecials();
     initOrderForm();

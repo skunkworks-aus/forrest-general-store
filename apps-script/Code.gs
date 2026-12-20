@@ -4,6 +4,7 @@
  * Runs as a Google Apps Script web app, bound to the store's Google Sheet.
  * The Sheet is the database; Square takes payments; Gmail sends the emails.
  * Setup steps are in apps-script/README.md.
+ * qrcode.gs (in the same project) draws the QR codes on gift vouchers.
  */
 
 var TZ = 'Australia/Melbourne';
@@ -21,6 +22,7 @@ var TABLES = {
     'recipient_name', 'recipient_email', 'message', 'history'],
   Club: ['email', 'joined', 'token', 'status'],
   Settings: ['key', 'value', 'what it does'],
+  Galleries: ['gallery', 'image_url', 'title', 'caption', 'alt', 'link', 'active', 'sort'],
   Log: ['time', 'action', 'detail']
 };
 
@@ -121,10 +123,49 @@ function catalog() {
     voucher_amounts: list_(s.voucher_amounts).map(Number).filter(function (n) { return n > 0; }),
     specials: lines_(s.specials),
     sold_out: lines_(s.sold_out),
-    notice: String(s.notice || '')
+    notice: String(s.notice || ''),
+    galleries: sheetGalleries_()
   };
   cache.put('catalog', JSON.stringify(out), 60);
   return out;
+}
+
+var GALLERY_NAMES = ['featured', 'makers', 'shelves', 'gifts', 'pie-warmer', 'coffee', 'cabinet', 'visit'];
+
+/** Photos staff add in the Galleries tab. They show first in that gallery on the website. A broken row is skipped, never shown. */
+function sheetGalleries_() {
+  var out = {};
+  var t;
+  try { t = readTable_('Galleries'); } catch (e) { return out; } // tab not made yet: the site shows its built-in photos
+  t.rows
+    .filter(function (r) { return isTrue_(r.active) && GALLERY_NAMES.indexOf(String(r.gallery).trim()) >= 0; })
+    .sort(function (a, b) { return (Number(a.sort) || 0) - (Number(b.sort) || 0); })
+    .forEach(function (r) {
+      var src = photoUrl_(r.image_url);
+      var alt = clean_(r.alt, 200);
+      if (!src || !alt) return; // a photo needs a working link and a description for people who can't see it
+      var item = { src: src, alt: alt, title: clean_(r.title, 80), caption: clean_(r.caption, 160) };
+      var link = linkUrl_(r.link);
+      if (link) item.link = link;
+      var g = String(r.gallery).trim();
+      (out[g] = out[g] || []).push(item);
+    });
+  return out;
+}
+
+/** A photo address staff can paste: a Google Drive share link (the file must be shared as "anyone with the link") or any https image. */
+function photoUrl_(v) {
+  var u = String(v || '').trim();
+  var drive = u.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+  if (drive) return 'https://lh3.googleusercontent.com/d/' + drive[1] + '=w1200';
+  return /^https:\/\/[^\s"'<>]+$/.test(u) && u.length < 600 ? u : '';
+}
+
+/** Where a slide links to: a page of this site (like events.html) or an https address. */
+function linkUrl_(v) {
+  var u = String(v || '').trim();
+  if (/^[a-z0-9-]+\.html(#[a-z0-9-]+)?$/.test(u)) return u;
+  return /^https:\/\/[^\s"'<>]+$/.test(u) && u.length < 600 ? u : '';
 }
 
 function createOrder(req) {
@@ -478,16 +519,54 @@ function voucherCode_() {
   return out;
 }
 
+/** The address in the voucher's QR code: the staff page, which opens this voucher once staff sign in. */
+function voucherQrUrl_(code) {
+  return siteUrl_() + 'staff.html#voucher=' + encodeURIComponent(code);
+}
+
+/**
+ * A QR code drawn as a table of black and white cells. Google's HTML-to-PDF converter draws tables
+ * reliably, where it can drop images, so the code always prints. Uses qrcode.gs.
+ */
+function qrTableHtml_(text, cellPx) {
+  var qr = qrcode(0, 'M');
+  qr.addData(text);
+  qr.make();
+  var n = qr.getModuleCount();
+  var quiet = 4;
+  var rows = [];
+  for (var r = -quiet; r < n + quiet; r++) {
+    var cells = [];
+    for (var c = -quiet; c < n + quiet; c++) {
+      var dark = r >= 0 && c >= 0 && r < n && c < n && qr.isDark(r, c);
+      cells.push('<td style="width:' + cellPx + 'px;height:' + cellPx + 'px;padding:0;background:' + (dark ? '#232323' : '#ffffff') + '"></td>');
+    }
+    rows.push('<tr>' + cells.join('') + '</tr>');
+  }
+  return '<table style="border-collapse:collapse;border-spacing:0" role="img" aria-label="QR code">' + rows.join('') + '</table>';
+}
+
 function voucherHtml_(code, value, expires, v, order, s) {
-  return '<html><body style="font-family:Arial,sans-serif;color:#232323;padding:40px">' +
-    '<div style="border:2px solid #4A4E38;padding:40px;max-width:560px">' +
-    '<p style="letter-spacing:4px;font-size:12px;margin:0">FORREST GENERAL STORE</p>' +
-    '<h1 style="font-weight:300;font-size:44px;margin:16px 0">$' + (value / 100).toFixed(0) + ' gift voucher</h1>' +
-    (v.recipient_name ? '<p>For ' + esc_(v.recipient_name) + ', from ' + esc_(order.name) + '</p>' : '') +
-    (v.message ? '<p>"' + esc_(v.message) + '"</p>' : '') +
-    '<p style="font-size:24px;letter-spacing:2px;margin:24px 0"><strong>' + code + '</strong></p>' +
-    '<p>Use in store at 33 Grant St, Forrest VIC 3236 before ' + longDate_(expires) + '. Any balance stays on the voucher.</p>' +
-    '<p>' + esc_(s.store_phone) + '</p></div></body></html>';
+  var olive = '#4A4E38';
+  return '<html><body style="margin:0;font-family:Arial,Helvetica,sans-serif;color:#232323;background:#ffffff">' +
+    '<div style="margin:36px;border:10px solid ' + olive + ';padding:6px">' +
+    '<div style="border:1px solid ' + olive + ';padding:40px 44px;background:#F1ECE0">' +
+    '<p style="letter-spacing:6px;font-size:12px;margin:0;color:' + olive + '">FORREST GENERAL STORE · OTWAYS</p>' +
+    '<p style="font-size:15px;margin:28px 0 0">A gift voucher for</p>' +
+    '<h1 style="font-weight:300;font-size:64px;line-height:1;margin:6px 0 0">$' + (value / 100).toFixed(0) + '</h1>' +
+    '<p style="font-size:15px;margin:6px 0 0">to spend at Forrest General Store</p>' +
+    (v.recipient_name ? '<p style="font-size:20px;margin:28px 0 0">For ' + esc_(v.recipient_name) + ', from ' + esc_(order.name) + '</p>' : '') +
+    (v.message ? '<p style="font-size:17px;font-style:italic;margin:12px 0 0;max-width:420px">"' + esc_(v.message) + '"</p>' : '') +
+    '<table style="margin-top:32px;border-collapse:collapse"><tr>' +
+    '<td style="vertical-align:middle;padding:0 24px 0 0">' + qrTableHtml_(voucherQrUrl_(code), 3) + '</td>' +
+    '<td style="vertical-align:middle;padding:0">' +
+    '<p style="font-size:12px;letter-spacing:3px;margin:0;color:' + olive + '">VOUCHER CODE</p>' +
+    '<p style="font-size:26px;letter-spacing:2px;margin:6px 0 0"><strong>' + code + '</strong></p>' +
+    '<p style="font-size:13px;margin:10px 0 0">Show this at the counter. We scan the code or type it in.</p>' +
+    '</td></tr></table>' +
+    '<p style="font-size:13px;margin:32px 0 0">Use in store at 33 Grant St, Forrest VIC 3236 before ' + longDate_(expires) + '. ' +
+    'Spend it over more than one visit if you like: any balance stays on the voucher. ' + esc_(s.store_phone) + '</p>' +
+    '</div></div></body></html>';
 }
 
 // ---------------------------------------------------------------- staff

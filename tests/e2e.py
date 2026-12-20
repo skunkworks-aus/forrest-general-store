@@ -27,7 +27,8 @@ with sync_playwright() as p:
     ctx.add_init_script(UNLOCK)
     page = ctx.new_page()
     errors = []
-    page.on('console', lambda m: errors.append(f'{page.url}: {m.text}') if m.type == 'error' and 'fonts.g' not in m.text else None)
+    # photos.example.test is the made-up photo host in the Sheet photos test, which serves one missing photo on purpose.
+    page.on('console', lambda m: errors.append(f'{page.url}: {m.text}') if m.type == 'error' and 'fonts.g' not in m.text and 'photos.example.test' not in (m.location or {}).get('url', '') else None)
     page.on('pageerror', lambda e: errors.append(f'{page.url}: {e}'))
 
     def every_page_loads():
@@ -215,6 +216,34 @@ with sync_playwright() as p:
         expect(page.locator('[data-bottle-dialog]')).not_to_be_visible()
         assert page.evaluate("document.activeElement.dataset.name") == 'Fiano 2023'
     check('wine cabinet: filters, bottle details, focus returns', wine_cabinet)
+
+    def voucher_qr_opens_staff_page():
+        code = state()['vouchers'][-1]['code']
+        page.evaluate("sessionStorage.clear()")
+        page.goto(BASE + 'staff.html#voucher=' + code)
+        expect(page.locator('[data-login-form] .form-status')).to_contain_text('Sign in to open voucher ' + code)
+        page.fill('[data-login-form] input[name=pin]', '246810'); page.get_by_role('button', name='Sign in').click()
+        expect(page.locator('[data-voucher-result]')).to_contain_text(code)
+        assert '#' not in page.url, page.url
+    check('voucher QR link opens that voucher on the staff page', voucher_qr_opens_staff_page)
+
+    def sheet_photos():
+        photo = pathlib.Path('assets/photos/shopfront-day-600.webp').read_bytes()
+        page.route('https://photos.example.test/**', lambda route: route.fulfill(status=404) if 'missing' in route.request.url else route.fulfill(status=200, content_type='image/webp', body=photo))
+        def add(row):
+            req = urllib.request.Request('http://localhost:8080/test/gallery-row', data=json.dumps(row).encode(), method='POST')
+            urllib.request.urlopen(req).read()
+        add({'gallery': 'featured', 'image_url': 'https://photos.example.test/soup.webp', 'title': 'Soup Festival', 'caption': 'Sunday at the hall', 'alt': 'Bowls of soup', 'link': 'events.html', 'active': 'TRUE', 'sort': 1})
+        add({'gallery': 'featured', 'image_url': 'https://photos.example.test/missing.webp', 'title': 'Not shared yet', 'alt': 'Missing', 'active': 'TRUE', 'sort': 2})
+        page.evaluate('sessionStorage.removeItem("fgs-catalog")')
+        page.goto(BASE + 'index.html')
+        first = page.locator('[data-gallery="featured"] .g-item').first
+        expect(first).to_have_attribute('data-from-sheet', '')
+        expect(first).to_contain_text('Soup Festival')
+        expect(page.locator('[data-gallery="featured"] .g-item', has_text='Not shared yet')).to_have_count(0)
+        first.locator('a').click()
+        expect(page).to_have_url(re.compile(r'events\.html$'))
+    check('photos added in the Sheet show first in their gallery', sheet_photos)
 
     def trails_flow():
         page.goto(BASE + 'trails.html')
