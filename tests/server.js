@@ -40,6 +40,17 @@ const server = http.createServer((req, res) => {
     const o = b.square.orders[l.order_id];
     return send(res, 200, 'text/html; charset=utf-8', `<!doctype html><title>Test checkout</title><main style="font-family:sans-serif;padding:40px"><h1>Test checkout (stand-in for Square)</h1><p>Total $${(o.total / 100).toFixed(2)}</p><form method="post"><button type="submit">Pay (test)</button></form><p><a href="${l.redirect}">Back without paying</a></p></main>`);
   }
+  if (url.pathname === '/test/gallery-row' && req.method === 'POST') {
+    let body = '';
+    req.on('data', (c) => { body += c; });
+    req.on('end', () => {
+      const r = JSON.parse(body);
+      b.ss.getSheetByName('Galleries').appendRow(['gallery', 'image_url', 'title', 'caption', 'alt', 'link', 'active', 'sort'].map((k) => (r[k] === undefined ? '' : r[k])));
+      b.cache.remove('catalog');
+      send(res, 200, 'application/json', '{"ok":true}');
+    });
+    return;
+  }
   if (url.pathname === '/test/state') return send(res, 200, 'application/json', JSON.stringify({ orders: b.table('Orders'), vouchers: b.table('Vouchers'), club: b.table('Club'), mail: b.mail, refunds: b.square.refunds }));
   if (url.pathname === '/assets/config.js') {
     return send(res, 200, 'text/javascript', `window.FGS_API_URL = 'http://localhost:${PORT}/api'; window.FGS_TEST_MODE = true;`);

@@ -312,3 +312,51 @@ test('supplier enquiry is rate limited per email', () => {
   for (let i = 0; i < 3; i++) assert.equal(b.api(req).ok, true);
   assert.equal(b.api(req).ok, false);
 });
+
+test('voucher PDF carries a QR code for the staff page and the code in words', () => {
+  const b = fresh();
+  const r = b.api(Object.assign({ action: 'createOrder', kind: 'voucher', voucher_amount: 50, recipient_name: 'Jo', message: 'Enjoy' }, contact));
+  const row = b.table('Orders')[0];
+  b.pay(row.square_link_id);
+  b.api({ action: 'checkOrder', order: r.order, token: row.token });
+  const code = b.table('Vouchers')[0].code;
+  const pdf = b.mail.find((m) => m.to === contact.email && m.attachments).attachments[0];
+  assert.match(pdf.name, new RegExp(code));
+  assert.match(pdf.html, new RegExp('<strong>' + code + '</strong>'));
+  assert.match(pdf.html, /aria-label="QR code"/);
+  assert.equal(b.ctx.voucherQrUrl_(code), 'http://localhost:8080/staff.html#voucher=' + code);
+  // The QR table has one cell per module plus a 4-module quiet zone, and dark cells.
+  const rows = pdf.html.match(/<table style="border-collapse:collapse;border-spacing:0"[^>]*>(.*?)<\/table>/)[1].split('<tr>').length - 1;
+  assert.ok(rows >= 25 + 8, 'QR rows ' + rows);
+  assert.ok((pdf.html.match(/background:#232323/g) || []).length > 100);
+});
+
+test('Galleries tab: only active, valid rows, Drive links converted, text cleaned', () => {
+  const b = fresh();
+  const sh = b.ss.getSheetByName('Galleries');
+  assert.ok(sh, 'setup makes the Galleries tab');
+  const add = (r) => sh.appendRow(['gallery', 'image_url', 'title', 'caption', 'alt', 'link', 'active', 'sort'].map((k) => (r[k] === undefined ? '' : r[k])));
+  add({ gallery: 'featured', image_url: 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view?usp=sharing', title: 'Soup Festival', caption: 'Sunday at the hall', alt: 'Bowls of soup', link: 'events.html', active: 'TRUE', sort: 2 });
+  add({ gallery: 'featured', image_url: 'https://example.com/a.jpg', title: 'First', caption: '', alt: 'A thing', link: 'javascript:alert(1)', active: 'TRUE', sort: 1 });
+  add({ gallery: 'featured', image_url: 'http://insecure.example.com/b.jpg', alt: 'No https', active: 'TRUE' });
+  add({ gallery: 'featured', image_url: 'https://example.com/c.jpg', alt: '', active: 'TRUE' });
+  add({ gallery: 'featured', image_url: 'https://example.com/d.jpg', alt: 'Turned off', active: 'FALSE' });
+  add({ gallery: 'nope', image_url: 'https://example.com/e.jpg', alt: 'Unknown gallery', active: 'TRUE' });
+  add({ gallery: 'shelves', image_url: 'javascript:alert(1)', alt: 'Bad', active: 'TRUE' });
+  const g = b.api({ action: 'catalog' }).galleries;
+  assert.deepEqual(Object.keys(g), ['featured']);
+  assert.equal(g.featured.length, 2);
+  assert.equal(g.featured[0].title, 'First');
+  assert.equal(g.featured[0].link, undefined, 'javascript: link dropped');
+  assert.equal(g.featured[1].src, 'https://lh3.googleusercontent.com/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345=w1200');
+  assert.equal(g.featured[1].link, 'events.html');
+});
+
+test('catalog still works when the Galleries tab is missing', () => {
+  const b = fresh();
+  delete b.ss.tabs.Galleries;
+  b.cache.remove('catalog');
+  const c = b.api({ action: 'catalog' });
+  assert.equal(c.ok, true);
+  assert.deepEqual(c.galleries, {});
+});

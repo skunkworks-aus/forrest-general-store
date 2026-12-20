@@ -13,12 +13,13 @@ Do these steps signed in to the **store's** Google account, so the Sheet, the em
 ## 2. The Sheet and the script
 
 1. Create a new Google Sheet called "Forrest General orders".
-2. **Extensions → Apps Script**. Delete the starter code, paste in `Code.gs`.
+2. **Extensions → Apps Script**. Delete the starter code, paste in `Code.gs`. Then add a second script file (**+** next to Files → Script) named `qrcode` and paste in `qrcode.gs`. It draws the QR code on gift vouchers.
 3. Project Settings → tick "Show appsscript.json", then replace its contents with `appsscript.json`.
 4. Run `setup` once (choose it at the top, press Run, accept the permissions). The Sheet gets these tabs:
    - **Products**: what can be ordered. A product shows on the website only when it has a price and `active` is TRUE.
    - **Orders**, **Vouchers**, **Club**: filled in by the website. Don't edit codes or tokens.
    - **Settings**: hours, closed days, notice days, voucher amounts. Each row says what it does.
+   - **Galleries**: photos staff add to the website without code. See "Adding photos to the website" below.
    - **Log**: errors and actions, for troubleshooting.
 5. Back in the Sheet, reload, then in Apps Script run `setStaffPinPrompt` and choose a 6 to 10 digit PIN for the staff page.
 
@@ -40,7 +41,38 @@ Apps Script → Project Settings → Script properties → add:
 3. Put it in `assets/config.js` as `window.FGS_API_URL`.
 4. Run `installTriggers` once. It checks Square every 10 minutes for payments that came in after the customer closed the page, and clears unpaid orders after a day.
 
-After any change to `Code.gs`: Deploy → Manage deployments → edit → Version: New version. The URL stays the same.
+After any change to `Code.gs` or `qrcode.gs`: Deploy → Manage deployments → edit → Version: New version. The URL stays the same.
+
+### Updating to the 20 December 2026 version
+
+This version adds the Become a supplier form, QR codes on gift vouchers and the Galleries tab. After pasting the new `Code.gs`:
+
+1. Add the `qrcode` script file (step 2 above).
+2. Run `setup` once. It adds the **Galleries** tab and changes nothing else.
+3. Deploy → Manage deployments → edit → Version: New version.
+
+## Adding photos to the website
+
+Staff can add photos in the **Galleries** tab, with no code. A new photo shows first in its gallery within about a minute. Turn a row off by setting `active` to FALSE.
+
+| Column | What to put |
+| --- | --- |
+| `gallery` | Where it shows: `featured` (the home page banner), `makers`, `shelves`, `gifts`, `pie-warmer`, `coffee`, `cabinet` or `visit` |
+| `image_url` | A Google Drive link to the photo (in Drive: Share → General access → Anyone with the link), or any https link to a photo |
+| `title` | Optional. A short heading, used in the home page banner, like "Soup Festival" |
+| `caption` | A line under the photo, like "Sunday 14 June at the hall" |
+| `alt` | What the photo shows, for people who can't see it, like "Bowls of soup on a long table". Rows without this are skipped |
+| `link` | Optional. A page to open when the photo is tapped, like `events.html`, or an https address |
+| `active` | TRUE to show it |
+| `sort` | Optional number. Lower shows first |
+
+Use it for events too: a `featured` row with a photo, the event name as the title, the date as the caption, and `events.html` (or the event's own website) as the link puts the event in the home page banner. Remove it, or set `active` to FALSE, after the day.
+
+Rows with a broken link, a link that isn't https, or no `alt` are skipped, so a mistake never breaks the page. A Drive photo that isn't shared publicly yet won't show until it is.
+
+## Gift voucher QR codes
+
+Each emailed voucher PDF has a QR code. Scanning it with a phone camera opens the staff page. After signing in with the staff PIN, the staff page opens that voucher, ready to take an amount off the balance. Anyone else who scans it sees only the PIN screen. The code is also printed in words, so it can still be typed in.
 
 ## How an order flows
 

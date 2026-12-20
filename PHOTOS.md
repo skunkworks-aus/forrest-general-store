@@ -2,6 +2,10 @@
 
 ## How to add a photo
 
+The quick way, for staff: add a row to the **Galleries** tab in the store's Google Sheet. See "Adding photos to the website" in `apps-script/README.md`.
+
+The built-in way, for photos that should always be there:
+
 1. Put the original in a folder, add a line for it to `tools/photo-list.json` (name, file, crop).
 2. Run `python3 tools/prepare_photos.py FOLDER tools/photo-list.json`. It applies the warm grade, makes a 1200px and a 600px `.webp`, and drops all camera and location data.
 3. To show it in a gallery, add it to `assets/galleries.json` with alt text and a caption. Run `python3 build.py`.

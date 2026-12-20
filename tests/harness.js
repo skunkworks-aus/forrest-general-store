@@ -125,6 +125,7 @@ function createBackend(opts = {}) {
     ScriptApp: { getProjectTriggers: () => [], deleteTrigger() {}, newTrigger: () => ({ timeBased: () => ({ everyMinutes: () => ({ create() {} }) }) }) }
   };
   vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'apps-script', 'qrcode.gs'), 'utf8'), ctx, { filename: 'qrcode.gs' });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'apps-script', 'Code.gs'), 'utf8'), ctx, { filename: 'Code.gs' });
   ctx.setup();
   ctx.setStaffPin('246810');
