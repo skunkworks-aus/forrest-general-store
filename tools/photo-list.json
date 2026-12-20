@@ -161,5 +161,41 @@
       0.45,
       0.5
     ]
+  },
+  "forrest-brewing-pale-ale": {
+    "src": "IMG_1972.jpeg",
+    "crop": "3:4"
+  },
+  "flores-cider": {
+    "src": "IMG_1970.jpeg",
+    "crop": "3:4"
+  },
+  "pondalowie-shiraz": {
+    "src": "IMG_1959.jpeg",
+    "crop": "3:4"
+  },
+  "dinny-goonan-shiraz": {
+    "src": "IMG_1964.jpeg",
+    "crop": "3:4"
+  },
+  "forrest-general-cider": {
+    "src": "CAN_cider.jpeg",
+    "crop": "3:4"
+  },
+  "bells-beach-lager": {
+    "src": "CAN_bells.jpeg",
+    "crop": "3:4"
+  },
+  "lanas-vinegar": {
+    "src": "VIN_lanas.jpeg",
+    "crop": "3:4"
+  },
+  "gymkhana-tikka": {
+    "src": "GYM_tikka.jpeg",
+    "crop": "3:4"
+  },
+  "lethbridge-rose": {
+    "src": "ROSE_lethbridge.jpeg",
+    "crop": "3:4"
   }
 }

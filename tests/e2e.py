@@ -179,6 +179,29 @@ with sync_playwright() as p:
         expect(page.locator('[data-club-leave] .form-status')).to_contain_text('left the club')
     check('club: join, welcome, leave', club_flow)
 
+    def supplier_flow():
+        page.goto(BASE + 'index.html')
+        page.get_by_role('link', name='Become a supplier').click()
+        expect(page).to_have_url(re.compile(r'suppliers\.html#become-a-supplier$'))
+        page.get_by_role('button', name='Send to the store').click()
+        expect(page.locator('[data-supplier-form] .form-status')).to_contain_text('business name')
+        expect(page.locator('#sup-business')).to_have_attribute('aria-invalid', 'true')
+        page.fill('#sup-business', 'Otway Honey Co'); page.fill('#sup-name', 'Jo Bee'); page.fill('#sup-email', 'jo@example.com')
+        page.fill('#sup-products', 'Raw honey and beeswax candles from Barramunga.')
+        page.get_by_role('button', name='Send to the store').click()
+        expect(page.locator('[data-supplier-form] .form-status')).to_contain_text("with the store now")
+        m = state()['mail'][-1]
+        assert m['subject'] == 'Supplier enquiry: Otway Honey Co' and m['replyTo'] == 'jo@example.com', m
+    check('become a supplier: errors, send, store emailed', supplier_flow)
+
+    def home_banner():
+        page.goto(BASE + 'index.html')
+        slides = page.locator('[data-gallery="featured"] a.g-link')
+        assert slides.count() >= 6
+        page.locator('[data-gallery="featured"] a.g-link[href="cellar.html"]').click()
+        expect(page).to_have_url(re.compile(r'cellar\.html$'))
+    check('home banner slides link to their pages', home_banner)
+
     def trails_flow():
         page.goto(BASE + 'trails.html')
         for i in range(6):

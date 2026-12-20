@@ -1,5 +1,5 @@
 {
-  "_about": "Photo galleries. Each gallery is a list of photos from assets/photos/ (name without .webp), with alt text and a caption. To add a photo: put it through tools/prepare_photos.py, add a line here, then run python3 build.py.",
+  "_about": "Photo galleries. Each gallery is a list of photos from assets/photos/ (name without .webp), with alt text and a caption. A photo can also have a title, a link (href) and link text (go). To add a photo: put it through tools/prepare_photos.py, add a line here, then run python3 build.py. Round 5 adds a Galleries tab in the store's Google Sheet for adding photos without code.",
   "shelves": {
     "label": "Things on our shelves",
     "photos": [
@@ -237,6 +237,127 @@
         "photo": "sourdough",
         "alt": "Sourdough loaves, some topped with seeds",
         "caption": "Loaves on the bread shelves"
+      }
+    ]
+  },
+  "featured": {
+    "label": "Around Forrest General",
+    "photos": [
+      {
+        "photo": "pies",
+        "alt": "A tray of pies fresh from the oven",
+        "title": "The pie warmer",
+        "caption": "Pies and sausage rolls, warm through the day.",
+        "href": "menu.html#pie-warmer",
+        "go": "See the pie warmer"
+      },
+      {
+        "photo": "coffee",
+        "alt": "Espresso pouring into a Forrest General cup",
+        "title": "Hello Coffee",
+        "caption": "Roasted in Apollo Bay, poured at the counter.",
+        "href": "menu.html#coffee",
+        "go": "See the coffee"
+      },
+      {
+        "photo": "gift-table",
+        "alt": "The gift table, with Christmas puddings, homewares, coffee and Forrest caps",
+        "title": "Hampers and gifts",
+        "caption": "Hampers to order, and gifts on the table by the door.",
+        "href": "hampers.html",
+        "go": "See hampers and gifts"
+      },
+      {
+        "photo": "drinks-wall",
+        "alt": "The drinks wall of local wine, beer and cider",
+        "title": "The wine cabinet",
+        "caption": "Local wine, beer and cider to take away.",
+        "href": "cellar.html",
+        "go": "Open the wine cabinet"
+      },
+      {
+        "photo": "shopfront-day",
+        "alt": "The Forrest General shopfront on Grant St",
+        "title": "What's on in Forrest",
+        "caption": "Food trucks, the Otway Odyssey and Run Forrest.",
+        "href": "events.html",
+        "go": "See what's on"
+      },
+      {
+        "photo": "postbox",
+        "alt": "The red Australia Post box on the store verandah",
+        "title": "Australia Post",
+        "caption": "Post, parcels and pick-ups at the counter.",
+        "href": "visit.html",
+        "go": "Opening hours"
+      },
+      {
+        "photo": "firewood",
+        "alt": "Bags of firewood beside a split log",
+        "title": "Firewood and provisions",
+        "caption": "Milk, bread, pantry staples and firewood.",
+        "href": "store.html",
+        "go": "See what's in store"
+      }
+    ]
+  },
+  "makers": {
+    "label": "Local makers on our shelves",
+    "photos": [
+      {
+        "photo": "forrest-brewing-pale-ale",
+        "alt": "A bottle of Forrest Brewing Company pale ale",
+        "caption": "Forrest Brewing Company, Forrest"
+      },
+      {
+        "photo": "pondalowie-shiraz",
+        "alt": "A bottle of Pondalowie shiraz 2024",
+        "caption": "Pondalowie, Bambra"
+      },
+      {
+        "photo": "dinny-goonan-shiraz",
+        "alt": "A bottle of Dinny Goonan 2022 single vineyard shiraz from the Otway Hinterland",
+        "caption": "Dinny Goonan, Otway Hinterland"
+      },
+      {
+        "photo": "flores-cider",
+        "alt": "A bottle of Flores apple cider, mid season blend",
+        "caption": "Flores Cider"
+      },
+      {
+        "photo": "bells-beach-lager",
+        "alt": "Two cans of Bells Beach Brewing Kanagawa Japanese lager",
+        "caption": "Bells Beach Brewing, Torquay"
+      },
+      {
+        "photo": "mitchs-chutney",
+        "alt": "A jar of Mitch's Preserves tomato chutney",
+        "caption": "Mitch's Preserves"
+      },
+      {
+        "photo": "otway-pasta",
+        "alt": "A box of Otway Pasta Company gluten free torchio",
+        "caption": "Otway Pasta Company, Colac"
+      },
+      {
+        "photo": "lanas-vinegar",
+        "alt": "A bottle of Lana's Garden rhubarb vinegar",
+        "caption": "Lana's Garden"
+      },
+      {
+        "photo": "coffee-beans",
+        "alt": "Bags of Hello Coffee, The Daily Blend and The Dark Seas",
+        "caption": "Hello Coffee, Apollo Bay"
+      },
+      {
+        "photo": "honey",
+        "alt": "Two jars of The Apiary Victorian honey",
+        "caption": "The Apiary, Victorian honey"
+      },
+      {
+        "photo": "cunliffe-jam",
+        "alt": "A jar of Cunliffe and Waters Yarra Valley strawberry jam",
+        "caption": "Cunliffe and Waters, Yarra Valley"
       }
     ]
   }

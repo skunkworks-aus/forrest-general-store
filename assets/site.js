@@ -364,6 +364,40 @@
     });
   }
 
+  // ------------------------------------------------ become a supplier
+  function initSupplierForm() {
+    var form = $('[data-supplier-form]');
+    if (!form) return;
+    var need = [['business', 'Please enter your business name.'], ['name', 'Please enter your name.'], ['email', 'Please enter your email.'], ['products', 'Please tell us a little about what you make.']];
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearErrors(form);
+      var data = {};
+      ['business', 'name', 'email', 'phone', 'place', 'products', 'website'].forEach(function (k) { data[k] = form.elements[k].value.trim(); });
+      var missing = need.filter(function (n) { return !data[n[0]]; });
+      if (missing.length) {
+        missing.slice().reverse().forEach(function (n) { fieldError(form, n[0], n[1]); });
+        setStatus(form, 'error', missing[0][1]);
+        return;
+      }
+      var btn = $('button[type=submit]', form);
+      busy(btn, true, 'Sending…');
+      api('supplierEnquiry', data).then(function (r) {
+        busy(btn, false);
+        if (r.ok) {
+          form.reset();
+          setStatus(form, 'ok', 'Thanks. It\'s with the store now, and we\'ll reply to your email.');
+        } else {
+          if (r.field) fieldError(form, r.field, r.error);
+          setStatus(form, 'error', r.error || 'Please try again.');
+        }
+      }).catch(function () {
+        busy(btn, false);
+        setStatus(form, 'error', 'We could not send that just now. Please email forrestgeneralstore@gmail.com or call ' + PHONE + '.');
+      });
+    });
+  }
+
   // ------------------------------------------------ club
   function initClub() {
     $$('[data-club-form]').forEach(function (form) {
@@ -524,6 +558,7 @@
     initOrderForm();
     initVoucherForm();
     initClub();
+    initSupplierForm();
     initOrderStatus();
     initCabinet();
   });

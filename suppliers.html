@@ -101,6 +101,27 @@
 </div>
 </div>
 </section>
+<section class="band sage" id="become-a-supplier" aria-labelledby="supplier-title">
+<div class="wrap split">
+<div class="stack">
+<p class="eyebrow">Become a supplier</p>
+<h2 id="supplier-title">Make something we should stock?</h2>
+<p class="muted">We're always looking for makers and growers from the Otways and along the coast: food, drink, gifts and things for the house. Tell us what you make and we'll get back to you.</p>
+<p class="muted">Or call us on <a href="tel:+61352366496">(03) 5236 6496</a>. <span class="todo">TO UPDATE: owner to confirm this wording</span></p>
+</div>
+<form class="panel stack" data-supplier-form novalidate>
+<div class="field"><label for="sup-business">Business name</label><input id="sup-business" name="business" type="text" autocomplete="organization" required aria-describedby="business-error"><span class="field-error" id="business-error"></span></div>
+<div class="field"><label for="sup-name">Your name</label><input id="sup-name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
+<div class="field"><label for="sup-email">Email</label><input id="sup-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
+<div class="field"><label for="sup-phone">Phone <span class="muted">(optional)</span></label><input id="sup-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="sup-place">Where you're based <span class="muted">(optional)</span></label><input id="sup-place" name="place" type="text" autocomplete="address-level2"></div>
+<div class="field"><label for="sup-products">What you make</label><textarea id="sup-products" name="products" rows="5" required aria-describedby="products-error"></textarea><span class="field-error" id="products-error"></span></div>
+<div class="hp" aria-hidden="true"><label for="sup-website">Leave this empty</label><input id="sup-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit">Send to the store</button>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
 
 </main>
 <footer class="site-footer">
