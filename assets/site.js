@@ -477,7 +477,49 @@
     });
   }
 
+  // ------------------------------------------------ rolling photo galleries
+  // A row of photos you can swipe or step through with the arrows. While a gallery is on screen it moves on
+  // by one photo every few seconds; it stops for good once the visitor touches it, and never moves with reduced motion set.
+  var GALLERY_STEP_MS = 4500;
+  function initGalleries() {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('[data-gallery]').forEach(function (g) {
+      var track = $('.g-track', g), controls = $('.g-controls', g);
+      var timer = null, visible = false, hovered = false, stopped = still;
+
+      function overflows() { return track.scrollWidth > track.clientWidth + 4; }
+      function step() { var first = $('.g-item', track); return first ? first.getBoundingClientRect().width + 16 : track.clientWidth; }
+      function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+      function move(dir) {
+        if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior: still ? 'auto' : 'smooth' });
+        else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: still ? 'auto' : 'smooth' });
+        else track.scrollBy({ left: dir * step(), behavior: still ? 'auto' : 'smooth' });
+      }
+      function sync() {
+        controls.hidden = !overflows();
+        clearInterval(timer); timer = null;
+        if (!stopped && visible && !hovered && !document.hidden && overflows()) timer = setInterval(function () { move(1); }, GALLERY_STEP_MS);
+      }
+      function stop() { stopped = true; sync(); }
+
+      $$('[data-dir]', controls).forEach(function (b) {
+        b.addEventListener('click', function () { stop(); move(Number(b.getAttribute('data-dir'))); });
+      });
+      ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (ev) { track.addEventListener(ev, stop, { passive: true }); });
+      g.addEventListener('focusin', stop);
+      g.addEventListener('mouseenter', function () { hovered = true; sync(); });
+      g.addEventListener('mouseleave', function () { hovered = false; sync(); });
+      document.addEventListener('visibilitychange', sync);
+      window.addEventListener('resize', sync);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.5 }).observe(g);
+      } else { visible = true; }
+      sync();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initGalleries();
     initHeader();
     initSpecials();
     initOrderForm();

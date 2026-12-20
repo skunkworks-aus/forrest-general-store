@@ -1,21 +1,22 @@
-# Photos still needed
+# Photos
 
-The site shows a "Photo to come" box wherever one of these is missing. When a photo arrives, strip its location data, save it in `assets/photos/` as `.webp` (675x900 tall, or wide 16:9 or 4:3), swap it in for the box, and tick it off here.
+## How to add a photo
+
+1. Put the original in a folder, add a line for it to `tools/photo-list.json` (name, file, crop).
+2. Run `python3 tools/prepare_photos.py FOLDER tools/photo-list.json`. It applies the warm grade, makes a 1200px and a 600px `.webp`, and drops all camera and location data.
+3. To show it in a gallery, add it to `assets/galleries.json` with alt text and a caption. Run `python3 build.py`.
+
+## Still needed
+
+The site shows a "Photo to come" box wherever one of these is missing.
 
 | Photo | Where it goes |
 | --- | --- |
 | Catering platters (Luca has these) | Home page "Order ahead" card, In store page "Catering" card |
-| Hampers | Home page "Seasonal hampers" card, In store page "Hampers" card |
-| Forrest merch, including caps and bags | Hampers and gifts page, "From our shelves" |
-| Hello Coffee beans | Hampers and gifts page, "From our shelves" |
 | Picnic pack | Home page "Order ahead" card |
-| Cake cabinet | Home page "Order ahead" card |
+| A packed hamper (the gift table stands in for now) | Home page and In store "Hampers" cards |
+| Lake Elizabeth, the bike trails, a platypus tour, Forrest Guesthouse, the caravan park, campgrounds | Explore and Visit pages, for thumbnails. Our own photos, or ones each business or Parks Victoria says we can use |
 
-## Nice to have
+## Done (20 December 2026)
 
-| Photo | Where it could go |
-| --- | --- |
-| The real wine and beer shelves | Wine cabinet page, above the cabinet |
-| Firewood bags out the front | In store page, "Firewood" card |
-| A family pie | Menu page, "Family pies" |
-| A Forrest event (Otway Odyssey, Run Forrest), with permission | What's on page |
+Forrest merch and caps, Hello Coffee beans, cake cabinet (the counter), firewood, family pies, the wine and beer wall, pantry shelves, milk, meat, ice creams, honey, tea, preserves, the post box.

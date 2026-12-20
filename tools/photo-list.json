@@ -1,0 +1,165 @@
+{
+  "pie-family-chicken": {
+    "src": "IMG_1936.jpeg",
+    "crop": "3:4"
+  },
+  "pie-family-beef": {
+    "src": "IMG_1935.jpeg",
+    "crop": "3:4"
+  },
+  "pie-thyme": {
+    "src": "IMG_7667.jpeg",
+    "crop": "3:4"
+  },
+  "pie-poppy": {
+    "src": "IMG_7666.jpeg",
+    "crop": "3:4"
+  },
+  "counter": {
+    "src": "IMG_7665.jpeg",
+    "crop": "3:4"
+  },
+  "drinks-wall": {
+    "src": "IMG_7663.jpeg",
+    "crop": "3:4"
+  },
+  "freezer": {
+    "src": "IMG_1921.jpeg",
+    "crop": "3:4"
+  },
+  "firewood": {
+    "src": "IMG_7669.jpeg",
+    "crop": "3:4"
+  },
+  "meat": {
+    "src": "IMG_7672.jpeg",
+    "crop": "3:4"
+  },
+  "cap": {
+    "src": "IMG_7675.jpeg",
+    "crop": "3:4",
+    "focus": [
+      0.5,
+      0.55
+    ]
+  },
+  "tote-bag": {
+    "src": "IMG_1922.jpeg",
+    "crop": "3:4"
+  },
+  "gift-table": {
+    "src": "IMG_1927.jpeg",
+    "crop": "3:4"
+  },
+  "pudding": {
+    "src": "IMG_8007.jpeg",
+    "crop": "3:4"
+  },
+  "shelves": {
+    "src": "IMG_1928.jpeg",
+    "crop": "3:4"
+  },
+  "honey": {
+    "src": "IMG_7677.jpeg",
+    "crop": "3:4"
+  },
+  "coffee-beans": {
+    "src": "IMG_7678.jpeg",
+    "crop": "3:4"
+  },
+  "tea": {
+    "src": "IMG_7679.jpeg",
+    "crop": "3:4"
+  },
+  "lollies": {
+    "src": "IMG_1934.jpeg",
+    "crop": "3:4"
+  },
+  "postbox": {
+    "src": "IMG_1932.jpeg",
+    "crop": "3:4",
+    "focus": [
+      0.72,
+      0.5
+    ]
+  },
+  "mitchs-chutney": {
+    "src": "IMG_1951.jpeg",
+    "crop": "3:4",
+    "focus": [
+      0.5,
+      0.55
+    ]
+  },
+  "otway-pasta": {
+    "src": "IMG_1992.jpeg",
+    "crop": "3:4"
+  },
+  "lanas-relish": {
+    "src": "IMG_1954.jpeg",
+    "crop": "3:4",
+    "focus": [
+      0.5,
+      0.6
+    ]
+  },
+  "cunliffe-jam": {
+    "src": "IMG_1943.jpeg",
+    "crop": "3:4"
+  },
+  "ottolenghi-harissa": {
+    "src": "IMG_1946.jpeg",
+    "crop": "3:4",
+    "focus": [
+      0.5,
+      0.6
+    ]
+  },
+  "coffee": {
+    "src": "coffee.webp"
+  },
+  "danishes": {
+    "src": "danishes.webp"
+  },
+  "doughnuts": {
+    "src": "doughnuts.webp"
+  },
+  "drinks": {
+    "src": "drinks.webp"
+  },
+  "garlic": {
+    "src": "garlic.webp"
+  },
+  "interior": {
+    "src": "interior.webp"
+  },
+  "pies": {
+    "src": "pies.webp"
+  },
+  "sausage-roll": {
+    "src": "sausage-roll.webp"
+  },
+  "shopfront-day": {
+    "src": "shopfront-day.webp"
+  },
+  "shopfront": {
+    "src": "shopfront.webp"
+  },
+  "sourdough": {
+    "src": "sourdough.webp"
+  },
+  "spanakopita-tart": {
+    "src": "spanakopita-tart.webp"
+  },
+  "stickers-postcards": {
+    "src": "stickers-postcards.webp"
+  },
+  "milk-shelf": {
+    "src": "IMG_1937.jpeg",
+    "crop": "4:3",
+    "focus": [
+      0.45,
+      0.5
+    ]
+  }
+}
