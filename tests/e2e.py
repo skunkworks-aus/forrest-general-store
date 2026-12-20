@@ -202,6 +202,20 @@ with sync_playwright() as p:
         expect(page).to_have_url(re.compile(r'cellar\.html$'))
     check('home banner slides link to their pages', home_banner)
 
+    def wine_cabinet():
+        page.goto(BASE + 'cellar.html')
+        assert page.locator('.bottle-btn').count() >= 25
+        page.get_by_role('button', name='Beer', exact=True).click()
+        assert page.locator('.shelf-items li:visible').count() == 7
+        page.get_by_role('button', name='All', exact=True).click()
+        page.locator('.bottle-btn[data-name="Fiano 2023"]').click()
+        expect(page.locator('[data-bottle-dialog]')).to_be_visible()
+        expect(page.locator('#bottle-title')).to_have_text('Fiano 2023')
+        page.keyboard.press('Escape')
+        expect(page.locator('[data-bottle-dialog]')).not_to_be_visible()
+        assert page.evaluate("document.activeElement.dataset.name") == 'Fiano 2023'
+    check('wine cabinet: filters, bottle details, focus returns', wine_cabinet)
+
     def trails_flow():
         page.goto(BASE + 'trails.html')
         for i in range(6):

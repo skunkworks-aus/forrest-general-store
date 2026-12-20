@@ -506,8 +506,29 @@
         var f = chip.getAttribute('data-filter');
         chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
         items.forEach(function (it) { it.hidden = f !== 'all' && it.getAttribute('data-kind') !== f; });
+        $$('.shelf', cab).forEach(function (sh) { sh.hidden = !$$('[data-kind]', sh).some(function (it) { return !it.hidden; }); });
       });
     });
+    var dlg = $('[data-bottle-dialog]', cab);
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    var opener = null;
+    $$('.bottle-btn', cab).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        opener = btn;
+        var pic = $('img', btn).cloneNode(false);
+        pic.className = ''; pic.removeAttribute('loading'); pic.setAttribute('data-bottle-photo', '');
+        $('[data-bottle-photo]', dlg).replaceWith(pic);
+        $('[data-bottle-maker]', dlg).textContent = btn.getAttribute('data-maker');
+        $('[data-bottle-name]', dlg).textContent = btn.getAttribute('data-name') || btn.getAttribute('data-maker');
+        $('[data-bottle-detail]', dlg).textContent = btn.getAttribute('data-detail');
+        var todo = $('[data-bottle-todo]', dlg), t = btn.getAttribute('data-todo');
+        todo.hidden = !t; todo.textContent = t ? 'TO UPDATE: ' + t : '';
+        dlg.showModal();
+      });
+    });
+    $('[data-bottle-close]', dlg).addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { if (opener) opener.focus(); });
   }
 
   // ------------------------------------------------ rolling photo galleries
