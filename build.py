@@ -5,6 +5,7 @@ Run: python3 build.py
 Each page starts with a line like:
 <!--{"title": "Catering", "description": "...", "nav": "catering"}-->
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -136,6 +137,14 @@ def cabinet_html():
     return ''.join(out)
 
 
+def fresh(page):
+    """Adds a short fingerprint to each script and stylesheet address, so browsers fetch a file again as soon as it changes."""
+    def stamp(m):
+        code = hashlib.sha256((HERE / m.group(1)).read_bytes()).hexdigest()[:10]
+        return f'"{m.group(1)}?v={code}"'
+    return re.sub(r'"(assets/[a-z]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', stamp, page)
+
+
 def build():
     count = 0
     for src in sorted((HERE / 'src' / 'pages').glob('*.html')):
@@ -155,8 +164,10 @@ def build():
                 .replace('{{body}}', body))
         if '{{' in page:
             raise SystemExit(f'{src.name}: unfilled {{{{ }}}} left in the page')
-        (HERE / src.name).write_text(page)
+        (HERE / src.name).write_text(fresh(page))
         count += 1
+    staff = HERE / 'staff.html'  # written by hand, so only its file addresses are updated
+    staff.write_text(fresh(staff.read_text()))
     write_redirects([p.name for p in (HERE / 'src' / 'pages').glob('*.html')] + ['staff.html'])
     print(f'built {count} pages')
 
