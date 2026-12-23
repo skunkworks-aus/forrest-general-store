@@ -49,11 +49,11 @@
 <a class="btn menu-order" href="order.html">Order ahead</a>
 </div>
 <div class="menu-groups">
-<div class="menu-group"><h2 id="menu-g0">Food and coffee</h2><ul aria-labelledby="menu-g0"><li><a href="menu.html">Food and coffee</a></li><li><a href="cakes.html">Whole cakes</a></li><li><a href="picnics.html">Picnic packs</a></li></ul></div>
-<div class="menu-group"><h2 id="menu-g1">Order ahead</h2><ul aria-labelledby="menu-g1"><li><a href="order.html">All ways to order</a></li><li><a href="catering.html">Catering</a></li><li><a href="hampers.html" aria-current="page">Hampers and gifts</a></li><li><a href="vouchers.html">Gift vouchers</a></li></ul></div>
-<div class="menu-group"><h2 id="menu-g2">In the store</h2><ul aria-labelledby="menu-g2"><li><a href="store.html">What's in store</a></li><li><a href="suppliers.html">Our suppliers</a></li><li><a href="cellar.html">Wine cabinet</a></li></ul></div>
-<div class="menu-group"><h2 id="menu-g3">Visit Forrest</h2><ul aria-labelledby="menu-g3"><li><a href="visit.html">Opening hours and directions</a></li><li><a href="explore.html">Things to do</a></li><li><a href="events.html">What's on in Forrest</a></li><li><a href="trails.html">Forrest Trails game</a></li></ul></div>
-<div class="menu-group"><h2 id="menu-g4">More</h2><ul aria-labelledby="menu-g4"><li><a href="index.html">Home</a></li><li><a href="club.html">Forrest club</a></li><li><a href="terms.html">Order terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+<div class="menu-group"><div class="menu-head"><img src="assets/photos/pies-600.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><h2 id="menu-g0">Food and coffee</h2></div><ul aria-labelledby="menu-g0"><li><a href="menu.html">Food and coffee</a></li><li><a href="cakes.html">Whole cakes</a></li><li><a href="picnics.html">Picnic packs</a></li></ul></div>
+<div class="menu-group"><div class="menu-head"><img src="assets/photos/danishes-600.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><h2 id="menu-g1">Order ahead</h2></div><ul aria-labelledby="menu-g1"><li><a href="order.html">All ways to order</a></li><li><a href="catering.html">Catering</a></li><li><a href="hampers.html" aria-current="page">Hampers and gifts</a></li><li><a href="vouchers.html">Gift vouchers</a></li></ul></div>
+<div class="menu-group"><div class="menu-head"><img src="assets/photos/shelves-600.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><h2 id="menu-g2">In the store</h2></div><ul aria-labelledby="menu-g2"><li><a href="store.html">What's in store</a></li><li><a href="suppliers.html">Our suppliers</a></li><li><a href="cellar.html">Wine cabinet</a></li></ul></div>
+<div class="menu-group"><div class="menu-head"><img src="assets/photos/shopfront-day-600.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><h2 id="menu-g3">Visit Forrest</h2></div><ul aria-labelledby="menu-g3"><li><a href="visit.html">Opening hours and directions</a></li><li><a href="explore.html">Things to do</a></li><li><a href="events.html">What's on in Forrest</a></li></ul></div>
+<div class="menu-group"><div class="menu-head"><img src="assets/photos/postbox-600.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><h2 id="menu-g4">More</h2></div><ul aria-labelledby="menu-g4"><li><a href="index.html">Home</a></li><li><a href="club.html">Forrest club</a></li><li><a href="terms.html">Order terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 </div>
 </div>
 </nav>
@@ -61,18 +61,19 @@
 <main id="main">
 <section class="band" style="padding-bottom:24px">
 <div class="wrap stack">
-<p class="eyebrow">Hampers and gifts</p>
 <h1>Hampers, gifts and Forrest goods</h1>
 <p class="lede">Seasonal hampers to collect from the store, plus things from our shelves. Gift vouchers too.</p>
 </div>
 </section>
 <section class="band" style="padding-top:24px"><div class="wrap"><form class="split" data-order-form data-kind="hampers" novalidate>
 <div class="stack">
-<p class="eyebrow">Seasonal hampers</p>
+<h2 class="form-h">Seasonal hampers</h2>
 <div class="items" data-items><p class="muted">Loading the menu…</p></div>
+<div class="photo-pair"><img class="pic" src="assets/photos/honey-600.webp" srcset="assets/photos/honey-600.webp 600w, assets/photos/honey.webp 1200w" sizes="(max-width: 600px) 50vw, 300px" width="450" height="600" alt="Two jars of The Apiary Victorian honey, a large and a small" loading="lazy" decoding="async"><img class="pic" src="assets/photos/coffee-beans-600.webp" srcset="assets/photos/coffee-beans-600.webp 600w, assets/photos/coffee-beans.webp 1200w" sizes="(max-width: 600px) 50vw, 300px" width="450" height="600" alt="Bags of Hello Coffee, The Daily Blend and The Dark Seas" loading="lazy" decoding="async"></div>
+<p class="small muted">Photos are of things in the store, not the exact order.</p>
 </div>
 <div class="panel" data-needs-order>
-<p class="eyebrow">Pick-up</p>
+<h2 class="form-h">Pick-up</h2>
 <div class="field">
 <label for="pickup_date">Pick-up date</label>
 <input id="pickup_date" name="pickup_date" type="date" required aria-describedby="pickup_date-hint pickup_date-error">
@@ -89,7 +90,7 @@
 <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="hint">We send your receipt and confirmation here.</span><span class="field-error" id="email-error"></span></div>
 <div class="field"><label for="notes">Gift message or notes</label><textarea id="notes" name="notes" maxlength="500"></textarea></div>
 <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-<p class="eyebrow">Your order</p>
+<h2 class="form-h">Your order</h2>
 <div class="summary" data-summary></div>
 <p class="small muted">You pay now with Square. We confirm within one business day, or Square refunds you in full. By paying you agree to the <a href="terms.html">order terms</a>.</p>
 <p class="form-status" role="status" aria-live="polite"></p>
@@ -99,7 +100,7 @@
 <section class="band sage">
 <div class="wrap stack-lg">
 <div class="btn-row" style="justify-content:space-between;align-items:end"><h2>From our shelves</h2><a class="btn secondary" href="vouchers.html">Buy a gift voucher</a></div>
-<div class="gallery" data-gallery="gifts" role="region" aria-roledescription="carousel" aria-label="Gifts and Forrest goods"><div class="g-track" tabindex="0"><figure class="g-item"><img src="assets/photos/gift-table-600.webp" srcset="assets/photos/gift-table-600.webp 600w, assets/photos/gift-table.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="The gift table in the store: Christmas puddings, Ottolenghi homewares, Hello Coffee, Forrest caps and gift tins" loading="lazy" decoding="async"><figcaption>The gift table at Christmas</figcaption></figure><figure class="g-item"><img src="assets/photos/pudding-600.webp" srcset="assets/photos/pudding-600.webp 600w, assets/photos/pudding.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="A Barossa Valley brandy and macadamia pudding on a pink plate, with Hello Coffee and an Ottolenghi gift box behind" loading="lazy" decoding="async"><figcaption>Christmas puddings and homewares</figcaption></figure><figure class="g-item"><img src="assets/photos/tote-bag-600.webp" srcset="assets/photos/tote-bag-600.webp 600w, assets/photos/tote-bag.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="A Forrest General jute tote bag with the red Forrest General badge, carried over a shoulder" loading="lazy" decoding="async"><figcaption>Forrest General tote bags</figcaption></figure><figure class="g-item"><img src="assets/photos/cap-600.webp" srcset="assets/photos/cap-600.webp 600w, assets/photos/cap.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="A brown cap with FORREST embroidered in white" loading="lazy" decoding="async"><figcaption>Forrest caps</figcaption></figure><figure class="g-item"><img src="assets/photos/coffee-beans-600.webp" srcset="assets/photos/coffee-beans-600.webp 600w, assets/photos/coffee-beans.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="Bags of Hello Coffee, The Daily Blend and The Dark Seas, on a timber table" loading="lazy" decoding="async"><figcaption>Hello Coffee beans</figcaption></figure><figure class="g-item"><img src="assets/photos/honey-600.webp" srcset="assets/photos/honey-600.webp 600w, assets/photos/honey.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="Two jars of The Apiary Victorian honey, a large and a small" loading="lazy" decoding="async"><figcaption>The Apiary honey</figcaption></figure><figure class="g-item"><img src="assets/photos/tea-600.webp" srcset="assets/photos/tea-600.webp 600w, assets/photos/tea.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="Six boxes of Love Tea organic tea, each with a dried flower or leaf on top" loading="lazy" decoding="async"><figcaption>Love Tea</figcaption></figure><figure class="g-item"><img src="assets/photos/stickers-postcards-600.webp" srcset="assets/photos/stickers-postcards-600.webp 600w, assets/photos/stickers-postcards.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="Forrest stickers and postcards by the till" loading="lazy" decoding="async"><figcaption>Forrest stickers and postcards</figcaption></figure></div><div class="g-controls" hidden><button class="g-btn" type="button" data-dir="-1" aria-label="Previous photos">&#8592;</button><button class="g-btn" type="button" data-dir="1" aria-label="Next photos">&#8594;</button></div></div>
+<div class="gallery" data-gallery="gifts" role="region" aria-roledescription="carousel" aria-label="Gifts and Forrest goods"><div class="g-track" tabindex="0"><figure class="g-item"><img src="assets/photos/gift-table-600.webp" srcset="assets/photos/gift-table-600.webp 600w, assets/photos/gift-table.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="The gift table in the store: Christmas puddings, Ottolenghi homewares, Hello Coffee, Forrest caps and gift tins" loading="lazy" decoding="async"><figcaption>The gift table at Christmas</figcaption></figure><figure class="g-item"><img src="assets/photos/pudding-600.webp" srcset="assets/photos/pudding-600.webp 600w, assets/photos/pudding.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="A Barossa Valley brandy and macadamia pudding on a pink plate, with Hello Coffee and an Ottolenghi gift box behind" loading="lazy" decoding="async"><figcaption>Christmas puddings and homewares</figcaption></figure><figure class="g-item"><img src="assets/photos/tote-bag-600.webp" srcset="assets/photos/tote-bag-600.webp 600w, assets/photos/tote-bag.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="A Forrest General jute tote bag with the red Forrest General badge, carried over a shoulder" loading="lazy" decoding="async"><figcaption>Forrest General tote bags</figcaption></figure><figure class="g-item"><img src="assets/photos/cap-600.webp" srcset="assets/photos/cap-600.webp 600w, assets/photos/cap.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="A brown cap with FORREST embroidered in white" loading="lazy" decoding="async"><figcaption>Forrest caps</figcaption></figure><figure class="g-item"><img src="assets/photos/coffee-beans-600.webp" srcset="assets/photos/coffee-beans-600.webp 600w, assets/photos/coffee-beans.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="Bags of Hello Coffee, The Daily Blend and The Dark Seas, on a timber table" loading="lazy" decoding="async"><figcaption>Hello Coffee beans</figcaption></figure><figure class="g-item"><img src="assets/photos/honey-600.webp" srcset="assets/photos/honey-600.webp 600w, assets/photos/honey.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="Two jars of The Apiary Victorian honey, a large and a small" loading="lazy" decoding="async"><figcaption>The Apiary honey</figcaption></figure><figure class="g-item"><img src="assets/photos/tea-600.webp" srcset="assets/photos/tea-600.webp 600w, assets/photos/tea.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="Six boxes of Love Tea organic tea, each with a dried flower or leaf on top" loading="lazy" decoding="async"><figcaption>Love Tea</figcaption></figure><figure class="g-item"><img src="assets/photos/stickers-postcards-600.webp" srcset="assets/photos/stickers-postcards-600.webp 600w, assets/photos/stickers-postcards.webp 1200w" sizes="(max-width: 600px) 75vw, 400px" width="450" height="600" alt="Forrest stickers and postcards by the till" loading="lazy" decoding="async"><figcaption>Forrest stickers and postcards</figcaption></figure></div><div class="g-controls" hidden><button class="g-btn g-pause" type="button" data-pause aria-label="Pause the moving photos"><span aria-hidden="true"></span></button><button class="g-btn" type="button" data-dir="-1" aria-label="Previous photos">&#8592;</button><button class="g-btn" type="button" data-dir="1" aria-label="Next photos">&#8594;</button></div></div>
 <p class="muted small">Shelf goods are in store only for now.</p>
 </div>
 </section>
@@ -113,16 +114,25 @@
 <span><a href="tel:0352366496">(03) 5236 6496</a> · <a href="mailto:forrestgeneralstore@gmail.com">forrestgeneralstore@gmail.com</a></span>
 <span class="small">ABN 65 652 003 882</span>
 </div>
+<div class="stack" style="gap:4px">
+<span class="footer-h">Opening hours</span>
+<span>Monday to Friday, 8am to 4pm</span>
+<span>Saturday and Sunday, 8am to 2pm</span>
+<span>Closed Christmas Day and Boxing Day</span>
+</div>
 <div class="footer-links">
+<a href="order.html">Order ahead</a>
+<a href="cakes.html">Whole cakes</a>
+<a href="picnics.html">Picnic packs</a>
+<a href="vouchers.html">Gift vouchers</a>
+<a href="cellar.html">Wine cabinet</a>
 <a href="suppliers.html">Our suppliers</a>
 <a href="events.html">What's on</a>
-<a href="cellar.html">Wine cabinet</a>
-<a href="vouchers.html">Gift vouchers</a>
 <a href="club.html">Forrest club</a>
 <a href="terms.html">Order terms</a>
 <a href="privacy.html">Privacy</a>
-<span class="small">Website by <a href="https://skunkworksau.com">Skunkworks Australia</a></span>
 </div>
+<p class="footer-by small">Website by <a href="https://skunkworksau.com">Skunkworks Australia</a></p>
 </div>
 </footer>
 </body>

@@ -12,14 +12,14 @@ The built-in way, for photos that should always be there:
 
 ## Still needed
 
-The site shows a "Photo to come" box wherever one of these is missing.
+Other store photos stand in for these until they arrive.
 
 | Photo | Where it goes |
 | --- | --- |
-| Catering platters (Luca has these) | Home page "Order ahead" card, In store page "Catering" card |
-| Picnic pack | Home page "Order ahead" card |
-| A packed hamper (the gift table stands in for now) | Home page and In store "Hampers" cards |
-| Lake Elizabeth, the bike trails, a platypus tour, Forrest Guesthouse, the caravan park, campgrounds | Explore and Visit pages, for thumbnails. Our own photos, or ones each business or Parks Victoria says we can use |
+| Catering platters (Luca has these) | Home page and Order ahead cards, the catering form |
+| Picnic pack, a whole carrot cake, a frittata | Home page and Order ahead cards, the order forms |
+| A packed hamper | Home page, Order ahead and the hamper form |
+| Lake Elizabeth, the bike trails, a platypus tour, Forrest Guesthouse, the caravan park, campgrounds | Explore and Visit pages (lists for now). Our own photos, or ones each business or Parks Victoria says we can use |
 
 ## Done (20 December 2026)
 

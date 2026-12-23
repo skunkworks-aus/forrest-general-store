@@ -59,9 +59,20 @@ Reasons for choices that could look like defaults:
 ## Photos and galleries (round 1, 20 December 2026)
 
 - **Photos:** every store photo goes through `tools/prepare_photos.py`, which applies one shared warm grade (slightly warmer white balance, lifted shadows, a touch more colour) so photos shot on different days sit together. The old CSS filter that greyed photos down is gone. Asked for by the store: "make the photos warmer, they look dull".
-- **Rolling galleries:** a row of photos you can swipe on a phone or step through with the arrows. This is the one motion on the site: while a gallery is on screen it moves on one photo every 4.5 seconds. It stops for good once the visitor touches, scrolls, clicks or tabs into it, pauses while the mouse is over it, and never moves with reduced motion set. Asked for by the store ("make them rolling photos, we will add more"). Galleries come from `assets/galleries.json`, so adding a photo means adding one line.
+- **Rolling galleries:** a row of photos you can swipe on a phone or step through with the arrows. This is the one motion on the site: each row drifts slowly by itself in an endless loop (changed 24 December 2026; it used to step and stop once touched). It waits under the mouse and for 3 seconds after a swipe or arrow, has a pause button, and never moves with reduced motion set. Asked for by the store ("the photos should move by themselves and should go infinitely"). Galleries come from `assets/galleries.json`, so adding a photo means adding one line.
 - **Card thumbnails:** cards that stand for something you can see in the store carry a photo of it. Cards that link out (walks, maps, places to stay) stay text until we have photos we are allowed to use.
 
 ## Wine cabinet (round 4, 20 December 2026)
 
 The cabinet page shows the store's real bottles, cut out of the photos and standing on drawn timber shelves in a dark frame, so it looks like the stocked cabinet in the store. Asked for by the store: "make it look like an actual stocked display". Bottles keep their real proportions (wine, beer bottle, small bottle, can). Each bottle opens a small window with only what its label says. Bottles lift 4px on hover or keyboard focus, which is a response to the visitor, not ambient motion.
+
+## Review round (24 December 2026)
+
+- **Home page:** five sections: opening, what's in the store, order ahead, local makers, visit with hours. The club form follows.
+- **Spaced capitals:** only the line over the home page heading and the Hours caption. Everything else is a plain heading.
+- **No boxes:** cards are a photo with words under it, no border. Places, makers and pages without a photo are plain lists (`.rows`). White panels are for forms only.
+- **Menu button:** phones and tablets only, with a photo beside each group. Wide screens show the sections in the bar, and the footer links the rest.
+- **Order ahead:** one page shows every way to order with live prices from the Sheet. The pick-up form is the next step.
+- **Christmas items** (id starts with `christmas`) show only while they can be collected by 24 December.
+- **Forrest Trails** is not linked from anywhere until the owner chooses how it should work.
+- **No notes to the owner on public pages.** Open questions are in the client folder.

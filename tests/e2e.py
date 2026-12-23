@@ -23,7 +23,8 @@ def state():
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
+    # Reduced motion keeps the photo rows still while the tests click on them; galleries_loop tests the movement.
+    ctx = browser.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce')
     ctx.add_init_script(UNLOCK)
     page = ctx.new_page()
     errors = []
@@ -197,11 +198,51 @@ with sync_playwright() as p:
 
     def home_banner():
         page.goto(BASE + 'index.html')
-        slides = page.locator('[data-gallery="featured"] a.g-link')
+        slides = page.locator('[data-gallery="featured"] a.g-link:visible')
         assert slides.count() >= 6
-        page.locator('[data-gallery="featured"] a.g-link[href="cellar.html"]').click()
+        page.locator('[data-gallery="featured"] a.g-link[href="cellar.html"]').first.click()
         expect(page).to_have_url(re.compile(r'cellar\.html$'))
     check('home banner slides link to their pages', home_banner)
+
+    def galleries_loop():
+        c = browser.new_context(viewport={'width': 1280, 'height': 900}); c.add_init_script(UNLOCK)
+        pg = c.new_page(); pg.goto(BASE + 'index.html')
+        t = pg.locator('[data-gallery="featured"] .g-track')
+        t.evaluate("e => e.scrollIntoView({block: 'center'})"); pg.mouse.move(2, 2)
+        left = lambda: t.evaluate('e => e.scrollLeft')
+        a = left(); pg.wait_for_timeout(1500); b = left()
+        assert b - a > 20, f'did not move by itself: {a} to {b}'
+        # near the end of the first set it carries on into the copies, then jumps back by one set without a gap
+        w = t.evaluate("e => e.querySelector('[data-copy]').offsetLeft - e.firstElementChild.offsetLeft")
+        t.evaluate("(e, w) => { e.dispatchEvent(new Event('wheel')); e.scrollLeft = w - 30; }", w)
+        pg.wait_for_timeout(5500); d = left()
+        assert 5 < d < 200, f'did not loop: set is {w}, now at {d}'
+        assert t.evaluate('e => e.scrollWidth - e.clientWidth') > w, 'would show a gap at the end'
+        pg.locator('[data-gallery="featured"] [data-pause]').click(); a = left(); pg.wait_for_timeout(800)
+        assert left() == a, 'pause button did not pause'
+        pg.locator('[data-gallery="featured"] [data-pause]').click(); pg.mouse.move(2, 2); pg.wait_for_timeout(1000)
+        assert left() > a, 'did not start again'
+        t.hover(position={'x': 200, 'y': 100}); pg.wait_for_timeout(100); a = left(); pg.wait_for_timeout(600)
+        assert left() == a, 'moved under the mouse'
+        c.close()
+    check('photo rows move by themselves, loop for ever and can be paused', galleries_loop)
+
+    def order_page_and_seasons():
+        page.goto(BASE + 'order.html')
+        expect(page.locator('[data-kind-items="catering"] li')).to_have_count(2)
+        expect(page.locator('[data-kind-items="hampers"]')).to_contain_text('Christmas hamper')
+        expect(page.locator('[data-voucher-amounts]')).to_have_text('$25, $50, $100')
+        page.goto(BASE + 'hampers.html')
+        expect(page.locator('.item')).to_contain_text('Christmas hamper')
+        assert 'TO UPDATE' not in page.locator('main').inner_text()
+        assert page.locator('#pickup_date').get_attribute('max') == '2026-12-24'
+        # from 23 December the earliest pick-up is after Christmas, so the Christmas hamper goes
+        page.evaluate("const h = JSON.parse(sessionStorage.getItem('fgs-catalog')); h.data.today = '2026-12-23'; h.at = Date.now(); sessionStorage.setItem('fgs-catalog', JSON.stringify(h))")
+        page.reload()
+        expect(page.locator('.empty-state')).to_contain_text("next season's hampers")
+        expect(page.locator('[data-pay]')).to_be_hidden()
+        page.evaluate("sessionStorage.removeItem('fgs-catalog')")
+    check('order page lists prices; Christmas hamper hides after its last pick-up', order_page_and_seasons)
 
     def wine_cabinet():
         page.goto(BASE + 'cellar.html')
@@ -302,6 +343,13 @@ with sync_playwright() as p:
 
     page.goto(BASE + 'index.html'); page.wait_for_timeout(300)
     page.screenshot(path=str(SHOTS / 'home.png'), full_page=True)
+    def no_owner_notes():
+        for name in [n for n in PAGES if n not in ('trails.html', 'staff.html')]:
+            page.goto(BASE + name); page.wait_for_timeout(100)
+            text = page.locator('body').inner_text()
+            assert 'TO UPDATE' not in text and 'Photo to come' not in text, name
+            assert page.locator('a[href="trails.html"]').count() == 0, name + ' links to the unfinished trails page'
+    check('no owner notes, empty photo boxes or links to the unfinished trails game', no_owner_notes)
     check('no console errors', lambda: (_ for _ in ()).throw(AssertionError(errors[:5])) if errors else None)
     browser.close()
 

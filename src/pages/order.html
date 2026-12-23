@@ -1,17 +1,62 @@
 <!--{"title": "Order ahead", "description": "Order catering, whole cakes, picnic packs, hampers and gift vouchers from Forrest General Store. Pay online, collect in store.", "nav": ""}-->
 <section class="band" style="padding-bottom:24px">
 <div class="wrap stack">
-<p class="eyebrow">Order ahead</p>
 <h1>What would you like to order?</h1>
 <p class="lede">Pay online with Square, then collect from the counter at 33 Grant St, Forrest at the time you choose.</p>
+<nav class="chips" aria-label="Jump to"><a class="chip" href="#catering">Catering</a><a class="chip" href="#cakes">Whole cakes</a><a class="chip" href="#picnics">Picnic packs</a><a class="chip" href="#hampers">Hampers</a><a class="chip" href="#vouchers">Gift vouchers</a></nav>
 </div>
 </section>
-<section class="band" style="padding-top:24px">
-<div class="wrap grid">
-<a class="card" href="catering.html"><div class="card-body"><h3>Catering</h3><p class="muted">Platters for a group. One week's notice.</p><span class="go">Order catering</span></div></a>
-<a class="card" href="cakes.html"><div class="card-body"><h3>Whole cakes</h3><p class="muted">One week's notice.</p><span class="go">Order a cake</span></div></a>
-<a class="card" href="picnics.html"><div class="card-body"><h3>Picnic packs</h3><p class="muted">Ready the same day, in about an hour.</p><span class="go">Build a picnic</span></div></a>
-<a class="card" href="hampers.html"><div class="card-body"><h3>Seasonal hampers</h3><p class="muted">Christmas and each season.</p><span class="go">Choose a hamper</span></div></a>
-<a class="card" href="vouchers.html"><div class="card-body"><h3>Gift vouchers</h3><p class="muted">Emailed as a PDF to print or forward.</p><span class="go">Buy a voucher</span></div></a>
+<div class="band" style="padding-top:24px">
+<div class="wrap order-rows">
+<section class="order-row" id="catering" aria-labelledby="catering-t">
+<img class="pic" src="assets/photos/spanakopita-tart-600.webp" srcset="assets/photos/spanakopita-tart-600.webp 600w, assets/photos/spanakopita-tart.webp 1200w" sizes="(max-width: 600px) 50vw, 300px" width="450" height="600" alt="Spanakopita cut into triangles beside a bacon and rainbow chard tart, on timber boards" loading="lazy" decoding="async">
+<div class="stack">
+<h2 id="catering-t">Catering</h2>
+<p class="muted">Platters for a party, a work lunch or a family get-together.</p>
+<ul class="price-list" data-kind-items="catering" hidden></ul>
+<p><strong>One week's notice</strong></p>
+<div class="btn-row"><a class="btn" href="catering.html">Order catering</a></div>
 </div>
 </section>
+<section class="order-row" id="cakes" aria-labelledby="cakes-t">
+<img class="pic" src="assets/photos/counter-600.webp" srcset="assets/photos/counter-600.webp 600w, assets/photos/counter.webp 1200w" sizes="(max-width: 600px) 50vw, 300px" width="450" height="600" alt="The front counter, with the cake and sandwich cabinets and shelves of bread" loading="lazy" decoding="async">
+<div class="stack">
+<h2 id="cakes-t">Whole cakes</h2>
+<p class="muted">A whole cake for the table.</p>
+<ul class="price-list" data-kind-items="cakes" hidden></ul>
+<p><strong>One week's notice</strong></p>
+<div class="btn-row"><a class="btn" href="cakes.html">Order a cake</a></div>
+</div>
+</section>
+<section class="order-row" id="picnics" aria-labelledby="picnics-t">
+<img class="pic" src="assets/photos/sourdough-600.webp" srcset="assets/photos/sourdough-600.webp 600w, assets/photos/sourdough.webp 1200w" sizes="(max-width: 600px) 50vw, 300px" width="600" height="450" alt="Sourdough loaves, some topped with seeds" loading="lazy" decoding="async">
+<div class="stack">
+<h2 id="picnics-t">Picnic packs</h2>
+<p class="muted">Shelf goods from the store, packed for the walk or ride you are heading on.</p>
+<ul class="price-list" data-kind-items="picnics" hidden></ul>
+<p><strong>Ready the same day, in about an hour</strong></p>
+<div class="btn-row"><a class="btn" href="picnics.html">Build a picnic</a></div>
+</div>
+</section>
+<section class="order-row" id="hampers" aria-labelledby="hampers-t">
+<img class="pic" src="assets/photos/honey-600.webp" srcset="assets/photos/honey-600.webp 600w, assets/photos/honey.webp 1200w" sizes="(max-width: 600px) 50vw, 300px" width="450" height="600" alt="Two jars of The Apiary Victorian honey, a large and a small" loading="lazy" decoding="async">
+<div class="stack">
+<h2 id="hampers-t">Hampers</h2>
+<p class="muted">Seasonal hampers to collect from the store.</p>
+<ul class="price-list" data-kind-items="hampers" hidden></ul>
+<p><strong>The order form shows the earliest day</strong></p>
+<div class="btn-row"><a class="btn" href="hampers.html">See hampers and gifts</a></div>
+</div>
+</section>
+<section class="order-row" id="vouchers" aria-labelledby="vouchers-t">
+<img class="pic" src="assets/photos/tote-bag-600.webp" srcset="assets/photos/tote-bag-600.webp 600w, assets/photos/tote-bag.webp 1200w" sizes="(max-width: 600px) 50vw, 300px" width="450" height="600" alt="A Forrest General jute tote bag with the red Forrest General badge, carried over a shoulder" loading="lazy" decoding="async">
+<div class="stack">
+<h2 id="vouchers-t">Gift vouchers</h2>
+<p class="muted">For pies, coffee, hampers and anything on our shelves. Emailed as a PDF to print or forward.</p>
+<p class="price-list-line" data-voucher-amounts hidden></p>
+<p><strong>Valid for at least three years</strong></p>
+<div class="btn-row"><a class="btn" href="vouchers.html">Buy a voucher</a></div>
+</div>
+</section>
+</div>
+</div>

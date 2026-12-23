@@ -130,7 +130,7 @@ function catalog() {
   return out;
 }
 
-var GALLERY_NAMES = ['featured', 'makers', 'shelves', 'gifts', 'pie-warmer', 'coffee', 'cabinet', 'visit'];
+var GALLERY_NAMES = ['featured', 'makers', 'shelves', 'gifts', 'pie-warmer', 'coffee', 'cabinet', 'visit', 'order'];
 
 /** Photos staff add in the Galleries tab. They show first in that gallery on the website. A broken row is skipped, never shown. */
 function sheetGalleries_() {
@@ -276,7 +276,7 @@ function joinClub(req) {
     var s = settings_();
     var unsub = siteUrl_() + 'club.html?leave=' + encodeURIComponent(token);
     sendEmail_(email, 'Welcome to the Forrest club',
-      '<p>Thanks for joining. Once a month we will send seasonal hampers, specials and what is on in Forrest.</p>' +
+      '<p>Thanks for joining. Now and then we will send seasonal hampers, specials and what is on in Forrest.</p>' +
       '<p><a href="' + esc_(unsub) + '">Leave the club</a> at any time.</p>', s);
   } finally {
     lock.releaseLock();
