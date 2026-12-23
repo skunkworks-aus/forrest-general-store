@@ -19,16 +19,17 @@ NAV = [('menu', 'menu.html', 'Food and coffee'), ('store', 'store.html', 'In sto
 
 
 # The drop-down menu behind the Menu button. Every page people might look for, in groups.
+# Each group has a small photo from assets/photos/ beside its heading.
 MENU = [
-    ('Food and coffee', [('menu.html', 'Food and coffee'), ('cakes.html', 'Whole cakes'),
+    ('Food and coffee', 'pies', [('menu.html', 'Food and coffee'), ('cakes.html', 'Whole cakes'),
                          ('picnics.html', 'Picnic packs')]),
-    ('Order ahead', [('order.html', 'All ways to order'), ('catering.html', 'Catering'),
+    ('Order ahead', 'danishes', [('order.html', 'All ways to order'), ('catering.html', 'Catering'),
                      ('hampers.html', 'Hampers and gifts'), ('vouchers.html', 'Gift vouchers')]),
-    ('In the store', [('store.html', "What's in store"), ('suppliers.html', 'Our suppliers'),
+    ('In the store', 'shelves', [('store.html', "What's in store"), ('suppliers.html', 'Our suppliers'),
                       ('cellar.html', 'Wine cabinet')]),
-    ('Visit Forrest', [('visit.html', 'Opening hours and directions'), ('explore.html', 'Things to do'),
-                       ('events.html', "What's on in Forrest"), ('trails.html', 'Forrest Trails game')]),
-    ('More', [('index.html', 'Home'), ('club.html', 'Forrest club'), ('terms.html', 'Order terms'),
+    ('Visit Forrest', 'shopfront-day', [('visit.html', 'Opening hours and directions'), ('explore.html', 'Things to do'),
+                       ('events.html', "What's on in Forrest")]),
+    ('More', 'postbox', [('index.html', 'Home'), ('club.html', 'Forrest club'), ('terms.html', 'Order terms'),
               ('privacy.html', 'Privacy')]),
 ]
 
@@ -43,10 +44,10 @@ def nav_html(current):
 
 def menu_html(page):
     out = []
-    for i, (heading, links) in enumerate(MENU):
+    for i, (heading, photo, links) in enumerate(MENU):
         items = ''.join(f'<li><a href="{href}"' + (' aria-current="page"' if href == page else '') + f'>{label}</a></li>'
                         for href, label in links)
-        out.append(f'<div class="menu-group"><h2 id="menu-g{i}">{heading}</h2><ul aria-labelledby="menu-g{i}">{items}</ul></div>')
+        out.append(f'<div class="menu-group"><div class="menu-head"><img src="assets/photos/{photo}-600.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><h2 id="menu-g{i}">{heading}</h2></div><ul aria-labelledby="menu-g{i}">{items}</ul></div>')
     return '\n'.join(out)
 
 
@@ -67,7 +68,7 @@ def webp_size(path):
 
 
 def gallery_html(name):
-    """A rolling photo gallery, from assets/galleries.json. Works without JavaScript as a row you can swipe."""
+    """A rolling photo gallery, from assets/galleries.json. Works without JavaScript as a row you can swipe. site.js makes it drift in an endless loop."""
     if name not in GALLERIES:
         raise SystemExit(f'gallery "{name}" is not in assets/galleries.json')
     g = GALLERIES[name]
@@ -94,7 +95,7 @@ def gallery_html(name):
     label = html.escape(g['label'])
     return (f'<div class="gallery" data-gallery="{name}" role="region" aria-roledescription="carousel" aria-label="{label}">'
             f'<div class="g-track" tabindex="0">{"".join(items)}</div>'
-            '<div class="g-controls" hidden><button class="g-btn" type="button" data-dir="-1" aria-label="Previous photos">&#8592;</button>'
+            '<div class="g-controls" hidden><button class="g-btn g-pause" type="button" data-pause aria-label="Pause the moving photos"><span aria-hidden="true"></span></button><button class="g-btn" type="button" data-dir="-1" aria-label="Previous photos">&#8592;</button>'
             '<button class="g-btn" type="button" data-dir="1" aria-label="Next photos">&#8594;</button></div></div>')
 
 
@@ -113,7 +114,7 @@ def cabinet_html():
             w, h = webp_size(photo)
             maker, name = html.escape(it['maker']), html.escape(it.get('name', ''))
             label = (maker + (' ' + name if name else '')).strip()
-            data = ' '.join(f'data-{k}="{html.escape(str(it.get(k, "")))}"' for k in ('maker', 'name', 'detail', 'todo'))
+            data = ' '.join(f'data-{k}="{html.escape(str(it.get(k, "")))}"' for k in ('maker', 'name', 'detail'))
             items.append(f'<li data-kind="{it["kind"]}"><button class="bottle-btn" type="button" aria-haspopup="dialog" {data}>'
                          f'<img class="bottle-img {it["size"]}" src="assets/cabinet/{it["photo"]}.webp" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
                          f'<span class="tag">{html.escape(it.get("tag") or label)}</span>'

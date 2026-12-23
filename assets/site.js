@@ -164,6 +164,62 @@
     container.appendChild(p);
   }
 
+  // ------------------------------------------------ what can be ordered
+  // Photos that really show the item. Staff can add more: a row in the Sheet's Galleries tab with gallery "order"
+  // and the item's exact name as the title.
+  var ITEM_PHOTOS = { 'spanakopita-tray': 'spanakopita-tart', 'mini-sausage-rolls': 'sausage-roll' };
+  function itemPhoto(c, p) {
+    var rows = (c.galleries && c.galleries.order) || [];
+    var row = rows.filter(function (r) { return String(r.title || '').trim().toLowerCase() === p.name.trim().toLowerCase() && /^https:\/\/[^\s"'<>]+$/.test(r.src || ''); })[0];
+    if (row) return row.src;
+    return ITEM_PHOTOS[p.id] ? 'assets/photos/' + ITEM_PHOTOS[p.id] + '-600.webp' : '';
+  }
+  // Notes to the owner in the Sheet ("TO UPDATE: ...") are not for customers.
+  function publicText(text) { return String(text || '').replace(/\s*TO UPDATE.*$/i, '').trim(); }
+  function earliestPickup(c, kind) {
+    var d = addDays(c.today, c.notice_days[kind] || 0);
+    for (var i = 0; i < 30 && c.closed_dates.indexOf(d) >= 0; i++) d = addDays(d, 1);
+    return d;
+  }
+  // A Christmas item (its id starts with "christmas") shows only while it can still be collected by Christmas Eve.
+  function inSeason(c, p) {
+    if (!/^christmas/.test(p.id)) return true;
+    var d = earliestPickup(c, p.kind);
+    return d.slice(0, 4) === c.today.slice(0, 4) && d.slice(5) >= '10-01' && d.slice(5) <= '12-24';
+  }
+  function productsFor(c, kind) { return c.products.filter(function (p) { return p.kind === kind && inSeason(c, p); }); }
+
+  function initOrderList() {
+    var lists = $$('[data-kind-items]');
+    if (!lists.length) return;
+    catalog().then(function (c) {
+      if (!c.ordering_open) return;
+      lists.forEach(function (ul) {
+        var kind = ul.getAttribute('data-kind-items');
+        productsFor(c, kind).forEach(function (p) {
+          var li = el('li');
+          li.appendChild(el('span', {}, p.name));
+          li.appendChild(el('span', {}, money(p.price_cents)));
+          ul.appendChild(li);
+        });
+        if (!ul.children.length && kind === 'hampers') ul.appendChild(el('li', {}, 'The next season\'s hampers are on their way.'));
+        ul.hidden = !ul.children.length;
+      });
+      var v = $('[data-voucher-amounts]');
+      if (v && c.voucher_amounts.length) { v.textContent = c.voucher_amounts.map(function (a) { return '$' + a; }).join(', '); v.hidden = false; }
+    }).catch(function () { /* the buttons still work */ });
+  }
+  function betweenSeasons(container) {
+    container.innerHTML = '';
+    var p = el('p', { class: 'empty-state' });
+    p.appendChild(document.createTextNode('The next season\'s hampers are on their way. '));
+    p.appendChild(el('a', { href: 'club.html' }, 'Join the Forrest club'));
+    p.appendChild(document.createTextNode(' for a first look, or '));
+    p.appendChild(el('a', { href: 'vouchers.html' }, 'buy a gift voucher'));
+    p.appendChild(document.createTextNode('.'));
+    container.appendChild(p);
+  }
+
   // ------------------------------------------------ order form
   function initOrderForm() {
     var form = $('[data-order-form]');
@@ -203,9 +259,17 @@
       itemsBox.innerHTML = '';
       products.forEach(function (p) {
         var row = el('div', { class: 'item' });
+        var src = itemPhoto(c, p);
+        if (src) {
+          var pic = el('img', { class: 'item-pic', alt: '', width: '88', height: '88' });
+          pic.addEventListener('error', function () { pic.remove(); });
+          pic.src = src;
+          row.appendChild(pic);
+        }
         var text = el('div', { class: 'item-text' });
         text.appendChild(el('span', { class: 'item-name', id: 'n-' + p.id }, p.name));
-        if (p.description) text.appendChild(el('span', { class: 'muted small' }, p.description));
+        var about = publicText(p.description);
+        if (about) text.appendChild(el('span', { class: 'muted small' }, about));
         row.appendChild(text);
         row.appendChild(el('span', { class: 'item-price' }, money(p.price_cents)));
         var st = el('div', { class: 'stepper', role: 'group', 'aria-labelledby': 'n-' + p.id });
@@ -218,13 +282,6 @@
         row.appendChild(st);
         itemsBox.appendChild(row);
       });
-    }
-
-    function earliest() {
-      var n = c.notice_days[kind] || 0;
-      var d = addDays(c.today, n);
-      for (var i = 0; i < 30 && c.closed_dates.indexOf(d) >= 0; i++) d = addDays(d, 1);
-      return d;
     }
 
     function renderTimes() {
@@ -248,6 +305,7 @@
       var d = dateInput.value;
       var msg = '';
       if (d && d < dateInput.min) msg = 'The earliest pick-up is ' + longDate(dateInput.min) + '.';
+      else if (d && d > dateInput.max) msg = 'The latest pick-up is ' + longDate(dateInput.max) + '.';
       else if (d && c.closed_dates.indexOf(d) >= 0) msg = 'We are not taking pick-ups that day. Please choose another.';
       var holder = $('#pickup_date-error', form);
       holder.textContent = msg;
@@ -257,17 +315,17 @@
 
     catalog().then(function (data) {
       c = data;
-      products = c.products.filter(function (p) { return p.kind === kind; });
+      products = productsFor(c, kind);
       if (!c.ordering_open || !products.length) {
-        offlineMessage(itemsBox);
+        if (c.ordering_open && kind === 'hampers') betweenSeasons(itemsBox); else offlineMessage(itemsBox);
         $$('[data-needs-order]', form).forEach(function (n) { n.hidden = true; });
         return;
       }
       renderItems();
       renderSummary();
-      var min = earliest();
+      var min = earliestPickup(c, kind);
       dateInput.min = min;
-      dateInput.max = addDays(c.today, 120);
+      dateInput.max = products.every(function (p) { return /^christmas/.test(p.id); }) ? c.today.slice(0, 4) + '-12-24' : addDays(c.today, 120);
       if (kind === 'picnics') dateInput.value = c.today;
       if (dateHint) {
         dateHint.textContent = kind === 'picnics'
@@ -521,8 +579,6 @@
         $('[data-bottle-maker]', dlg).textContent = btn.getAttribute('data-maker');
         $('[data-bottle-name]', dlg).textContent = btn.getAttribute('data-name') || btn.getAttribute('data-maker');
         $('[data-bottle-detail]', dlg).textContent = btn.getAttribute('data-detail');
-        var todo = $('[data-bottle-todo]', dlg), t = btn.getAttribute('data-todo');
-        todo.hidden = !t; todo.textContent = t ? 'TO UPDATE: ' + t : '';
         dlg.showModal();
       });
     });
@@ -539,7 +595,11 @@
     var fig = el('figure', { class: 'g-item', 'data-from-sheet': '' });
     var img = el('img', { alt: it.alt, loading: 'lazy', decoding: 'async' });
     img.src = it.src;
-    img.addEventListener('error', function () { fig.remove(); }); // a Drive file that isn't shared yet
+    img.addEventListener('error', function () { // a Drive file that isn't shared yet
+      var g = fig.closest('[data-gallery]');
+      fig.remove();
+      if (g) g.dispatchEvent(new Event('gallery-changed'));
+    });
     var cap = el('figcaption');
     if (it.title) { cap.appendChild(el('strong', {}, it.title)); if (it.caption) cap.appendChild(el('span', {}, it.caption)); }
     else cap.textContent = it.caption || '';
@@ -564,49 +624,112 @@
         if (!list || !list.length) return;
         var track = $('.g-track', g);
         list.slice().reverse().forEach(function (it) { var f = sheetItem(it); if (f) track.insertBefore(f, track.firstChild); });
+        g.dispatchEvent(new Event('gallery-changed'));
       });
-      window.dispatchEvent(new Event('resize')); // galleries re-check whether they need arrows
     }).catch(function () {});
   }
 
-  // ------------------------------------------------ rolling photo galleries
-  // A row of photos you can swipe or step through with the arrows. While a gallery is on screen it moves on
-  // by one photo every few seconds; it stops for good once the visitor touches it, and never moves with reduced motion set.
-  var GALLERY_STEP_MS = 4500;
+  // ------------------------------------------------ moving photo galleries
+  // Each row drifts along by itself and never runs out: the photos are repeated after the last one, and when the
+  // first set has gone past, the row jumps back by exactly one set, which looks the same. It waits while the mouse
+  // or keyboard is on it, for a few seconds after a swipe or arrow, and when the pause button is pressed.
+  // With reduced motion set on the device it stays still, and the arrows still go round.
+  var DRIFT_PX_PER_SECOND = 32;
+  var REST_MS = 3000;
   function initGalleries() {
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     $$('[data-gallery]').forEach(function (g) {
-      var track = $('.g-track', g), controls = $('.g-controls', g);
-      var timer = null, visible = false, hovered = false, stopped = still;
+      var track = $('.g-track', g), controls = $('.g-controls', g), pauseBtn = $('[data-pause]', g);
+      var pos = 0, last = 0, restUntil = 0, visible = false, hovered = false, focused = false, paused = false, running = false;
+      if (!track.children.length) return;
 
-      function overflows() { return track.scrollWidth > track.clientWidth + 4; }
-      function step() { var first = $('.g-item', track); return first ? first.getBoundingClientRect().width + 16 : track.clientWidth; }
-      function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+      function originals() { return $$('.g-item:not([data-copy])', track); }
+      function setWidth() {
+        var copy = $('[data-copy]', track);
+        return copy ? copy.offsetLeft - track.firstElementChild.offsetLeft : 0;
+      }
+      function addCopies() {
+        $$('[data-copy]', track).forEach(function (c) { c.remove(); });
+        var set = originals();
+        if (!set.length) return;
+        var width = set.reduce(function (sum, f) { return sum + f.getBoundingClientRect().width + 16; }, 0);
+        var sets = Math.ceil(track.clientWidth / Math.max(width, 1)) + 1;
+        for (var n = 0; n < sets; n++) {
+          set.forEach(function (f) {
+            var c = f.cloneNode(true);
+            c.setAttribute('data-copy', '');
+            c.setAttribute('aria-hidden', 'true'); // screen readers and the Tab key meet each photo once
+            $$('a', c).forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+            $$('img', c).forEach(function (i) { i.alt = ''; });
+            track.appendChild(c);
+          });
+        }
+        wrap();
+        pos = track.scrollLeft;
+      }
+      function wrap() {
+        var w = setWidth();
+        if (w && track.scrollLeft >= w) track.scrollLeft -= w;
+      }
       function move(dir) {
-        if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior: still ? 'auto' : 'smooth' });
-        else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: still ? 'auto' : 'smooth' });
-        else track.scrollBy({ left: dir * step(), behavior: still ? 'auto' : 'smooth' });
+        var w = setWidth(), size = originals()[0].getBoundingClientRect().width + 16;
+        rest();
+        wrap();
+        if (dir < 0 && track.scrollLeft < size) track.scrollLeft += w;
+        track.scrollBy({ left: dir * size, behavior: still ? 'auto' : 'smooth' });
       }
-      function sync() {
-        controls.hidden = !overflows();
-        clearInterval(timer); timer = null;
-        if (!stopped && visible && !hovered && !document.hidden && overflows()) timer = setInterval(function () { move(1); }, GALLERY_STEP_MS);
+      function rest() { restUntil = performance.now() + REST_MS; }
+
+      function frame(t) {
+        if (!visible) { running = false; return; }
+        var dt = Math.min(t - last, 100);
+        last = t;
+        if (paused || hovered || focused || t < restUntil) pos = track.scrollLeft;
+        else {
+          var w = setWidth();
+          pos += DRIFT_PX_PER_SECOND * dt / 1000;
+          if (w && pos >= w) pos -= w;
+          track.scrollLeft = pos;
+        }
+        requestAnimationFrame(frame);
       }
-      function stop() { stopped = true; sync(); }
+      function start() {
+        if (still || running || !visible) return;
+        running = true; last = performance.now(); pos = track.scrollLeft;
+        requestAnimationFrame(frame);
+      }
 
       $$('[data-dir]', controls).forEach(function (b) {
-        b.addEventListener('click', function () { stop(); move(Number(b.getAttribute('data-dir'))); });
+        b.addEventListener('click', function () { move(Number(b.getAttribute('data-dir'))); });
       });
-      ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (ev) { track.addEventListener(ev, stop, { passive: true }); });
-      g.addEventListener('focusin', stop);
-      g.addEventListener('mouseenter', function () { hovered = true; sync(); });
-      g.addEventListener('mouseleave', function () { hovered = false; sync(); });
-      document.addEventListener('visibilitychange', sync);
-      window.addEventListener('resize', sync);
+      pauseBtn.hidden = still;
+      pauseBtn.addEventListener('click', function () {
+        paused = !paused;
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        if (!paused) restUntil = 0;
+      });
+      track.addEventListener('touchstart', function () {
+        if (track.scrollLeft < track.clientWidth) track.scrollLeft += setWidth(); // room to swipe backwards too
+      }, { passive: true });
+      ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'].forEach(function (ev) { track.addEventListener(ev, rest, { passive: true }); });
+      track.addEventListener('scroll', function () {
+        // someone swiping: keep the row going round, and wait until they have finished
+        if (performance.now() < restUntil && Math.abs(track.scrollLeft - pos) > 1) rest();
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) wrap();
+      }, { passive: true });
+      track.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovered = true; });
+      track.addEventListener('pointerleave', function () { hovered = false; });
+      track.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); });
+      track.addEventListener('focusout', function () { focused = false; });
+
+      controls.hidden = false;
+      addCopies();
+      g.addEventListener('gallery-changed', addCopies);
+      var width = track.clientWidth;
+      window.addEventListener('resize', function () { if (track.clientWidth !== width) { width = track.clientWidth; addCopies(); } });
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.5 }).observe(g);
-      } else { visible = true; }
-      sync();
+        new IntersectionObserver(function (entries) { visible = entries[entries.length - 1].isIntersecting; start(); }, { threshold: 0.15 }).observe(g);
+      } else { visible = true; start(); }
     });
   }
 
@@ -615,6 +738,7 @@
     addSheetPhotos();
     initHeader();
     initSpecials();
+    initOrderList();
     initOrderForm();
     initVoucherForm();
     initClub();
