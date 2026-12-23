@@ -57,7 +57,7 @@ Staff can add photos in the **Galleries** tab, with no code. A new photo shows f
 
 | Column | What to put |
 | --- | --- |
-| `gallery` | Where it shows: `featured` (the home page banner), `makers`, `shelves`, `gifts`, `pie-warmer`, `coffee`, `cabinet`, `visit`, or `order` (the small photo beside an item on the order forms: put the item's exact name in `title`) |
+| `gallery` | Where it shows: `album` (the big changing photo at the top of the home page), `featured` (the home page banner), `makers`, `shelves`, `gifts`, `pie-warmer`, `coffee`, `cabinet`, `visit`, or `order` (the small photo beside an item on the order forms: put the item's exact name in `title`) |
 | `image_url` | A Google Drive link to the photo (in Drive: Share → General access → Anyone with the link), or any https link to a photo |
 | `title` | Optional. A short heading, used in the home page banner, like "Soup Festival" |
 | `caption` | A line under the photo, like "Sunday 14 June at the hall" |

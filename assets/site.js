@@ -733,7 +733,57 @@
     });
   }
 
+  // ------------------------------------------------ the home page album
+  // The shopfront first, then the album in a random order, one photo fading over the last. Every photo is shown
+  // before any repeats. With reduced motion set the photos change without the fade.
+  var ALBUM_MS = 5000;
+  function initAlbum() {
+    var box = $('[data-album]');
+    if (!box) return;
+    var pool = $$('img', $('[data-album-photos]', box).content);
+    var pauseBtn = $('[data-pause]', box);
+    var current = $('img', box), queue = [], paused = false, lastShown = null;
+
+    function shuffled() {
+      var a = pool.slice();
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+      if (a.length > 1 && a[0] === lastShown) a.push(a.shift());
+      return a;
+    }
+    function later() { setTimeout(next, ALBUM_MS); }
+    function next() {
+      if (paused || document.hidden) { later(); return; }
+      if (!queue.length) queue = shuffled();
+      var pick = queue.shift();
+      if (!pick) return;
+      var img = document.importNode(pick, false);
+      img.addEventListener('load', function () {
+        if (paused) { queue.unshift(pick); later(); return; }
+        img.classList.add('album-in');
+        current.after(img);
+        var old = current;
+        current = img; lastShown = pick;
+        setTimeout(function () { old.remove(); }, 1300);
+        later();
+      });
+      img.addEventListener('error', function () { pool = pool.filter(function (p) { return p !== pick; }); later(); });
+    }
+    pauseBtn.hidden = false;
+    pauseBtn.addEventListener('click', function () { paused = !paused; pauseBtn.setAttribute('aria-pressed', String(paused)); });
+    catalog().then(function (c) {
+      ((c.galleries && c.galleries.album) || []).forEach(function (it) {
+        var fig = sheetItem({ src: it.src, alt: it.alt });
+        if (!fig) return;
+        var img = $('img', fig);
+        img.className = 'pic'; img.removeAttribute('loading');
+        pool.push(img); queue.unshift(img); // staff photos come up first
+      });
+    }).catch(function () {});
+    later();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initAlbum();
     initGalleries();
     addSheetPhotos();
     initHeader();
