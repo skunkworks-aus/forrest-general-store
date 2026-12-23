@@ -125,12 +125,16 @@ p { margin: 0; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .link-arrow { font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
 
-/* hero: lines up with the rest of the page, so there is white on both sides of the photo */
+/* hero: the words line up with the rest of the page; the photo runs wide, with a strip of white left on its right */
 .hero { display: grid; gap: 32px; width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px 24px 0; align-items: center; }
 .hero-text { display: flex; flex-direction: column; gap: 22px; }
 .hero-media { position: relative; aspect-ratio: 5 / 4; }
 .hero-media .pic { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
-@media (min-width: 900px) { .hero { grid-template-columns: 1fr 1fr; gap: 56px; padding: 56px 56px 0; } .hero-media { aspect-ratio: 1 / 1; max-height: 640px; } }
+@media (min-width: 900px) {
+  .hero { max-width: none; grid-template-columns: minmax(0, 516px) minmax(0, 1fr); gap: 56px; padding: 40px clamp(56px, 4.5vw, 96px) 0 max(56px, calc((100% - 1200px) / 2 + 56px)); }
+  .hero-media { aspect-ratio: auto; height: clamp(460px, 34.5vw, 700px); }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .hero { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: no-preference) { .album-in { animation: album-in 1.2s ease-out; } @keyframes album-in { from { opacity: 0; } } }
 .hero-media .album-pause { position: absolute; right: 12px; bottom: 12px; background: var(--white); color: var(--charcoal); }
 

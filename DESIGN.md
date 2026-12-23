@@ -76,4 +76,4 @@ The cabinet page shows the store's real bottles, cut out of the photos and stand
 - **Christmas items** (id starts with `christmas`) show only while they can be collected by 24 December.
 - **Forrest Trails** is not linked from anywhere until the owner chooses how it should work.
 - **No notes to the owner on public pages.** Open questions are in the client folder.
-- **Home page album:** the top photo sits inside the page margins and fades through the `album` list in `assets/galleries.json` in a random order, every 5 seconds, starting with the shopfront. It has a pause button. Asked for by Beth. Staff can add to it from the Sheet with gallery `album`.
+- **Home page album:** the top photo runs wide, leaving a strip of white on its right, and fades through the `album` list in `assets/galleries.json` in a random order, every 5 seconds, starting with the shopfront. It has a pause button. Asked for by Beth. Staff can add to it from the Sheet with gallery `album`.
