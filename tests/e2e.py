@@ -40,6 +40,14 @@ with sync_playwright() as p:
             assert page.title().endswith('Forrest General Store'), name
     check('every page loads with a title and one h1', every_page_loads)
 
+    def files_are_stamped():
+        for name in PAGES:
+            page.goto(BASE + name)
+            urls = page.eval_on_selector_all('script[src], link[rel=stylesheet]', "e => e.map(x => x.getAttribute('src') || x.getAttribute('href'))")
+            bare = [u for u in urls if u.startswith('assets/') and '?v=' not in u]
+            assert urls and not bare, (name, bare)
+    check('scripts and styles carry a version, so browsers pick up changes', files_are_stamped)
+
     def password_screen():
         c = browser.new_context(); pg = c.new_page()
         pg.goto(BASE + 'menu.html')
@@ -315,7 +323,7 @@ with sync_playwright() as p:
         c2 = browser.new_context()
         c2.add_init_script(UNLOCK)
         pg = c2.new_page()
-        pg.route('**/assets/config.js', lambda r: r.fulfill(body="window.FGS_API_URL='';", content_type='text/javascript'))
+        pg.route('**/assets/config.js*', lambda r: r.fulfill(body="window.FGS_API_URL='';", content_type='text/javascript'))
         pg.goto(BASE + 'catering.html')
         expect(pg.locator('.empty-state')).to_contain_text('call us')
         expect(pg.locator('[data-pay]')).to_be_hidden()
