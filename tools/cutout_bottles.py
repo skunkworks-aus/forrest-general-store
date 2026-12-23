@@ -5,6 +5,9 @@ Needs opencv-python-headless, numpy and Pillow.
 
 tools/cabinet-list.json maps each output name to a source photo:
   {"pondalowie-shiraz": {"src": "IMG_1959.jpeg"}}
+Cans photographed in a pack touch each other, so the automatic cut keeps part of the next can.
+Those have an "outline" as well: points in photo pixels traced around one can.
+Add output names to the end of the command to redo only those.
 Writes assets/cabinet/NAME.webp: the bottle on a transparent background, trimmed and
 600px tall, with the shared warm grade and no camera or location data.
 """
@@ -24,8 +27,21 @@ WORK = 900   # GrabCut runs on a smaller copy; the mask is scaled back up
 HEIGHT = 600
 
 
-def cutout(img):
+def traced(img, outline):
+    """A mask from hand-traced points, with the corners rounded and a soft edge."""
+    pts = np.array(outline, np.float32)
+    for _ in range(3):  # Chaikin corner cutting turns the straight steps into curves
+        after = np.roll(pts, -1, axis=0)
+        pts = np.stack([pts * 0.75 + after * 0.25, pts * 0.25 + after * 0.75], axis=1).reshape(-1, 2)
+    mask = np.zeros((img.height, img.width), np.uint8)
+    cv2.fillPoly(mask, [np.round(pts * 16).astype(np.int32)], 255, cv2.LINE_AA, shift=4)
+    return cv2.GaussianBlur(mask, (5, 5), 0)
+
+
+def cutout(img, outline=None):
     """GrabCut, started from 'the backdrop is the outer band of the frame'."""
+    if outline:
+        return trim(img, traced(img, outline))
     rgb = np.asarray(img.convert('RGB'))
     h, w = rgb.shape[:2]
     scale = WORK / max(h, w)
@@ -50,7 +66,11 @@ def cutout(img):
     cv2.drawContours(fg, contours, -1, 255, thickness=cv2.FILLED)
     fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
     alpha = cv2.resize(fg, (w, h), interpolation=cv2.INTER_LINEAR)
-    alpha = cv2.GaussianBlur(alpha, (5, 5), 0)
+    return trim(img, cv2.GaussianBlur(alpha, (5, 5), 0))
+
+
+def trim(img, alpha):
+    h, w = alpha.shape
     out = np.dstack([np.asarray(grade(img)), alpha])
     ys, xs = np.where(alpha > 16)
     pad = 6
@@ -59,19 +79,21 @@ def cutout(img):
     return Image.fromarray(out[y0:y1, x0:x1], 'RGBA')
 
 
-def main(src_dir, list_file):
+def main(src_dir, list_file, *only):
     src_dir = pathlib.Path(src_dir)
     items = json.loads(pathlib.Path(list_file).read_text())
     OUT.mkdir(parents=True, exist_ok=True)
     for name, spec in items.items():
+        if only and name not in only:
+            continue
         img = ImageOps.exif_transpose(Image.open(src_dir / spec['src']))
-        cut = cutout(img)
+        cut = cutout(img.convert('RGB'), spec.get('outline'))
         cut = cut.resize((round(cut.width * HEIGHT / cut.height), HEIGHT), Image.LANCZOS)
         cut.save(OUT / f'{name}.webp', 'WEBP', quality=82, method=6)  # no exif= argument, so no camera data
         print(f'{name}: {cut.width}x{cut.height}')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
+    if len(sys.argv) < 3:
         raise SystemExit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:])
