@@ -104,9 +104,10 @@ def album_html():
     out = []
     for item in GALLERIES['album']['photos']:
         w, h = webp_size(HERE / 'assets' / 'photos' / f'{item["photo"]}-600.webp')
+        place = f' style="object-position:{html.escape(item["position"])}"' if item.get('position') else ''  # which part to keep when cropped
         out.append(f'<img class="pic" src="assets/photos/{item["photo"]}-600.webp" '
                    f'srcset="assets/photos/{item["photo"]}-600.webp 600w, assets/photos/{item["photo"]}.webp 1200w" '
-                   f'sizes="(max-width: 900px) 92vw, 560px" width="{w}" height="{h}" alt="{html.escape(item["alt"])}">')
+                   f'sizes="(max-width: 900px) 92vw, 50vw" width="{w}" height="{h}" alt="{html.escape(item["alt"])}"{place}>')
     return '<template data-album-photos>' + ''.join(out) + '</template>'
 
 
