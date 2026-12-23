@@ -99,6 +99,17 @@ def gallery_html(name):
             '<button class="g-btn" type="button" data-dir="1" aria-label="Next photos">&#8594;</button></div></div>')
 
 
+def album_html():
+    """The home page album. The photos wait inside a <template>, so none of them load until site.js shows them."""
+    out = []
+    for item in GALLERIES['album']['photos']:
+        w, h = webp_size(HERE / 'assets' / 'photos' / f'{item["photo"]}-600.webp')
+        out.append(f'<img class="pic" src="assets/photos/{item["photo"]}-600.webp" '
+                   f'srcset="assets/photos/{item["photo"]}-600.webp 600w, assets/photos/{item["photo"]}.webp 1200w" '
+                   f'sizes="(max-width: 900px) 92vw, 560px" width="{w}" height="{h}" alt="{html.escape(item["alt"])}">')
+    return '<template data-album-photos>' + ''.join(out) + '</template>'
+
+
 CABINET = json.loads((HERE / 'assets' / 'cabinet.json').read_text())
 
 
@@ -133,7 +144,7 @@ def build():
             raise SystemExit(f'{src.name}: missing the settings line at the top')
         meta = json.loads(m.group(1))
         body = re.sub(r'<!--gallery:([a-z-]+)-->', lambda g: gallery_html(g.group(1)), text[m.end():])
-        body = body.replace('<!--cabinet-->', cabinet_html())
+        body = body.replace('<!--cabinet-->', cabinet_html()).replace('<!--album-->', album_html())
         page = (LAYOUT
                 .replace('{{title}}', meta['title'])
                 .replace('{{description}}', meta['description'])

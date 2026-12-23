@@ -130,7 +130,7 @@ function catalog() {
   return out;
 }
 
-var GALLERY_NAMES = ['featured', 'makers', 'shelves', 'gifts', 'pie-warmer', 'coffee', 'cabinet', 'visit', 'order'];
+var GALLERY_NAMES = ['featured', 'makers', 'shelves', 'gifts', 'pie-warmer', 'coffee', 'cabinet', 'visit', 'order', 'album'];
 
 /** Photos staff add in the Galleries tab. They show first in that gallery on the website. A broken row is skipped, never shown. */
 function sheetGalleries_() {

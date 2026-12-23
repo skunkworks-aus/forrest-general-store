@@ -227,6 +227,22 @@ with sync_playwright() as p:
         c.close()
     check('photo rows move by themselves, loop for ever and can be paused', galleries_loop)
 
+    def home_album():
+        c = browser.new_context(viewport={'width': 1280, 'height': 900}); c.add_init_script(UNLOCK)
+        pg = c.new_page(); pg.goto(BASE + 'index.html')
+        src = lambda: pg.locator('.hero-media > img').last.get_attribute('src')
+        box = pg.locator('.hero-media').bounding_box()
+        assert 1280 - box['x'] - box['width'] >= 40, box
+        seen = [src()]
+        for _ in range(2):
+            pg.wait_for_function("s => { const i = document.querySelectorAll('.hero-media > img'); return !i[i.length - 1].getAttribute('src').includes(s); }", arg=seen[-1], timeout=9000)
+            seen.append(src())
+        assert 'shopfront' in seen[0] and len(set(seen)) == 3, seen
+        pg.locator('.album-pause').click(); a = src(); pg.wait_for_timeout(6000)
+        assert src() == a and pg.locator('.hero-media > img').count() == 1
+        c.close()
+    check('home album: white on the right, photos shuffle, pause works', home_album)
+
     def order_page_and_seasons():
         page.goto(BASE + 'order.html')
         expect(page.locator('[data-kind-items="catering"] li')).to_have_count(2)

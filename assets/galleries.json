@@ -360,5 +360,100 @@
         "caption": "Cunliffe and Waters, Yarra Valley"
       }
     ]
+  },
+  "album": {
+    "label": "The photo album at the top of the home page: shown one at a time, in a random order, after the shopfront",
+    "photos": [
+      {
+        "photo": "pies",
+        "alt": "A tray of pies fresh from the oven",
+        "caption": ""
+      },
+      {
+        "photo": "coffee",
+        "alt": "Espresso pouring into a Forrest General cup",
+        "caption": ""
+      },
+      {
+        "photo": "counter",
+        "alt": "The front counter: sandwiches and frittata in the glass cabinet, and shelves of sourdough loaves",
+        "caption": ""
+      },
+      {
+        "photo": "danishes",
+        "alt": "Fruit danishes in the cabinet",
+        "caption": ""
+      },
+      {
+        "photo": "sourdough",
+        "alt": "Sourdough loaves, some topped with seeds",
+        "caption": ""
+      },
+      {
+        "photo": "doughnuts",
+        "alt": "Filled doughnuts and a basket of cheese pretzels on the counter",
+        "caption": ""
+      },
+      {
+        "photo": "interior",
+        "alt": "Inside the store: the coffee counter, cake cabinets and Forrest General tote bags",
+        "caption": ""
+      },
+      {
+        "photo": "drinks-wall",
+        "alt": "The drinks wall: local wines, Forrest Brewing beers and Flores cider on timber shelves, and a fridge of cold cans",
+        "caption": ""
+      },
+      {
+        "photo": "pie-thyme",
+        "alt": "A golden pie topped with thyme, seen from above on a timber table",
+        "caption": ""
+      },
+      {
+        "photo": "coffee-beans",
+        "alt": "Bags of Hello Coffee, The Daily Blend and The Dark Seas, on a timber table",
+        "caption": ""
+      },
+      {
+        "photo": "tote-bag",
+        "alt": "A Forrest General jute tote bag with the red Forrest General badge, carried over a shoulder",
+        "caption": ""
+      },
+      {
+        "photo": "postbox",
+        "alt": "The red Australia Post box on the verandah post, beside a wine barrel and a jasmine planter",
+        "caption": ""
+      },
+      {
+        "photo": "shelves",
+        "alt": "The store shelves: cereal, pasta, sauces, jams and pantry staples, with fruit in baskets and the gift table in front",
+        "caption": ""
+      },
+      {
+        "photo": "honey",
+        "alt": "Two jars of The Apiary Victorian honey, a large and a small",
+        "caption": ""
+      },
+      {
+        "photo": "sausage-roll",
+        "alt": "A seeded sausage roll in a paper tray",
+        "caption": ""
+      },
+      {
+        "photo": "cap",
+        "alt": "A brown cap with FORREST embroidered in white",
+        "caption": ""
+      },
+      {
+        "photo": "pie-poppy",
+        "alt": "A golden pie topped with poppy seeds, seen from above on a timber table",
+        "caption": ""
+      },
+      {
+        "photo": "shopfront-day",
+        "alt": "The white Forrest General shopfront on Grant St, with picnic tables and planter boxes out front",
+        "caption": ""
+      }
+    ]
   }
 }
