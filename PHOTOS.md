@@ -30,3 +30,13 @@ Forrest merch and caps, Hello Coffee beans, cake cabinet (the counter), firewood
 1. Photograph the bottle standing on the plain cloth backdrop, like the others.
 2. Add it to `tools/cabinet-list.json` and run `python3 tools/cutout_bottles.py FOLDER tools/cabinet-list.json`. It cuts the bottle out, applies the warm grade and drops camera data.
 3. Add it to `assets/cabinet.json` (shelf, maker, name, a short shelf tag, and only details printed on the label). Run `python3 build.py`.
+
+## Product photos (one shared background)
+
+Every single-product photo stands on the store's timber bench with its shelves blurred behind. Both come from the store's own photos.
+
+1. Photograph the product upright, from the front, on something plain, with the whole product in the frame.
+2. Add it to `tools/product-list.json` with its photo, its height in the picture, and the points around its edge. Dark bottles can leave the points out.
+3. Run `python3 tools/product_photos.py FOLDER tools/product-list.json NAME`, look at the result, then list it in `assets/galleries.json`.
+
+The tool never redraws the product, so labels stay exactly as the maker printed them. Do not use an AI generator on the product itself, because it can change the words on a label.

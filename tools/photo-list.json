@@ -35,14 +35,6 @@
     "src": "IMG_7672.jpeg",
     "crop": "3:4"
   },
-  "cap": {
-    "src": "IMG_7675.jpeg",
-    "crop": "3:4",
-    "focus": [
-      0.5,
-      0.55
-    ]
-  },
   "tote-bag": {
     "src": "IMG_1922.jpeg",
     "crop": "3:4"
@@ -59,18 +51,6 @@
     "src": "IMG_1928.jpeg",
     "crop": "3:4"
   },
-  "honey": {
-    "src": "IMG_7677.jpeg",
-    "crop": "3:4"
-  },
-  "coffee-beans": {
-    "src": "IMG_7678.jpeg",
-    "crop": "3:4"
-  },
-  "tea": {
-    "src": "IMG_7679.jpeg",
-    "crop": "3:4"
-  },
   "lollies": {
     "src": "IMG_1934.jpeg",
     "crop": "3:4"
@@ -81,38 +61,6 @@
     "focus": [
       0.72,
       0.5
-    ]
-  },
-  "mitchs-chutney": {
-    "src": "IMG_1951.jpeg",
-    "crop": "3:4",
-    "focus": [
-      0.5,
-      0.55
-    ]
-  },
-  "otway-pasta": {
-    "src": "IMG_1992.jpeg",
-    "crop": "3:4"
-  },
-  "lanas-relish": {
-    "src": "IMG_1954.jpeg",
-    "crop": "3:4",
-    "focus": [
-      0.5,
-      0.6
-    ]
-  },
-  "cunliffe-jam": {
-    "src": "IMG_1943.jpeg",
-    "crop": "3:4"
-  },
-  "ottolenghi-harissa": {
-    "src": "IMG_1946.jpeg",
-    "crop": "3:4",
-    "focus": [
-      0.5,
-      0.6
     ]
   },
   "coffee": {
@@ -162,32 +110,8 @@
       0.5
     ]
   },
-  "forrest-brewing-pale-ale": {
-    "src": "IMG_1972.jpeg",
-    "crop": "3:4"
-  },
-  "flores-cider": {
-    "src": "IMG_1970.jpeg",
-    "crop": "3:4"
-  },
-  "pondalowie-shiraz": {
-    "src": "IMG_1959.jpeg",
-    "crop": "3:4"
-  },
-  "dinny-goonan-shiraz": {
-    "src": "IMG_1964.jpeg",
-    "crop": "3:4"
-  },
   "forrest-general-cider": {
     "src": "CAN_cider.jpeg",
-    "crop": "3:4"
-  },
-  "bells-beach-lager": {
-    "src": "CAN_bells.jpeg",
-    "crop": "3:4"
-  },
-  "lanas-vinegar": {
-    "src": "VIN_lanas.jpeg",
     "crop": "3:4"
   },
   "gymkhana-tikka": {

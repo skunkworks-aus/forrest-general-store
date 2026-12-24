@@ -21,6 +21,7 @@ Static pages with no libraries. Orders go to a free Google Apps Script with a Go
 | `staff.html` | Staff page (PIN protected). Not linked from the site |
 | `assets/` | Styles, scripts, photos, `config.js` (the ordering server address) |
 | `assets/galleries.json` | The rolling photo galleries. `build.py` draws them where a page says `<!--gallery:NAME-->` |
+| `tools/product_photos.py` | Puts product photos on the shared store background. See `PHOTOS.md` |
 | `tools/prepare_photos.py` | Grades, resizes and strips location data from new photos. See `PHOTOS.md` |
 | `assets/cabinet.json`, `tools/cutout_bottles.py` | The wine cabinet: the stock list and the tool that cuts bottles out of photos |
 | `assets/gate.js` | Preview password screen on every page until launch. Not real security, since this repository is public. The file says how to change the password or remove it |
