@@ -7,6 +7,7 @@ tools/cabinet-list.json maps each output name to a source photo:
   {"pondalowie-shiraz": {"src": "IMG_1959.jpeg"}}
 Cans photographed in a pack touch each other, so the automatic cut keeps part of the next can.
 Those have an "outline" as well: points in photo pixels traced around one can.
+"add" does the same for a part the automatic cut misses, such as a shiny bottle cap.
 Add output names to the end of the command to redo only those.
 Writes assets/cabinet/NAME.webp: the bottle on a transparent background, trimmed and
 600px tall, with the shared warm grade and no camera or location data.
@@ -38,7 +39,7 @@ def traced(img, outline):
     return cv2.GaussianBlur(mask, (5, 5), 0)
 
 
-def cutout(img, outline=None):
+def cutout(img, outline=None, add=None):
     """GrabCut, started from 'the backdrop is the outer band of the frame'."""
     if outline:
         return trim(img, traced(img, outline))
@@ -66,6 +67,8 @@ def cutout(img, outline=None):
     cv2.drawContours(fg, contours, -1, 255, thickness=cv2.FILLED)
     fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
     alpha = cv2.resize(fg, (w, h), interpolation=cv2.INTER_LINEAR)
+    if add:  # a part the automatic cut misses, such as a shiny cap
+        alpha = np.maximum(alpha, traced(img, add))
     return trim(img, cv2.GaussianBlur(alpha, (5, 5), 0))
 
 
@@ -87,7 +90,7 @@ def main(src_dir, list_file, *only):
         if only and name not in only:
             continue
         img = ImageOps.exif_transpose(Image.open(src_dir / spec['src']))
-        cut = cutout(img.convert('RGB'), spec.get('outline'))
+        cut = cutout(img.convert('RGB'), spec.get('outline'), spec.get('add'))
         cut = cut.resize((round(cut.width * HEIGHT / cut.height), HEIGHT), Image.LANCZOS)
         cut.save(OUT / f'{name}.webp', 'WEBP', quality=82, method=6)  # no exif= argument, so no camera data
         print(f'{name}: {cut.width}x{cut.height}')
