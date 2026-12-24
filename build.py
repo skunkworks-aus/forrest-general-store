@@ -24,13 +24,13 @@ NAV = [('menu', 'menu.html', 'Food and coffee'), ('store', 'store.html', 'In sto
 MENU = [
     ('Food and coffee', 'pies', [('menu.html', 'Food and coffee'), ('cakes.html', 'Whole cakes'),
                          ('picnics.html', 'Picnic packs')]),
-    ('Order ahead', 'danishes', [('order.html', 'All ways to order'), ('catering.html', 'Catering'),
+    ('Order ahead', 'counter', [('order.html', 'All ways to order'), ('catering.html', 'Catering'),
                      ('hampers.html', 'Hampers and gifts'), ('vouchers.html', 'Gift vouchers')]),
     ('In the store', 'shelves', [('store.html', "What's in store"), ('suppliers.html', 'Our suppliers'),
                       ('cellar.html', 'Wine cabinet')]),
     ('Visit Forrest', 'shopfront-day', [('visit.html', 'Opening hours and directions'), ('explore.html', 'Things to do'),
                        ('events.html', "What's on in Forrest")]),
-    ('More', 'postbox', [('index.html', 'Home'), ('club.html', 'Forrest club'), ('terms.html', 'Order terms'),
+    ('More', '', [('index.html', 'Home'), ('club.html', 'Forrest club'), ('terms.html', 'Order terms'),
               ('privacy.html', 'Privacy')]),
 ]
 
@@ -48,7 +48,8 @@ def menu_html(page):
     for i, (heading, photo, links) in enumerate(MENU):
         items = ''.join(f'<li><a href="{href}"' + (' aria-current="page"' if href == page else '') + f'>{label}</a></li>'
                         for href, label in links)
-        out.append(f'<div class="menu-group"><div class="menu-head"><img src="assets/photos/{photo}-600.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><h2 id="menu-g{i}">{heading}</h2></div><ul aria-labelledby="menu-g{i}">{items}</ul></div>')
+        thumb = f'<img src="assets/photos/{photo}-600.webp" alt="" width="64" height="64" loading="lazy" decoding="async">' if photo else ''
+        out.append(f'<div class="menu-group"><div class="menu-head">{thumb}<h2 id="menu-g{i}">{heading}</h2></div><ul aria-labelledby="menu-g{i}">{items}</ul></div>')
     return '\n'.join(out)
 
 
@@ -68,6 +69,12 @@ def webp_size(path):
     return w & 0x3FFF, h & 0x3FFF
 
 
+def needed_html(what):
+    """A labelled box where the right photo is still to be taken. See PHOTOS.md for the list."""
+    what = html.escape(what)
+    return f'<span class="pic photo-needed"><strong>Photo needed</strong><span>{what[0].upper() + what[1:]}</span></span>'
+
+
 def gallery_html(name):
     """A rolling photo gallery, from assets/galleries.json. Works without JavaScript as a row you can swipe. site.js makes it drift in an endless loop."""
     if name not in GALLERIES:
@@ -75,6 +82,11 @@ def gallery_html(name):
     g = GALLERIES[name]
     items = []
     for item in g['photos']:
+        if item.get('needed'):
+            items.append(f'<figure class="g-item"><a class="g-link" href="{html.escape(item["href"])}">{needed_html(item["needed"])}'
+                         f'<figcaption><strong>{html.escape(item["title"])}</strong><span>{html.escape(item["caption"])}</span>'
+                         f'<span class="go">{html.escape(item["go"])}</span></figcaption></a></figure>')
+            continue
         photo = item['photo']
         small = HERE / 'assets' / 'photos' / f'{photo}-600.webp'
         if not small.exists():
@@ -155,6 +167,7 @@ def build():
         meta = json.loads(m.group(1))
         body = re.sub(r'<!--gallery:([a-z-]+)-->', lambda g: gallery_html(g.group(1)), text[m.end():])
         body = body.replace('<!--cabinet-->', cabinet_html()).replace('<!--album-->', album_html())
+        body = re.sub(r'<!--photo-needed:(.*?)-->', lambda m: needed_html(m.group(1)), body)
         page = (LAYOUT
                 .replace('{{title}}', meta['title'])
                 .replace('{{description}}', meta['description'])

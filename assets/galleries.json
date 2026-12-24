@@ -276,12 +276,11 @@
         "go": "Open the wine cabinet"
       },
       {
-        "photo": "shopfront-day",
-        "alt": "The Forrest General shopfront on Grant St",
         "title": "What's on in Forrest",
         "caption": "Food trucks, the Otway Odyssey and Run Forrest.",
         "href": "events.html",
-        "go": "See what's on"
+        "go": "See what's on",
+        "needed": "a food truck night or event day"
       },
       {
         "photo": "postbox",

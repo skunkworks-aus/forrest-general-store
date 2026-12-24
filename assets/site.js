@@ -165,14 +165,12 @@
   }
 
   // ------------------------------------------------ what can be ordered
-  // Photos that really show the item. Staff can add more: a row in the Sheet's Galleries tab with gallery "order"
-  // and the item's exact name as the title.
-  var ITEM_PHOTOS = { 'spanakopita-tray': 'spanakopita-tart', 'mini-sausage-rolls': 'sausage-roll' };
+  // The photo beside an item: a row in the Sheet's Galleries tab with gallery "order" and the item's exact name as
+  // the title. Until there is one, the item is labelled "Photo needed".
   function itemPhoto(c, p) {
     var rows = (c.galleries && c.galleries.order) || [];
     var row = rows.filter(function (r) { return String(r.title || '').trim().toLowerCase() === p.name.trim().toLowerCase() && /^https:\/\/[^\s"'<>]+$/.test(r.src || ''); })[0];
-    if (row) return row.src;
-    return ITEM_PHOTOS[p.id] ? 'assets/photos/' + ITEM_PHOTOS[p.id] + '-600.webp' : '';
+    return row ? row.src : '';
   }
   // Notes to the owner in the Sheet ("TO UPDATE: ...") are not for customers.
   function publicText(text) { return String(text || '').replace(/\s*TO UPDATE.*$/i, '').trim(); }
@@ -262,10 +260,10 @@
         var src = itemPhoto(c, p);
         if (src) {
           var pic = el('img', { class: 'item-pic', alt: '', width: '88', height: '88' });
-          pic.addEventListener('error', function () { pic.remove(); });
+          pic.addEventListener('error', function () { pic.replaceWith(el('span', { class: 'item-pic photo-needed' }, 'Photo needed')); });
           pic.src = src;
           row.appendChild(pic);
-        }
+        } else row.appendChild(el('span', { class: 'item-pic photo-needed' }, 'Photo needed'));
         var text = el('div', { class: 'item-text' });
         text.appendChild(el('span', { class: 'item-name', id: 'n-' + p.id }, p.name));
         var about = publicText(p.description);
