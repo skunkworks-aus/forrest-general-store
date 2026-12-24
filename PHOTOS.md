@@ -12,14 +12,19 @@ The built-in way, for photos that should always be there:
 
 ## Still needed
 
-Other store photos stand in for these until they arrive.
+Where one of these goes, the site shows a "Photo needed" box. In a page, that is `<!--photo-needed:a packed hamper-->`: swap it for the `<img>` when the photo arrives. In `assets/galleries.json`, swap `needed` for `photo` and `alt`. On the order forms, add the photo in the Sheet's Galleries tab with gallery `order` and the item's exact name as the title.
 
 | Photo | Where it goes |
 | --- | --- |
-| Catering platters (Luca has these) | Home page and Order ahead cards, the catering form |
-| Picnic pack, a whole carrot cake, a frittata | Home page and Order ahead cards, the order forms |
-| A packed hamper | Home page, Order ahead and the hamper form |
-| Lake Elizabeth, the bike trails, a platypus tour, Forrest Guesthouse, the caravan park, campgrounds | Explore and Visit pages (lists for now). Our own photos, or ones each business or Parks Victoria says we can use |
+| Sandwich platter, spanakopita tray, mini sausage rolls, frittata | Beside each item on the catering form. The platter also goes on Home, Order ahead and In store |
+| A whole carrot cake | Home, Order ahead and the cake form |
+| Each picnic pack, packed | Home, Order ahead and the picnic form |
+| A packed hamper | Home, Order ahead, In store and Hampers |
+| A printed gift voucher | Order ahead |
+| Pantry shelf with milk and bread, a full ice cream freezer | In store |
+| A food truck night or event day | Home page banner |
+| The gift table and homewares without Christmas stock | Home, In store and Hampers, from January |
+| Lake Elizabeth, the bike trails, Stevensons Falls | Explore and Visit (lists for now). Our own photos, or ones we have permission to use |
 
 ## Done (20 December 2026)
 

@@ -160,6 +160,11 @@ figcaption { font-size: 15px; }
 .rows .go { grid-column: 2; grid-row: 1; color: var(--olive); font-weight: 500; font-size: 15px; align-self: center; }
 @media (max-width: 480px) { .rows .go { grid-column: 1; grid-row: auto; padding-top: 4px; } .tiles { grid-template-columns: 1fr 1fr; gap: 28px 16px; } .tiles h3 { font-size: 20px; } .tiles .card-body { font-size: 16px; } }
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* where the right photo is still to be taken */
+.photo-needed { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px; text-align: center; background: var(--white); border: 2px dashed var(--timber); color: var(--charcoal); font-size: 15px; line-height: 1.35; }
+.photo-needed strong { font-weight: 500; color: var(--timber); }
+.g-item .photo-needed { width: 330px; max-width: 75vw; aspect-ratio: auto; height: clamp(300px, 40vw, 440px); }
+.photo-needed.item-pic { padding: 4px; font-size: 13px; border-width: 1px; }
 .photo-pair .pic { aspect-ratio: 3 / 4; }
 .form-h { font-size: 22px; font-weight: 400; }
 
